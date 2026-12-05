@@ -1,0 +1,249 @@
+/* StorySpark Universe: the visual layer. Loaded last. Every genre and age group has its own colour world and drawn emblem. */
+@font-face{font-family:"Cardo";src:url(fonts/Cardo-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Cardo";src:url(fonts/Cardo-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Cardo";src:url(fonts/Cardo-Bold.ttf) format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Crimson Text";src:url(fonts/CrimsonText-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Crimson Text";src:url(fonts/CrimsonText-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Crimson Text";src:url(fonts/CrimsonText-SemiBold.ttf) format("truetype");font-weight:600;font-style:normal;font-display:swap}
+
+@property --w1{syntax:"<color>";inherits:true;initial-value:#c4b5fd}
+@property --w2{syntax:"<color>";inherits:true;initial-value:#f0abfc}
+@property --w3{syntax:"<color>";inherits:true;initial-value:#241a52}
+
+html.uv-on{--w1:#c4b5fd;--w2:#f0abfc;--w3:#241a52;transition:--w1 1s ease,--w2 1s ease,--w3 1s ease;background:#06040d!important;color-scheme:dark}
+html.uv-on body{
+  --bg1:#06040d;--bg2:#0b0719;--ink:#f4effc;--muted:#a9a0c6;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.14);
+  --accent:var(--w1);--accent-ink:#0a0618;--accent2:var(--w2);--radius:26px;--shadow:0 24px 60px -24px rgba(0,0,0,.7);
+  --head:"Cardo",Georgia,serif;--body:"Poppins",system-ui,sans-serif;--display:"Cardo",Georgia,serif;
+  background:#06040d!important;color:var(--ink)
+}
+html.uv-on #ss-scene,html.uv-on #ss-hint,html.uv-on .deco{display:none!important}
+
+/* ---------- living background ---------- */
+#uv-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#06040d}
+#uv-bg i{position:absolute;display:block}
+#uv-bg .a1,#uv-bg .a2,#uv-bg .a3{width:90vmax;height:90vmax;border-radius:50%;opacity:.42;will-change:transform}
+#uv-bg .a1{left:-30vmax;top:-34vmax;background:radial-gradient(circle,var(--w1) 0,transparent 62%);animation:uvDrift1 38s ease-in-out infinite alternate}
+#uv-bg .a2{right:-34vmax;top:10vmax;background:radial-gradient(circle,var(--w2) 0,transparent 62%);opacity:.3;animation:uvDrift2 46s ease-in-out infinite alternate}
+#uv-bg .a3{left:10vmax;bottom:-50vmax;background:radial-gradient(circle,var(--w3) 0,transparent 64%);opacity:.95;animation:uvDrift1 52s ease-in-out infinite alternate-reverse}
+#uv-bg .stars{inset:0;opacity:.7;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 72%,#fff,transparent),radial-gradient(1.4px 1.4px at 46% 34%,#fff,transparent),radial-gradient(1px 1px at 63% 82%,#fff,transparent),radial-gradient(1.2px 1.2px at 79% 22%,#fff,transparent),radial-gradient(1px 1px at 91% 58%,#fff,transparent),radial-gradient(1px 1px at 8% 88%,#fff,transparent),radial-gradient(1.3px 1.3px at 54% 8%,#fff,transparent);background-size:480px 480px;animation:uvTw 6s ease-in-out infinite alternate}
+#uv-bg .stars.s2{background-size:310px 310px;background-position:90px 140px;opacity:.45;animation-duration:9s;animation-delay:-3s}
+#uv-bg .vig{inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 38%,rgba(2,1,8,.72) 100%)}
+@keyframes uvDrift1{to{transform:translate3d(8vmax,6vmax,0) scale(1.12)}}
+@keyframes uvDrift2{to{transform:translate3d(-9vmax,5vmax,0) scale(1.08)}}
+@keyframes uvTw{from{opacity:.35}to{opacity:.85}}
+
+/* ---------- header ---------- */
+html.uv-on .top{max-width:1240px;padding:18px clamp(16px,3vw,32px);position:relative;z-index:5}
+html.uv-on .brand{font:700 clamp(24px,3vw,32px)/1 "Cardo",Georgia,serif;letter-spacing:.01em;color:#fff;display:inline-flex;align-items:center;gap:10px;margin-right:auto;text-shadow:0 0 28px color-mix(in srgb,var(--w1) 60%,transparent)}
+html.uv-on .brand::before{content:"";width:20px;height:20px;background:linear-gradient(135deg,var(--w1),var(--w2));clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 8px var(--w1))}
+html.uv-on .top .btn{background:rgba(255,255,255,.06)!important;color:#f4effc!important;border:1px solid rgba(255,255,255,.16)!important;backdrop-filter:blur(10px);font-weight:600!important}
+html.uv-on .top .btn:hover{background:rgba(255,255,255,.14)!important;border-color:var(--w1)!important}
+html.uv-on .count{background:var(--w1);color:#0a0618}
+
+/* ---------- type, buttons, forms ---------- */
+html.uv-on main{max-width:1240px;padding-inline:clamp(16px,3vw,32px)}
+html.uv-on .screen h1{font:700 clamp(38px,6.4vw,72px)/1 "Cardo",Georgia,serif;letter-spacing:-.02em;color:#fff;margin:12px 0 10px;text-shadow:0 2px 40px color-mix(in srgb,var(--w1) 35%,transparent)}
+html.uv-on .lead,html.uv-on .fine,html.uv-on .hsub2{color:var(--muted);font-size:clamp(15px,1.8vw,18px)}
+html.uv-on .fine{font-size:13px}
+html.uv-on .steps li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:var(--muted);backdrop-filter:blur(8px)}
+html.uv-on .steps li.on{background:linear-gradient(135deg,var(--w1),var(--w2));color:#0a0618;border-color:transparent}
+html.uv-on .steps li.done{color:var(--w1);border-color:var(--w1)}
+html.uv-on .back{color:var(--muted);background:none;border:0;font:600 15px var(--body);padding:8px 0;cursor:pointer}
+html.uv-on .back:hover{color:#fff}
+html.uv-on .btn{font-weight:700;letter-spacing:.01em}
+html.uv-on .btn-primary{background:linear-gradient(135deg,var(--w1),var(--w2));color:#0a0618;border:0;box-shadow:0 14px 34px -10px color-mix(in srgb,var(--w1) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.5)}
+html.uv-on .btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px -10px color-mix(in srgb,var(--w1) 85%,transparent),inset 0 1px 0 rgba(255,255,255,.5)}
+html.uv-on .btn-soft,html.uv-on .btn-ghost{background:rgba(255,255,255,.07);color:#f4effc;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px)}
+html.uv-on .btn-soft:hover,html.uv-on .btn-ghost:hover{background:rgba(255,255,255,.15);border-color:var(--w1)}
+html.uv-on :is(input,select,textarea){background:rgba(255,255,255,.06)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:18px!important;font-family:var(--body)}
+html.uv-on :is(input,select,textarea)::placeholder{color:#8f86ad}
+html.uv-on :is(input,select,textarea):focus{outline:0;border-color:var(--w1)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--w1) 28%,transparent)}
+html.uv-on select option{background:#120b26;color:#fff}
+html.uv-on .field span{color:var(--muted);letter-spacing:.08em}
+html.uv-on .suggest button,html.uv-on .chip{background:rgba(255,255,255,.06);color:#f4effc;border:1px solid rgba(255,255,255,.16);border-radius:999px}
+html.uv-on .suggest button:hover{border-color:var(--w1);background:rgba(255,255,255,.14)}
+html.uv-on .ai-row,html.uv-on details.more,html.uv-on .cast{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:22px;color:#f4effc;backdrop-filter:blur(10px)}
+html.uv-on details.more summary{color:#fff;font-weight:600}
+html.uv-on .error{color:#ff9db7}
+html.uv-on .daily{background:linear-gradient(120deg,color-mix(in srgb,var(--w1) 24%,transparent),color-mix(in srgb,var(--w2) 18%,transparent));border:1px solid rgba(255,255,255,.18);border-radius:26px;color:#fff;backdrop-filter:blur(10px)}
+html.uv-on .daily b{font:700 22px "Cardo",serif;color:#fff}
+
+/* ---------- the emblem cards: age groups, genres, moods ---------- */
+.tile.uv,.mood.uv{--c1:#c4b5fd;--c2:#f0abfc;--c3:#241a52;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;gap:4px;
+  min-height:clamp(230px,32vw,330px);padding:20px 20px 22px;border-radius:30px;overflow:hidden;isolation:isolate;cursor:pointer;color:#fff;
+  border:1px solid color-mix(in srgb,var(--c1) 38%,rgba(255,255,255,.1));
+  background:radial-gradient(90% 70% at 78% 12%,color-mix(in srgb,var(--c1) 52%,transparent),transparent 70%),radial-gradient(80% 70% at 8% 100%,color-mix(in srgb,var(--c2) 34%,transparent),transparent 72%),linear-gradient(165deg,var(--c3),#08050f 92%);
+  box-shadow:0 22px 44px -22px color-mix(in srgb,var(--c1) 70%,#000),inset 0 1px 0 rgba(255,255,255,.16);
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .28s ease,box-shadow .35s ease,border-color .35s ease;will-change:transform}
+.tile.uv:hover,.tile.uv:focus-visible,.mood.uv:hover,.mood.uv:focus-visible{border-color:var(--c1);box-shadow:0 34px 60px -24px color-mix(in srgb,var(--c1) 90%,#000),0 0 0 1px var(--c1),inset 0 1px 0 rgba(255,255,255,.3);outline:0}
+.tile.uv::before,.tile.uv::after,.mood.uv::before,.mood.uv::after{display:none!important}
+.tile.uv::after,.mood.uv::after{content:""!important;display:block!important;position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(0deg,rgba(6,4,13,.92),rgba(6,4,13,.55) 55%,transparent);z-index:-1;pointer-events:none}
+.uv-art{position:absolute;inset:-4% -4% 24% -4%;z-index:-2;display:block;pointer-events:none;animation:uvBob 7s ease-in-out infinite}
+.tile.uv:nth-child(2n) .uv-art{animation-delay:-2.4s}.tile.uv:nth-child(3n) .uv-art{animation-delay:-4.6s}
+.uv-art svg,.uv-hero-art svg,.uv-spine svg{width:100%;height:100%;display:block;overflow:visible}
+.tile.uv .uv-art{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tile.uv:hover .uv-art,.tile.uv:focus-visible .uv-art,.mood.uv:hover .uv-art{transform:scale(1.1) rotate(-2deg)}
+.uvl{transition:transform .25s ease}
+.tile.uv .uvl1{transform:translate(calc(var(--mx,0)*-5px),calc(var(--my,0)*-5px))}
+.tile.uv .uvl2{transform:translate(calc(var(--mx,0)*7px),calc(var(--my,0)*7px))}
+.tile.uv .uvl3{transform:translate(calc(var(--mx,0)*16px),calc(var(--my,0)*16px))}
+.uv-sheen{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(300px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.26),transparent 62%);opacity:0;transition:opacity .35s;mix-blend-mode:soft-light}
+.tile.uv:hover .uv-sheen{opacity:1}
+.tile.uv b,.mood.uv b{font:700 clamp(24px,2.8vw,32px)/1.02 "Cardo",Georgia,serif;letter-spacing:-.01em;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.tile.uv small,.mood.uv small{color:rgba(244,239,252,.78);font-size:14px;line-height:1.4;max-width:30ch}
+.tile.uv[aria-checked=true]{outline:3px solid var(--c1)}
+@keyframes uvBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.age-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:clamp(12px,2vw,22px);margin-top:22px}
+.age-grid .tile.uv{min-height:clamp(300px,38vw,440px)}
+.age-grid .tile.uv:nth-child(2n){margin-top:clamp(0px,3vw,40px)}
+.genre-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));grid-auto-flow:dense;gap:clamp(12px,1.8vw,20px);margin-top:22px}
+@media(min-width:1100px){.genre-grid .tile.uv:nth-child(7n+1){grid-column:span 2}.genre-grid .tile.uv:nth-child(7n+1) .uv-art{inset:-6% -2% 6% 32%}}
+@media(max-width:560px){.genre-grid{grid-template-columns:repeat(2,1fr)}.genre-grid .tile.uv{min-height:230px;padding:14px 14px 16px;border-radius:24px}.tile.uv b{font-size:22px}}
+
+/* ---------- home ---------- */
+html.uv-on .home{--h-accent:var(--w1);--h-accent-ink:#0a0618;--h-panel:rgba(255,255,255,.08)}
+html.uv-on .home .hero{height:min(90svh,860px);min-height:600px;background:#06040d;border-radius:0 0 44px 44px}
+.hslide{--c1:#c4b5fd;--c2:#f0abfc;--c3:#241a52;background:radial-gradient(70% 80% at 74% 46%,color-mix(in srgb,var(--c1) 50%,transparent),transparent 70%),radial-gradient(60% 70% at 12% 100%,color-mix(in srgb,var(--c2) 30%,transparent),transparent 70%),linear-gradient(160deg,var(--c3),#06040d 88%)}
+.hslide picture,.hslide img{display:none!important}
+.uv-hero-art{position:absolute;right:max(1vw,0px);top:50%;width:min(56vw,700px);aspect-ratio:1;margin-top:calc(min(56vw,700px)/-2 - 20px);opacity:0;transform:scale(.88) rotate(-6deg);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.hslide.on .uv-hero-art{opacity:1;transform:translate3d(calc(var(--hx,0)*-14px),calc(var(--hy,0)*-10px),0) scale(1) rotate(0);animation:uvBob 9s ease-in-out infinite}
+.uv-hero-art .uvl1{transform:translate(calc(var(--hx,0)*-10px),calc(var(--hy,0)*-8px))}
+.uv-hero-art .uvl2{transform:translate(calc(var(--hx,0)*12px),calc(var(--hy,0)*9px))}
+.uv-hero-art .uvl3{transform:translate(calc(var(--hx,0)*30px),calc(var(--hy,0)*22px))}
+html.uv-on .hshade{background:linear-gradient(90deg,rgba(6,4,13,.7) 0,rgba(6,4,13,.2) 48%,transparent 72%),linear-gradient(0deg,rgba(6,4,13,.85),transparent 40%)}
+html.uv-on .hcopy{left:max(20px,5vw);transform:translateY(-56%)}
+html.uv-on .hkick{color:var(--w1);letter-spacing:.24em;font-size:13px}
+html.uv-on .hcopy h1{font:700 clamp(44px,7.6vw,96px)/.96 "Cardo",Georgia,serif;letter-spacing:-.025em;background:linear-gradient(180deg,#fff 20%,color-mix(in srgb,var(--w1) 55%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 30px color-mix(in srgb,var(--w1) 40%,transparent))}
+html.uv-on .hlead{color:#e3dbf5;max-width:46ch;text-shadow:none}
+html.uv-on .home .btn-primary{background:linear-gradient(135deg,var(--w1),var(--w2));color:#0a0618}
+html.uv-on .hslide figcaption{left:max(20px,5vw);right:auto;bottom:86px;align-items:flex-start;text-align:left;max-width:min(380px,70vw)}
+html.uv-on .htag{align-self:flex-start;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);letter-spacing:.2em}
+html.uv-on .hline{font:700 clamp(18px,2.2vw,24px)/1.2 "Cardo",serif;text-shadow:none;color:#fff}
+html.uv-on .hsub{color:#bdb3d8;text-shadow:none}
+html.uv-on .harrow{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);backdrop-filter:blur(8px)}
+html.uv-on .hdot.on::after{background:var(--w1)}
+html.uv-on .hsec{padding-block:clamp(36px,7vw,84px) 0}
+html.uv-on .hsec h2{font:700 clamp(32px,5vw,58px)/1 "Cardo",Georgia,serif;letter-spacing:-.02em;color:#fff;margin-bottom:8px}
+.moods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:clamp(12px,1.8vw,20px);margin-top:22px}
+.mood.uv{min-height:clamp(250px,26vw,320px);font-family:var(--body);flex-direction:column}
+.mood.uv>span:not(.uv-art){display:flex;flex-direction:column;gap:4px}
+.mood.uv .uv-art{inset:-4% -4% 28% -4%}
+html.uv-on .hsteps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+html.uv-on .hsteps li{position:relative;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:28px;padding:26px 24px 24px;backdrop-filter:blur(10px);overflow:hidden}
+html.uv-on .hsteps li span{display:block;font:700 76px/1 "Cardo",serif;background:linear-gradient(180deg,var(--w1),transparent 90%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+html.uv-on .hsteps b{display:block;font:700 24px "Cardo",serif;color:#fff;margin-bottom:6px}
+html.uv-on .hsteps small{color:var(--muted);font-size:15px;line-height:1.5}
+.htiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:20px}
+.htier.uv{--c1:#c4b5fd;--c2:#f0abfc;--c3:#241a52;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:220px;padding:20px;border-radius:28px;overflow:hidden;isolation:isolate;text-align:left;cursor:pointer;color:#fff;border:1px solid color-mix(in srgb,var(--c1) 40%,transparent);background:radial-gradient(90% 80% at 85% 10%,color-mix(in srgb,var(--c1) 50%,transparent),transparent 70%),linear-gradient(165deg,var(--c3),#08050f 95%);transition:transform .3s,border-color .3s}
+.htier.uv:hover{transform:translateY(-6px);border-color:var(--c1)}
+.htier.uv .uv-art{inset:-8% -10% 30% 28%}
+.htier.uv b{font:700 26px "Cardo",serif;color:#fff}.htier.uv small{color:rgba(244,239,252,.75);font-size:14px}
+html.uv-on .hfoot{text-align:center;margin:56px 0 24px}
+@media(max-width:760px){
+  html.uv-on .home .hero{height:auto;min-height:720px;border-radius:0 0 32px 32px}
+  .uv-hero-art{width:104vw;right:-14vw;top:2%;margin-top:0;opacity:0}.hslide.on .uv-hero-art{opacity:.55}
+  html.uv-on .hcopy{top:auto;bottom:130px;transform:none;left:20px;right:20px}
+  html.uv-on .hslide figcaption{display:none}
+  html.uv-on .hcopy h1{font-size:clamp(44px,13vw,64px)}
+  html.uv-on .harrow{display:none}
+}
+
+/* ---------- characters + length ---------- */
+html.uv-on #length-grid>*{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:24px;backdrop-filter:blur(10px);transition:transform .25s,border-color .25s,background .25s}
+html.uv-on #length-grid>*:hover{transform:translateY(-4px);border-color:var(--w1)}
+html.uv-on #length-grid>[aria-checked=true]{background:linear-gradient(135deg,color-mix(in srgb,var(--w1) 34%,transparent),color-mix(in srgb,var(--w2) 24%,transparent));border-color:var(--w1);outline:0;box-shadow:0 0 0 1px var(--w1),0 20px 40px -20px var(--w1)}
+html.uv-on #length-grid b{font:700 24px "Cardo",serif;color:#fff}
+html.uv-on #length-grid small{color:var(--muted)}
+html.uv-on .char-list>*{background:rgba(255,255,255,.04);border-radius:22px}
+
+/* ---------- writing: the story portal ---------- */
+html.uv-on .loader{display:none}
+#s-loading{text-align:center;padding-top:4vh}
+.uv-portal{--R:min(36vw,176px);position:relative;width:min(74vw,380px);aspect-ratio:1;margin:4vh auto 0}
+.uv-portal i.r{position:absolute;border-radius:50%;border:3px solid transparent;filter:drop-shadow(0 0 8px var(--w1))}
+.uv-portal .r1{inset:0;border-top-color:var(--w1);border-bottom-color:var(--w1);animation:uvSpin 7s linear infinite}
+.uv-portal .r2{inset:10%;border-left-color:var(--w2);border-right-color:var(--w2);animation:uvSpin 11s linear infinite reverse}
+.uv-portal .r3{inset:21%;border:1px dashed color-mix(in srgb,var(--w1) 70%,#fff);opacity:.7;animation:uvSpin 24s linear infinite}
+.uv-portal .uv-art{inset:16%;z-index:1;animation:uvBreath 3.4s ease-in-out infinite}
+.uv-portal .orb{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--w2);box-shadow:0 0 20px 4px var(--w2);animation:uvOrbit 6s linear infinite}
+.uv-portal .o2{animation-duration:9s;animation-direction:reverse;background:var(--w1);box-shadow:0 0 20px 4px var(--w1);width:10px;height:10px;margin:-5px}
+.uv-portal .o3{animation-duration:13s;background:#fff;box-shadow:0 0 16px 3px #fff;width:7px;height:7px;margin:-3.5px}
+@keyframes uvSpin{to{transform:rotate(360deg)}}
+@keyframes uvOrbit{from{transform:rotate(0) translateX(var(--R)) rotate(0)}to{transform:rotate(360deg) translateX(var(--R)) rotate(-360deg)}}
+@keyframes uvBreath{0%,100%{transform:scale(.96)}50%{transform:scale(1.06)}}
+#s-loading h1,#loading-text{font:700 clamp(28px,5vw,48px)/1.1 "Cardo",serif;color:#fff;margin-top:22px}
+
+/* ---------- reading ---------- */
+#uv-prog{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;background:rgba(255,255,255,.08);opacity:0;transition:opacity .3s;pointer-events:none}
+#uv-prog.on{opacity:1}
+#uv-prog i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--w1),var(--w2));box-shadow:0 0 14px var(--w1)}
+html.uv-on .story{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;max-width:880px;margin-inline:auto}
+.uv-cv{--c1:#c4b5fd;--c2:#f0abfc;--c3:#241a52}
+.uv-poster{position:relative;height:clamp(260px,48vw,460px);border-radius:36px;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,var(--c1) 40%,transparent);background:radial-gradient(80% 90% at 70% 20%,color-mix(in srgb,var(--c1) 55%,transparent),transparent 70%),radial-gradient(70% 80% at 5% 100%,color-mix(in srgb,var(--c2) 36%,transparent),transparent 70%),linear-gradient(165deg,var(--c3),#06040d 92%);box-shadow:0 40px 80px -36px color-mix(in srgb,var(--c1) 80%,#000)}
+.uv-poster::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(0deg,#06040d,transparent);z-index:1;pointer-events:none}
+.uv-poster .uv-art{inset:-8% 10% -8% 10%;z-index:0}
+html.uv-on #cover.uv-cv{margin:0}
+html.uv-on .story h1,html.uv-on #story-title{position:relative;z-index:2;margin:-.9em 0 10px;padding-inline:clamp(8px,3vw,28px);font:700 clamp(40px,7.2vw,78px)/1 "Cardo",Georgia,serif;letter-spacing:-.025em;background:linear-gradient(180deg,#fff 30%,color-mix(in srgb,var(--w1) 50%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px rgba(0,0,0,.55));text-shadow:none}
+html.uv-on .meta,html.uv-on .notice{padding-inline:clamp(8px,3vw,28px);color:var(--muted)}
+html.uv-on #story-body{font-family:"Crimson Text",Georgia,serif;font-size:calc(var(--read,19px)*1.2);line-height:1.62;color:#eee8f8;max-width:40rem;margin:28px auto 0;padding:0 clamp(8px,3vw,12px)}
+html.uv-on #story-body p{margin-bottom:1.15em;color:#eee8f8}
+html.uv-on #story-body h2{font:700 1.3em "Cardo",serif;color:#fff;margin:2em 0 .6em;letter-spacing:.01em}
+html.uv-on #story-body>p:first-of-type::first-letter{font:700 4.4em/.78 "Cardo",serif;float:left;padding:.06em .1em 0 0;background:linear-gradient(180deg,var(--w1),var(--w2));-webkit-background-clip:text;background-clip:text;color:transparent}
+html.uv-on #story-body .ss-nm{color:var(--w1);font-weight:600}
+html.uv-on #story-body p.speaking{background:color-mix(in srgb,var(--w1) 14%,transparent);box-shadow:0 0 0 8px color-mix(in srgb,var(--w1) 14%,transparent);border-radius:12px}
+html.uv-on .uv-r{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+html.uv-on .uv-r.uv-in{opacity:1;transform:none}
+html.uv-on .ss-glance,html.uv-on .ss-chip,html.uv-on .ss-banner{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#f4effc;border-radius:22px}
+html.uv-on .toolbar{justify-content:center}
+html.uv-on .sleepsel{color:var(--muted)}
+html.uv-on .quiz{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:26px;color:#fff}
+
+/* ---------- library: a shelf of covers ---------- */
+html.uv-on .lib{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;margin-top:22px}
+html.uv-on .lib li.uv{--c1:#c4b5fd;--c2:#f0abfc;--c3:#241a52;display:grid;grid-template-columns:104px 1fr;grid-template-areas:"spine info" "spine acts";gap:6px 18px;align-items:start;padding:14px;border-radius:28px;background:radial-gradient(100% 120% at 0 0,color-mix(in srgb,var(--c1) 26%,transparent),transparent 62%),rgba(255,255,255,.045);border:1px solid color-mix(in srgb,var(--c1) 34%,rgba(255,255,255,.1));transition:transform .3s,border-color .3s}
+html.uv-on .lib li.uv:hover{transform:translateY(-5px);border-color:var(--c1)}
+.uv-spine{grid-area:spine;position:relative;width:104px;aspect-ratio:3/4.2;border-radius:16px;overflow:hidden;background:radial-gradient(90% 80% at 70% 10%,color-mix(in srgb,var(--c1) 60%,transparent),transparent 70%),linear-gradient(165deg,var(--c3),#08050f);border:1px solid color-mix(in srgb,var(--c1) 45%,transparent);box-shadow:6px 8px 20px -8px #000,inset 4px 0 0 rgba(255,255,255,.12)}
+.uv-spine svg{position:absolute;inset:-6%;width:112%;height:112%}
+html.uv-on .lib li.uv>div:not(.uv-spine):not(.acts){grid-area:info;align-self:center;min-width:0}
+html.uv-on .lib li.uv>div.acts{grid-area:acts;align-self:end;flex-wrap:wrap}
+html.uv-on .lib b{font:700 24px/1.1 "Cardo",serif;color:#fff}
+html.uv-on .lib small{color:var(--muted)}
+
+/* ---------- misc surfaces that used the old light palette ---------- */
+html.uv-on :is(.wlist>*,.wreader,.wform){background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#f4effc;border-radius:24px}
+html.uv-on :is(.wtab){background:rgba(255,255,255,.06);color:#f4effc;border:1px solid rgba(255,255,255,.16)}
+html.uv-on .wtab.on{background:linear-gradient(135deg,var(--w1),var(--w2));color:#0a0618;border-color:transparent}
+
+:focus-visible{outline:3px solid var(--w1);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  #uv-bg i,.uv-art,.uv-hero-art,.uv-portal i,.uv-portal .uv-art{animation:none!important}
+  .tile.uv,.mood.uv,.htier.uv,.uv-r{transition:none!important}
+  html.uv-on .uv-r{opacity:1;transform:none}
+}
+
+/* ---------- overrides of the older tile/scene layers ---------- */
+#genre-grid>.tile.uv,#genre-grid>.ss-tile.uv{background:radial-gradient(90% 70% at 78% 12%,color-mix(in srgb,var(--c1) 52%,transparent),transparent 70%),radial-gradient(80% 70% at 8% 100%,color-mix(in srgb,var(--c2) 34%,transparent),transparent 72%),linear-gradient(165deg,var(--c3),#08050f 92%)!important;border:1px solid color-mix(in srgb,var(--c1) 38%,rgba(255,255,255,.1))!important;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))!important;color:#fff!important}
+#genre-grid>.tile.uv:hover{border-color:var(--c1)!important}
+#genre-grid>.tile.uv::before{display:none!important}
+.tile.uv>.ss-art,.tile.uv>.big,.tile.uv .ss-art{display:none!important}
+#genre-grid>.ss-tile>*:not(.ss-art){position:static}
+#genre-grid>.tile.uv>b,#age-grid>.tile.uv>b{position:relative;z-index:2}
+.tile.uv>b,.mood.uv b{text-wrap:balance;overflow-wrap:break-word;word-break:normal;max-width:100%}
+.tile.uv b{font-size:clamp(20px,1.9vw,26px)}
+html.uv-on .hslide figcaption{display:none}
+html.uv-on #ss-music{background:rgba(255,255,255,.08)!important;color:#f4effc!important;border:1px solid rgba(255,255,255,.2)!important;backdrop-filter:blur(10px);font:600 13px var(--body)!important;border-radius:999px!important;width:auto!important;height:auto!important;padding:10px 16px!important}
+.tile.uv .uv-art{inset:-2% -8% 16% -8%}
+.tile.uv .uv-art svg{width:128%;height:auto;aspect-ratio:1;margin:-2% 0 0 -14%}
+.genre-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.genre-grid .tile.uv{padding:16px 16px 18px}
+@media(min-width:900px){.genre-grid .tile.uv:nth-child(7n+1) .uv-art svg{width:100%;margin:0}}
+
+/* ---------- fixes found in review ---------- */
+#cover.uv-cv>*:not(.uv-poster){display:none!important}
+@media(max-width:760px){html.uv-on .home .hero{height:760px}}
+html.uv-on .lib .acts button[aria-pressed]{width:46px;padding:0;position:relative;font-size:0}
+html.uv-on .lib .acts button[aria-pressed]::before{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;background:rgba(255,255,255,.45);clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%)}
+html.uv-on .lib .acts button[aria-pressed=true]::before{background:linear-gradient(135deg,var(--c1),var(--c2));filter:drop-shadow(0 0 6px var(--c1))}
+html.uv-on #ss-music{opacity:.8}
