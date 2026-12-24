@@ -1,0 +1,76 @@
+/* StorySpark immersive reader.
+   While a story is open, the paragraph you are reading lights up, the words arrive one by one,
+   and the weather, fire, fog, petals or fireflies in the story show up on screen (reader.js).
+   Switch it off with the "Immersive" button. Colours come from theme.css. */
+
+/* ---------- reading column ---------- */
+html.rd-on #s-story #story-body{max-width:36rem;font-family:"Lora","Iowan Old Style","Palatino Linotype",Georgia,serif;line-height:1.95;letter-spacing:.003em;font-kerning:normal;text-wrap:pretty;hyphens:auto;-webkit-hyphens:auto}
+html.rd-on:is([data-tier=tiny],[data-tier=kids]) #s-story #story-body{font-family:inherit;line-height:1.85}
+html.rd-on #s-story #story-body p{margin:0 0 1.5em;transition:opacity .7s ease,transform .7s ease,filter .7s ease;opacity:.34}
+html.rd-on #s-story #story-body p.rd-active{opacity:1}
+html.rd-on #s-story #story-body p.rd-next{opacity:.62}
+html.rd-on #s-story #story-body p.rd-past{opacity:.5}
+html.rd-on #s-story #story-body p.speaking{opacity:1}
+html.rd-on #s-story #story-body h2{margin:3.2em 0 1.4em;text-align:center;font:500 .95em "Lora",Georgia,serif;letter-spacing:.34em;text-transform:uppercase;opacity:.9}
+html.rd-on #s-story #story-body h2::before{content:"";display:block;width:34px;height:1px;margin:0 auto 1.1em;background:currentColor;opacity:.55}
+html.rd-on #s-story #story-title{font-family:"Lora","Iowan Old Style",Georgia,serif;font-weight:500;letter-spacing:.01em;line-height:1.12;text-wrap:balance}
+html.rd-on #s-story .meta{letter-spacing:.08em}
+
+/* ---------- words arrive one at a time ---------- */
+.rd-w{display:inline;opacity:0;filter:blur(3px)}
+p.rd-live .rd-w{animation:rdWord .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0ms) + var(--i,0) * 26ms)}
+p.rd-seen .rd-w{opacity:1;filter:none;animation:none}
+p.rd-next:not(.rd-seen):not(.rd-live) .rd-w{opacity:.3;filter:none}
+@keyframes rdWord{from{opacity:.3;filter:blur(3px)}to{opacity:1;filter:none}}
+
+/* ---------- screen furniture ---------- */
+#rd-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rd-tint{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease;background:radial-gradient(ellipse at 50% 46%,transparent 30%,rgba(0,0,0,.72) 100%)}
+html.rd-on.rd-reading #rd-tint{opacity:calc(.25 + var(--rd-p,0) * .55)}
+html.rd-on.rd-reading #ss-scene .ss-photo{transform:scale(calc(1 + var(--rd-p,0) * .1)) translate3d(0,calc(var(--rd-p,0) * -2.2%),0);transition:transform .8s linear}
+
+#rd-flash,#rd-pulse{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0}
+#rd-flash{background:#dfe8ff;mix-blend-mode:screen}
+#rd-pulse{background:radial-gradient(ellipse at 50% 50%,transparent 38%,rgba(150,0,20,.55) 100%)}
+#rd-flash.go{animation:rdFlash .9s ease-out}
+@keyframes rdFlash{0%{opacity:0}6%{opacity:.75}14%{opacity:.08}24%{opacity:.5}100%{opacity:0}}
+#rd-pulse.go{animation:rdBeat 1s ease-in-out}
+@keyframes rdBeat{0%{opacity:0}12%{opacity:.8}24%{opacity:.15}38%{opacity:.6}100%{opacity:0}}
+#s-story.rd-shake{animation:rdShake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes rdShake{10%,90%{transform:translate3d(-2px,1px,0)}20%,80%{transform:translate3d(4px,-2px,0)}30%,50%,70%{transform:translate3d(-6px,2px,0)}40%,60%{transform:translate3d(6px,-1px,0)}}
+
+/* progress hairline + controls */
+#rd-bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:left;transform:scaleX(var(--rd-p,0));z-index:70;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:linear-gradient(90deg,transparent,var(--accent,#fff));box-shadow:0 0 12px var(--accent,#fff)}
+html.rd-reading #rd-bar{opacity:1}
+#rd-dock{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:65;display:none;gap:8px;align-items:center}
+html.rd-reading #rd-dock{display:flex}
+.rd-btn{appearance:none;border:1px solid rgba(255,255,255,.35);background:rgba(10,8,14,.62);color:#fff;font:600 13px/1 system-ui,sans-serif;padding:11px 15px;border-radius:999px;cursor:pointer;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 26px -10px rgba(0,0,0,.8);transition:background .2s,transform .2s}
+.rd-btn:hover{transform:translateY(-1px)}
+.rd-btn[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.rd-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#rd-toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);z-index:66;pointer-events:none;opacity:0;transition:opacity .6s,transform .6s;
+  background:rgba(10,8,14,.78);color:#f5efe3;font:500 13px/1.4 system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);max-width:90vw;text-align:center}
+#rd-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* the end */
+.rd-end{margin:3.4em auto 1.4em;text-align:center;opacity:0;transform:translateY(14px);transition:opacity 1.6s ease,transform 1.6s ease;pointer-events:none}
+.rd-end.on{opacity:1;transform:none}
+.rd-end b{display:block;font:500 1.05rem "Lora",Georgia,serif;letter-spacing:.5em;text-transform:uppercase;text-indent:.5em}
+.rd-end i{display:block;width:6px;height:6px;margin:1.1em auto 0;border-radius:50%;background:currentColor;box-shadow:0 0 14px 4px currentColor;animation:rdEmber 3.4s ease-in-out infinite}
+@keyframes rdEmber{0%,100%{opacity:.35}50%{opacity:1}}
+html:not(.rd-on) .rd-end{display:none}
+
+/* kids' white cards: keep the dimming gentler so nothing looks greyed out */
+html.rd-on:is([data-tier=tiny],[data-tier=kids]) #s-story #story-body p{opacity:.55}
+html.rd-on:is([data-tier=tiny],[data-tier=kids]) #s-story #story-body p.rd-active{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  html.rd-on #s-story #story-body p{transition:none}
+  .rd-w{opacity:1;filter:none;animation:none!important}
+  #rd-flash.go,#rd-pulse.go,#s-story.rd-shake,.rd-end i{animation:none}
+  html.rd-on.rd-reading #ss-scene .ss-photo{transform:none}
+}
+@media print{#rd-dock,#rd-bar,#rd-toast,#rd-flash,#rd-pulse,.rd-end{display:none!important}
+  html.rd-on #s-story #story-body p{opacity:1!important;filter:none!important}.rd-w{opacity:1!important;filter:none!important}}

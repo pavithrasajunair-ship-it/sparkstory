@@ -22,6 +22,18 @@ t("premium tokens: signed, tamper-proof, expire; payment signature checked", () 
   assert(PM.paymentSignatureOk("order_1", "pay_1", sig, "ks") && !PM.paymentSignatureOk("order_1", "pay_2", sig, "ks"));
   assert(PM.PRICE_PAISE === 49900);
 });
+t("immersive reader: reads the weather, fire and heartbeat out of a paragraph", () => {
+  const R = require("../reader.js");
+  const a = R.analyse("Thunder cracked and the rain poured while her heart was pounding.", "mystery");
+  assert(a.storm > 0 && a.rain >= .85 && a.beat >= .55, JSON.stringify(a));
+  const b = R.analyse("Candles flickered and rose petals drifted past the fire.", "darkromance");
+  assert(b.ember > .9 && b.petal > .5 && b.rain === 0, JSON.stringify(b));
+  const c = R.analyse("She opened the window and smiled.", "default");
+  assert(Object.values(c).every((v) => v === 0), "'window' must not count as wind: " + JSON.stringify(c));
+  const d = R.blend(R.analyse("The rain fell.", "default"), R.analyse("It was quiet.", "default"));
+  assert(d.rain > 0 && d.rain < .85, "weather should linger, not stop dead");
+  const e = R.blend(d, R.analyse("Quiet.", "default")); assert(e.rain < d.rain, "and then fade");
+});
 t("epic stories are long and have no repeated lines (teens and grown-ups)", () => {
   for (const [tier, g] of [["teens", "mystery"], ["adult", "thriller"], ["adult", "darkromance"]]) {
     const r = E.generate({ tier, genre: g, chars: crew.slice(0, 2), length: "epic", seed: 3 });
