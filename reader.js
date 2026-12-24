@@ -174,8 +174,8 @@
 
   /* ---------------------------------------------------------------- particles */
   var parts = [], acc = {}, T = { rain: 0, snow: 0, fog: 0, ember: 0, fly: 0, petal: 0, dust: .5 }, sprites = {}, lastT = 0, nextBolt = 0;
-  var CAP = { rain: 170, snow: 110, fog: 8, ember: 70, fly: 46, petal: 38, dust: 46 };
-  var RATE = { rain: 260, snow: 55, fog: .5, ember: 28, fly: 9, petal: 7, dust: 8 };
+  var CAP = { rain: 150, snow: 90, fog: 7, ember: 55, fly: 34, petal: 16, dust: 26 };
+  var RATE = { rain: 240, snow: 45, fog: .45, ember: 22, fly: 7, petal: 3, dust: 4 };
   function glow(r, g, b) {
     var k = r + ',' + g + ',' + b; if (sprites[k]) return sprites[k];
     var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -197,7 +197,7 @@
     else if (t === 'fog') { p.x = rnd(-300, W * .6); p.y = rnd(H * .2, H * .95); p.vx = rnd(10, 26); p.vy = 0; p.r = rnd(280, 560); p.a = rnd(.07, .15); p.max = rnd(18, 30); }
     else if (t === 'ember') { p.x = rnd(0, W); p.y = H + 10; p.vy = -rnd(40, 120); p.vx = rnd(-20, 30); p.r = rnd(6, 16); p.max = rnd(4, 8); p.col = [255, rnd(120, 175) | 0, 50]; }
     else if (t === 'fly') { p.x = rnd(0, W); p.y = rnd(H * .25, H); p.vx = rnd(-14, 14); p.vy = rnd(-12, 8); p.r = rnd(8, 18); p.max = rnd(8, 16); p.col = accent(); }
-    else if (t === 'petal') { p.x = rnd(-40, W * .5); p.y = rnd(-30, H * .5); p.vx = rnd(60, 130); p.vy = rnd(40, 90); p.r = rnd(4, 8.5); p.rot = rnd(0, 6.28); p.vr = rnd(-2.4, 2.4); p.col = petalCol(); p.a = rnd(.55, .9); }
+    else if (t === 'petal') { p.x = rnd(-40, W * .5); p.y = rnd(-30, H * .5); p.vx = rnd(60, 130); p.vy = rnd(40, 90); p.r = rnd(3, 6); p.rot = rnd(0, 6.28); p.vr = rnd(-2.4, 2.4); p.col = petalCol(); p.a = rnd(.3, .6); }
     else { p.x = rnd(0, W); p.y = rnd(0, H); p.vx = rnd(-6, 6); p.vy = rnd(-9, -2); p.r = rnd(.8, 2); p.max = rnd(7, 14); p.col = lastGenre === 'darkromance' ? [255, 190, 130] : [255, 245, 220]; }
     return p;
   }
@@ -224,7 +224,7 @@
       else if (p.t === 'ember') { p.x += (p.vx + Math.sin(p.life * 3 + p.ph) * 22) * dt; p.y += p.vy * dt; q = p.life / p.max; if (q >= 1 || p.y < -20) { parts.splice(i, 1); continue; } ctx2d.globalAlpha = (1 - q) * (.55 + .45 * Math.sin(p.life * 17 + p.ph)); ctx2d.drawImage(glow(p.col[0], p.col[1], p.col[2]), p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
       else if (p.t === 'fly') { p.x += (p.vx + Math.sin(p.life * .9 + p.ph) * 16) * dt; p.y += (p.vy + Math.cos(p.life * 1.2 + p.ph) * 14) * dt; q = p.life / p.max; if (q >= 1) { parts.splice(i, 1); continue; } ctx2d.globalAlpha = Math.sin(q * Math.PI) * (.45 + .55 * Math.sin(p.life * 2.4 + p.ph) * Math.sin(p.life * 2.4 + p.ph)); ctx2d.drawImage(glow(p.col[0], p.col[1], p.col[2]), p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
       else if (p.t === 'petal') { p.x += (p.vx + gust * 1.6) * dt; p.y += (p.vy + Math.sin(p.life * 2 + p.ph) * 26) * dt; p.rot += p.vr * dt; if (p.x > W + 30 || p.y > H + 30) { parts.splice(i, 1); continue; } ctx2d.globalAlpha = p.a; ctx2d.fillStyle = p.col; ctx2d.save(); ctx2d.translate(p.x, p.y); ctx2d.rotate(p.rot); ctx2d.scale(1, Math.abs(Math.cos(p.life * 2 + p.ph)) * .7 + .3); ctx2d.beginPath(); ctx2d.ellipse(0, 0, p.r * 1.5, p.r, 0, 0, 6.283); ctx2d.fill(); ctx2d.restore(); }
-      else { p.x += p.vx * dt; p.y += p.vy * dt; q = p.life / p.max; if (q >= 1) { parts.splice(i, 1); continue; } ctx2d.globalAlpha = Math.sin(q * Math.PI) * .38; ctx2d.drawImage(glow(p.col[0], p.col[1], p.col[2]), p.x - p.r * 3, p.y - p.r * 3, p.r * 6, p.r * 6); }
+      else { p.x += p.vx * dt; p.y += p.vy * dt; q = p.life / p.max; if (q >= 1) { parts.splice(i, 1); continue; } ctx2d.globalAlpha = Math.sin(q * Math.PI) * .2; ctx2d.drawImage(glow(p.col[0], p.col[1], p.col[2]), p.x - p.r * 1.6, p.y - p.r * 1.6, p.r * 3.2, p.r * 3.2); }
     }
     if (rain.length) {
       ctx2d.globalAlpha = 1; ctx2d.lineWidth = 1.1; ctx2d.lineCap = 'round'; ctx2d.strokeStyle = 'rgba(205,220,255,.34)'; ctx2d.beginPath();
