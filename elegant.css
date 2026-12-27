@@ -199,3 +199,75 @@ html.ss-el.ss-scene-on:not(#z) :is(.chip,.ss-chip,.btn-soft,.btn-ghost,input,tex
 html.ss-el.ss-scene-on:not(#z) :is(input,textarea){border-width:0 0 1px!important}
 html.ss-el.ss-scene-on:not(#z) details{border-color:var(--e-line)!important}
 html.ss-el.ss-scene-on:not(#z) .btn-primary{background:var(--e-ink)!important;color:var(--e-bg)!important}
+
+/* ---------- richer screens: photo cards, a story-so-far bar, avatars, a slow glow ---------- */
+html.ss-el #genre-grid>.ss-tile[data-genre=romance]{--img:url(covers/romance-1.webp);--tone:none}
+html.ss-el #genre-grid>.ss-tile[data-genre=romance2]{--img:url(covers/romance-2.webp);--tone:none}
+html.ss-el #genre-grid>.ss-tile[data-genre=darkromance]{--img:url(covers/darkromance-1.webp);--tone:none}
+html.ss-el #genre-grid>.ss-tile[data-genre=fantasy]{--img:url(covers/fantasy-1.webp);--tone:none}
+html.ss-el #genre-grid>.ss-tile[data-genre=horror]{--img:url(covers/horror-1.webp);--tone:none}
+html.ss-el #genre-grid>.ss-tile[data-genre=mystery]{--img:url(covers/mystery-1.webp);--tone:none}
+html.ss-el #genre-grid>.ss-tile[data-genre=psych]{--img:url(covers/mystery-1.webp);--tone:hue-rotate(60deg) saturate(.8)}
+html.ss-el #genre-grid>.ss-tile[data-genre=adventure]{--img:url(covers/adventure-1.webp);--tone:none}
+html.ss-el #genre-grid>.ss-tile[data-genre=thriller]{--img:url(scenes/thriller-m.webp);--tone:none}
+html.ss-el #genre-grid>.ss-tile[data-genre=scifi]{--img:url(scenes/thriller-m.webp);--tone:hue-rotate(170deg) saturate(.8)}
+html.ss-el #genre-grid>.ss-tile[data-genre=dystopian]{--img:url(scenes/thriller-m.webp);--tone:grayscale(.8)}
+html.ss-el #genre-grid>.ss-tile[data-genre=superhero]{--img:url(scenes/adventure-m.webp);--tone:none}
+html.ss-el #genre-grid>.ss-tile[data-genre=spooky]{--img:url(covers/horror-1.webp);--tone:saturate(.7) brightness(1.2)}
+html.ss-el #genre-grid>.ss-tile[data-genre=friendship]{--img:url(covers/romance-2.webp);--tone:none}
+html.ss-el #genre-grid>.ss-tile[data-genre=comedy]{--img:url(covers/adventure-1.webp);--tone:sepia(.5) saturate(1.2)}
+html.ss-el #genre-grid>.ss-tile[data-genre=drama]{--img:url(covers/romance-2.webp);--tone:grayscale(.5)}
+html.ss-el #genre-grid>.ss-tile[data-genre=historical]{--img:url(covers/mystery-1.webp);--tone:sepia(.7)}
+html.ss-el .age-grid .tile[data-tier=tiny]{--img:url(scenes/fantasy-m.webp)}
+html.ss-el .age-grid .tile[data-tier=kids]{--img:url(scenes/adventure-m.webp)}
+html.ss-el .age-grid .tile[data-tier=teens]{--img:url(scenes/romance-m.webp)}
+html.ss-el .age-grid .tile[data-tier=adult]{--img:url(scenes/darkromance-m.webp)}
+
+html.ss-el #genre-grid>.ss-tile{overflow:hidden;isolation:isolate;min-height:170px;justify-content:flex-end}
+html.ss-el #genre-grid>.ss-tile .ss-art{display:block!important;position:absolute;inset:0;z-index:-1;opacity:1;pointer-events:none;
+  background:linear-gradient(0deg,rgba(13,12,17,.94) 10%,rgba(13,12,17,.62) 60%,rgba(13,12,17,.42)),var(--img) center/cover;filter:var(--tone,none);transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .5s;opacity:.9}
+html.ss-el #genre-grid>.ss-tile .ss-art svg{display:none}
+html.ss-el #genre-grid>.ss-tile:hover .ss-art,html.ss-el #genre-grid>.ss-tile:focus-visible .ss-art{transform:scale(1.07);background:linear-gradient(0deg,rgba(13,12,17,.9) 6%,rgba(13,12,17,.4) 62%,rgba(13,12,17,.18)),var(--img) center/cover}
+html.ss-el #genre-grid>.ss-tile:hover,html.ss-el #genre-grid>.ss-tile:focus-visible{background:rgba(13,12,17,.82)!important}
+html.ss-el #genre-grid>.ss-tile::after{color:#cfc8d8}
+
+html.ss-el .age-grid{gap:0}
+html.ss-el .age-grid .tile{min-height:310px;justify-content:flex-end;overflow:hidden;isolation:isolate;
+  background:linear-gradient(0deg,rgba(13,12,17,.96) 6%,rgba(13,12,17,.5) 58%,rgba(13,12,17,.2)),var(--img) center/cover!important;background-size:cover!important;transition:background-size 1.2s cubic-bezier(.2,.7,.2,1),filter .4s}
+html.ss-el .age-grid .tile:hover{background:linear-gradient(0deg,rgba(13,12,17,.92) 6%,rgba(13,12,17,.3) 60%,rgba(13,12,17,.05)),var(--img) center/cover!important;filter:saturate(1.1)}
+html.ss-el .age-grid .tile b{font-size:30px!important}
+html.ss-el .age-grid .tile small{font-size:15px;color:#d9d3e2!important}
+html.ss-el .age-grid .tile::before{content:"";display:block;width:22px;height:1px;background:var(--e-gold);margin-bottom:6px;transition:width .45s}
+html.ss-el .age-grid .tile:hover::before{width:56px}
+
+/* the story-so-far bar on the characters and length screens */
+.rc-ctx{display:flex;align-items:center;gap:16px;margin:26px 0 8px;padding:10px 18px 10px 10px;border:1px solid var(--e-line);border-radius:12px;background:rgba(13,12,17,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);max-width:560px}
+.rc-ctx[hidden]{display:none}
+.rc-thumb{flex:0 0 58px;height:58px;border-radius:8px;background:linear-gradient(0deg,rgba(13,12,17,.3),transparent),var(--img) center/cover;box-shadow:0 0 0 1px var(--e-line2)}
+.rc-ctx div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rc-ctx b{font:400 22px/1.1 var(--serif)}
+.rc-ctx span{font:italic 400 15px/1.3 var(--serif);color:var(--e-mute)}
+.rc-ctx em{margin-left:auto;font:500 12px var(--sans);letter-spacing:.04em;color:var(--tg,var(--e-gold));border-bottom:1px solid currentColor;padding-bottom:2px;font-style:normal;white-space:nowrap}
+
+/* characters: each person gets an avatar */
+html.ss-el .char{grid-template-columns:auto 1fr minmax(130px,200px) auto auto!important;padding:10px 0}
+.rc-mono{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:italic 400 22px var(--serif);color:var(--e-ink);border:1px solid var(--e-line2);background:radial-gradient(circle at 30% 25%,hsla(var(--h,40),35%,55%,.38),hsla(var(--h,40),30%,30%,.22));transition:background .4s,transform .3s}
+.rc-mono.on{transform:scale(1.04)}
+@media (max-width:700px){html.ss-el .char{grid-template-columns:auto 1fr auto!important}html.ss-el .char input{grid-column:auto!important}}
+
+/* lengths: a little page of text lines, longer for longer stories */
+html.ss-el #length-grid>[data-length]::before{content:"";display:block;width:54px;height:var(--lh,26px);margin-bottom:10px;background:repeating-linear-gradient(0deg,var(--e-line2) 0 1px,transparent 1px 7px)}
+html.ss-el #length-grid>[data-length=short]{--lh:14px}html.ss-el #length-grid>[data-length=medium]{--lh:28px}html.ss-el #length-grid>[data-length=long]{--lh:42px}html.ss-el #length-grid>[data-length=epic]{--lh:56px}
+html.ss-el #length-grid .big{display:none!important}
+html.ss-el #length-grid>[aria-checked=true]::before{background:repeating-linear-gradient(0deg,var(--e-ink) 0 1px,transparent 1px 7px)}
+
+/* a slow glow in the genre's colour behind every screen */
+#rc-aurora{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.5s}
+html.ss-el #rc-aurora{opacity:1}
+#rc-aurora i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(90px);opacity:.2;background:var(--tg,#d8c3a0);will-change:transform}
+#rc-aurora i:first-child{left:-18vmax;top:-26vmax;animation:rcA 46s ease-in-out infinite alternate}
+#rc-aurora i:last-child{right:-24vmax;bottom:-30vmax;opacity:.13;animation:rcB 58s ease-in-out infinite alternate}
+@keyframes rcA{to{transform:translate3d(16vmax,10vmax,0) scale(1.15)}}
+@keyframes rcB{to{transform:translate3d(-14vmax,-8vmax,0) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){#rc-aurora i{animation:none}}
+html.ss-el #length-grid>*{justify-content:flex-end!important;min-height:190px}
