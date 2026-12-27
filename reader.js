@@ -471,10 +471,10 @@
 
   /* ---------------------------------------------------------------- pictures: the backdrop changes shot as the story moves */
   var IMGS = {
-    romance: ['scenes/romance', 'covers/romance-1', 'covers/romance-2'], romance2: ['scenes/romance', 'covers/romance-1', 'covers/romance-2'], drama: ['scenes/romance', 'covers/romance-2'],
+    romance: ['scenes/romance', 'covers/romance-1', 'covers/romance-2'], romance2: ['scenes/romance', 'covers/romance-1', 'covers/romance-2'], drama: ['genres/drama', 'scenes/romance', 'covers/romance-2'],
     darkromance: ['scenes/darkromance', 'covers/darkromance-1', 'covers/darkromance-2'], fantasy: ['scenes/fantasy', 'covers/fantasy-1', 'covers/fantasy-2'],
-    horror: ['scenes/horror', 'covers/horror-1'], mystery: ['scenes/mystery', 'covers/mystery-1'], psych: ['scenes/mystery', 'covers/mystery-1'], thriller: ['scenes/thriller', 'scenes/mystery'],
-    adventure: ['scenes/adventure', 'covers/adventure-1']
+    horror: ['scenes/horror', 'covers/horror-1'], mystery: ['scenes/mystery', 'covers/mystery-1'], psych: ['genres/psych', 'scenes/mystery', 'covers/mystery-1'], thriller: ['genres/thriller', 'scenes/thriller', 'scenes/mystery'],
+    adventure: ['scenes/adventure', 'genres/adventure', 'covers/adventure-1'], superhero: ['genres/superhero', 'genres/thriller'], scifi: ['genres/scifi', 'genres/dystopian'], dystopian: ['genres/dystopian', 'genres/thriller'], humor: ['genres/comedy', 'scenes/adventure'], spooky: ['genres/spooky', 'scenes/horror'], historical: ['genres/historical', 'scenes/mystery']
   };
   var shotsEl, shotEls = [], seq = [], seqKey = '', shotIdx = -1, shotFlip = 0;
   function shotsInit() {
