@@ -123,7 +123,10 @@
     return out;
   }
   function play(name, delay) {
-    if (!on || !any() || !FX[name] || !ensure()) return false;
+    if (!on || !any() || !FX[name]) return false;
+    /* the bright interface jingles are for little ones and kids only; older readers get the soft sounds from uisound.js */
+    if (!kid() && { tap: 1, pop: 1, back: 1, sparkle: 1, ready: 1 }[name]) { if (name === "ready" && window.SSUI) window.SSUI.play("confirm"); return false; }
+    if (!ensure()) return false;
     try { FX[name](ac.currentTime + (delay || 0.02)); } catch (e) {} return true;
   }
   function cue(text) {
