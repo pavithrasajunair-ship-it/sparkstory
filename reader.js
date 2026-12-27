@@ -399,11 +399,49 @@
       var sc = [50, 53, 57, 60, 62, 65]; if (n % 64 === 0) pad([38, 45, 53], t, 14, .06, 600);
       if (rb() < .7) note(mtof(sc[(n * 3 + Math.floor(n / 16)) % sc.length] + (n % 8 < 4 ? 12 : 0)), t, .22 + .15 * L, { dur: .5, gain: .1, parts: [[1, 'sawtooth', .6], [2, 'square', .2]], lp: 2600 });
     } },
+    hero: { bpm: 96, sub: 2, step: function (t, n, spb, L) {
+      var ch = [[43, 50, 55, 59], [41, 48, 53, 57], [36, 43, 48, 52], [38, 45, 50, 54]][Math.floor(n / 16) % 4], i = n % 16;
+      if (i === 0) { note(mtof(ch[0]), t, .9, { dur: 4, gain: .3 }); pad(ch, t, 8, .08 + .05 * L, 1100); }
+      if (i % 4 === 0) drum(t, .2 + .3 * L); if (i % 8 === 4) click(t, .09);
+      if ([0, 3, 6, 8, 11, 14].indexOf(i) >= 0 && rb() < .85) note(mtof(ch[(i / 3 | 0) % 4] + 24), t, .35 + .3 * L, { dur: 1.2, parts: [[1, 'triangle', 1], [2, 'sine', .3]], gain: .14 });
+    } },
+    dystopia: { bpm: 60, sub: 2, step: function (t, n, spb, L) {
+      if (n % 32 === 0) pad([31, 38, 43, 46], t, 16, .08, 320);
+      if (n % 8 === 0) { var o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = 55; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.14 + .08 * L, t + .06); g.gain.exponentialRampToValueAtTime(.0001, t + 1.4); o.connect(g); g.connect(bus()); o.start(t); o.stop(t + 1.5); }
+      if (n % 4 === 2) click(t, .05 + .05 * L); if (rb() < .09) note(mtof(pick([69, 72, 75, 77])), t, .3, { dur: 4, parts: BELL, gain: .07 });
+    } },
+    humor: { bpm: 108, sub: 2, step: function (t, n, spb, L) {
+      var sc = [60, 62, 64, 67, 69, 72], i = n % 8, ch = [48, 48, 53, 55][Math.floor(n / 8) % 4];
+      if (i % 4 === 0) note(mtof(ch), t, .7, { dur: .45, gain: .22, parts: [[1, 'triangle', 1]] });
+      if (i % 2 === 1 || rb() < .3) note(mtof(sc[Math.floor(rb() * sc.length)] + (rb() < .3 ? 12 : 0)), t, .4 + .2 * rb(), { dur: .35, gain: .13, parts: [[1, 'triangle', 1], [2, 'sine', .25]] });
+      if (n % 16 === 15 && rb() < .5) note(mtof(84), t, .4, { dur: 1.2, parts: BELL, gain: .08 });
+    } },
+    friends: { bpm: 72, sub: 2, step: function (t, n, spb, L) {
+      var ch = [[48, 55, 60, 64], [45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59]][Math.floor(n / 8) % 4], i = n % 8, pat = [0, 2, 1, 3, 2, 1, 3, 2];
+      note(mtof(ch[pat[i]] + (i > 3 ? 12 : 0)), t + (rb() - .5) * .015, .45 + .25 * L, { dur: 1.9, gain: .2, parts: [[1, 'triangle', 1], [2, 'sine', .35], [3, 'sine', .1]] });
+      if (i === 0) pad(ch.slice(0, 3), t, 6, .05, 700); if (i === 6 && rb() < .4) note(mtof(pick(PENT.major)), t, .35, { dur: 2.4, parts: HARP, gain: .12 });
+    } },
+    historical: { bpm: 66, sub: 2, step: function (t, n, spb, L) {
+      var ch = [[50, 57, 62, 65], [46, 53, 58, 62], [43, 50, 55, 58], [45, 52, 57, 61]][Math.floor(n / 16) % 4], i = n % 16;
+      if (i === 0) { note(mtof(ch[0] - 12), t, .8, { dur: 5, gain: .26 }); pad(ch.slice(1), t, 9, .07, 650); }
+      if (i % 2 === 0) note(mtof(ch[[1, 2, 3, 2, 1, 3, 2, 3][(i / 2) % 8] ] + 12), t, .35 + .25 * L, { dur: 1.4, gain: .15, parts: [[1, 'sawtooth', .35], [2, 'triangle', .4], [3, 'sine', .15]], lp: 2400 });
+    } },
+    spooky: { bpm: 50, sub: 2, step: function (t, n, spb, L) {
+      var i = n % 12, sc = [62, 65, 68, 69, 72, 74];
+      if (n % 32 === 0) pad([38, 45, 50], t, 14, .06, 480);
+      if (i % 3 === 0 && rb() < .75) note(mtof(sc[(n / 3 | 0) % sc.length] + 12), t, .35 + .2 * L, { dur: 2.6, parts: BOX, gain: .17 });
+      if (rb() < .05) FOL.creak(t); if (rb() < .06) note(mtof(pick([81, 84, 87])), t, .25, { dur: 4, parts: BELL, gain: .07 });
+    } },
+    animals: { bpm: 68, sub: 2, step: function (t, n, spb, L) {
+      if (n % 32 === 0) pad([43, 50, 55], t, 14, .05, 750);
+      if (rb() < .5) { walk = Math.max(0, Math.min(5, walk + pick([-1, 1, 1, -2, 2]))); note(mtof(PENT.major[walk]), t, .4 + .2 * rb(), { dur: 1.8, gain: .14, parts: [[1, 'sine', 1], [2, 'sine', .12], [3, 'triangle', .05]] }); }
+      if (n % 16 === 6 && rb() < .5) note(mtof(pick([86, 88, 91, 93])), t, .2, { dur: .5, gain: .06, parts: [[1, 'sine', 1]] });
+    } },
     bedtime: { bpm: 54, sub: 2, step: function (t, n) {
       if (n % 32 === 0) pad([48, 55, 60], t, 14, .05, 700); if (rb() < .5) { walk = Math.max(0, Math.min(5, walk + pick([-1, 1, 1, -2, 2]))); note(mtof(PENT.major[walk] - 12), t, .5, { dur: 2.6, parts: BOX, gain: .2 }); }
     } }
   };
-  var SCORE_FOR = { romance: 'romance', romance2: 'romance', drama: 'romance', darkromance: 'dark', fantasy: 'fantasy', mystery: 'mystery', psych: 'mystery', thriller: 'thriller', horror: 'horror', adventure: 'adventure', humor: 'adventure', scifi: 'scifi', bedtime: 'bedtime' };
+  var SCORE_FOR = { romance: 'romance', romance2: 'romance', drama: 'romance', darkromance: 'dark', fantasy: 'fantasy', mystery: 'mystery', psych: 'mystery', thriller: 'thriller', horror: 'horror', adventure: 'adventure', humor: 'humor', comedy: 'humor', scifi: 'scifi', bedtime: 'bedtime', hero: 'hero', superhero: 'hero', dystopian: 'dystopia', friends: 'friends', friendship: 'friends', historical: 'historical', spooky: 'spooky', animals: 'animals' };
   function scoreKey() { var t = tier(); if (t === 'tiny') return 'bedtime'; return SCORE_FOR[genre()] || 'bedtime'; }
   function intensity() { var m = Math.max(targets.beat || 0, targets.storm || 0, targets.shake || 0); var pr = parseFloat(html.style.getPropertyValue('--rd-p')) || 0; return Math.min(1, .25 + .4 * pr + .35 * m); }
   function scoreTick() {
