@@ -26,7 +26,7 @@
   var LEVEL = { storm: 1, rain: 1, fog: 1, snow: 1, ember: 1, fly: 1, petal: 1, beat: 1, shake: 1, sea: 1, night: 1 };
   /* what each kind of story feels like when the words say nothing in particular */
   var BASE = {
-    horror: { fog: .3, night: .5 }, darkromance: { ember: .3, night: .3 }, romance: { petal: .22, night: .15 },
+    horror: { fog: .3, night: .5 }, darkromance: { ember: .3, night: .3 }, romance: { petal: .18, night: .15, fly: .3 },
     fantasy: { fly: .35 }, mystery: { rain: .22, fog: .12, night: .4 }, thriller: { rain: .16, night: .4 },
     adventure: { petal: .12 }, scifi: { fly: .3 }, bedtime: { fly: .35, night: .4 }, fairy: { fly: .35 }, drama: { rain: .1 }, humor: {}, 'default': {}
   };
@@ -99,12 +99,13 @@
   window.addEventListener('resize', function () { sizeFx(); });
 
   function setImmersive(v) {
-    immersive = !!v; put(KEY_ON, immersive ? 'on' : 'off'); html.classList.toggle('rd-on', immersive); if (btnI) btnI.setAttribute('aria-pressed', immersive ? 'true' : 'false');
+    immersive = !!v; put(KEY_ON, immersive ? 'on' : 'off'); if (!immersive) shotsOff(); else if (reading) { shotsInit(); } html.classList.toggle('rd-on', immersive); if (btnI) btnI.setAttribute('aria-pressed', immersive ? 'true' : 'false');
     if (immersive) { if (reading) { idx = -1; update(true); startLoop(); if (ambient) audioTargets(targets, false); } } else { stopLoop(); clearParas(); audioFade(); }
   }
   function setAmbient(v) {
     ambient = !!v; put(KEY_AMB, ambient ? 'on' : 'off'); if (btnA) btnA.setAttribute('aria-pressed', ambient ? 'true' : 'false');
-    if (ambient) { if (audioStart()) audioTargets(targets, false); say('Ambient sound on. Turn your volume up a little.'); } else audioFade();
+    html.classList.toggle('rd-amb', ambient);
+    if (ambient) { try { window.__ss && __ss.Music.stop(); } catch (e) {} if (audioStart()) audioTargets(targets, false); say('Ambient sound on. Turn your volume up a little.'); } else audioFade();
   }
 
   /* ---------------------------------------------------------------- paragraphs */
@@ -140,7 +141,7 @@
     var line = readLine(), vh = window.innerHeight, i, r, next = paras.length - 1;
     for (i = 0; i < paras.length; i++) { r = paras[i].getBoundingClientRect(); if (r.bottom >= line) { next = i; break; } }
     var br = bodyEl.getBoundingClientRect(), p = (line - br.top) / Math.max(1, br.height); p = p < 0 ? 0 : p > 1 ? 1 : p;
-    html.style.setProperty('--rd-p', p.toFixed(3));
+    html.style.setProperty('--rd-p', p.toFixed(3)); shotAt(p);
     var lastR = paras[paras.length - 1].getBoundingClientRect(), end = $('rd-end'); if (end) end.classList.toggle('on', immersive && lastR.bottom < vh * .78);
     if (!immersive) return;
     if (next === idx && !force) return;
@@ -161,7 +162,8 @@
   function moment(p) {
     var g = genre(), now = analyse(p.textContent, g); lastGenre = g;
     targets = blend(targets, now); tops = now;
-    audioTargets(targets, false);
+    audioTargets(targets, false); foleyFor(p.textContent);
+    html.style.setProperty('--rd-pc', /romance|drama/.test(g) ? 'rgba(210,100,135,.5)' : 'rgba(150,0,20,.55)');
     clearInterval(beatT);
     if (!reduce && now.beat >= .75) {
       var n = 0; beatPulse(); beatT = setInterval(function () { if (++n > 5) { clearInterval(beatT); return; } beatPulse(); }, 1100);
@@ -174,8 +176,8 @@
 
   /* ---------------------------------------------------------------- particles */
   var parts = [], acc = {}, T = { rain: 0, snow: 0, fog: 0, ember: 0, fly: 0, petal: 0, dust: .5 }, sprites = {}, lastT = 0, nextBolt = 0;
-  var CAP = { rain: 150, snow: 90, fog: 7, ember: 55, fly: 34, petal: 16, dust: 26 };
-  var RATE = { rain: 240, snow: 45, fog: .45, ember: 22, fly: 7, petal: 3, dust: 4 };
+  var CAP = { rain: 150, snow: 90, fog: 7, ember: 55, fly: 34, petal: 16, dust: 26, drop: 20 };
+  var RATE = { rain: 240, snow: 45, fog: .45, ember: 22, fly: 7, petal: 3, dust: 4, drop: 1.4 };
   function glow(r, g, b) {
     var k = r + ',' + g + ',' + b; if (sprites[k]) return sprites[k];
     var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -196,7 +198,8 @@
     else if (t === 'snow') { p.x = rnd(0, W); p.y = -10; p.vy = rnd(36, 90); p.vx = rnd(-18, 18); p.r = rnd(1, 3.2); p.a = rnd(.45, .9); }
     else if (t === 'fog') { p.x = rnd(-300, W * .6); p.y = rnd(H * .2, H * .95); p.vx = rnd(10, 26); p.vy = 0; p.r = rnd(280, 560); p.a = rnd(.07, .15); p.max = rnd(18, 30); }
     else if (t === 'ember') { p.x = rnd(0, W); p.y = H + 10; p.vy = -rnd(40, 120); p.vx = rnd(-20, 30); p.r = rnd(6, 16); p.max = rnd(4, 8); p.col = [255, rnd(120, 175) | 0, 50]; }
-    else if (t === 'fly') { p.x = rnd(0, W); p.y = rnd(H * .25, H); p.vx = rnd(-14, 14); p.vy = rnd(-12, 8); p.r = rnd(8, 18); p.max = rnd(8, 16); p.col = accent(); }
+    else if (t === 'drop') { p.x = rnd(0, W); p.y = rnd(0, H * .85); p.r = rnd(2, 5.5); p.max = rnd(16, 34); p.sl = 0; p.ty = p.y; p.nx = rnd(2, 7); }
+    else if (t === 'fly') { p.bk = /romance|drama/.test(lastGenre); p.x = rnd(0, W); p.y = rnd(H * .25, H); p.vx = rnd(-14, 14); p.vy = rnd(-12, 8); p.r = p.bk ? rnd(20, 50) : rnd(8, 18); p.max = p.bk ? rnd(12, 22) : rnd(8, 16); p.col = p.bk ? pick([[255, 196, 170], [255, 150, 175], [255, 220, 190]]) : accent(); }
     else if (t === 'petal') { p.x = rnd(-40, W * .5); p.y = rnd(-30, H * .5); p.vx = rnd(60, 130); p.vy = rnd(40, 90); p.r = rnd(3, 6); p.rot = rnd(0, 6.28); p.vr = rnd(-2.4, 2.4); p.col = petalCol(); p.a = rnd(.3, .6); }
     else { p.x = rnd(0, W); p.y = rnd(0, H); p.vx = rnd(-6, 6); p.vy = rnd(-9, -2); p.r = rnd(.8, 2); p.max = rnd(7, 14); p.col = lastGenre === 'darkromance' ? [255, 190, 130] : [255, 245, 220]; }
     return p;
@@ -208,7 +211,8 @@
     var k, p, i;
     for (k in T) { var goal = k === 'dust' ? .55 : (targets[k] || 0); T[k] += (goal - T[k]) * (1 - Math.exp(-dt * 1.1)); }
     var rainK = Math.max(T.rain, (targets.storm || 0) * .9);
-    var rates = { rain: RATE.rain * rainK, snow: RATE.snow * T.snow, fog: RATE.fog * T.fog, ember: RATE.ember * T.ember, fly: RATE.fly * T.fly, petal: RATE.petal * T.petal, dust: RATE.dust * T.dust };
+    var winOK = !lastGenre || /romance|drama|mystery|thriller|psych|default/.test(lastGenre);
+    var rates = { drop: winOK && rainK > .4 ? RATE.drop * rainK : 0, rain: RATE.rain * rainK, snow: RATE.snow * T.snow, fog: RATE.fog * T.fog, ember: RATE.ember * T.ember, fly: RATE.fly * T.fly, petal: RATE.petal * T.petal, dust: RATE.dust * T.dust };
     var counts = {}; for (i = 0; i < parts.length; i++) counts[parts[i].t] = (counts[parts[i].t] || 0) + 1;
     for (k in rates) { acc[k] = (acc[k] || 0) + rates[k] * dt; while (acc[k] >= 1) { acc[k]--; if ((counts[k] || 0) < CAP[k]) { parts.push(spawn(k)); counts[k] = (counts[k] || 0) + 1; } } }
     if ((targets.storm || 0) > .3) { if (!nextBolt) nextBolt = now + rnd(2500, 6000); if (now > nextBolt) { flash(); nextBolt = now + rnd(6000, 12000); } } else nextBolt = 0;
@@ -219,10 +223,13 @@
     for (i = parts.length - 1; i >= 0; i--) {
       p = parts[i]; p.life += dt;
       if (p.t === 'rain') { p.x += (p.vx + gust) * dt; p.y += p.vy * dt; if (p.y > H + 30) { parts.splice(i, 1); continue; } rain.push(p); }
+      else if (p.t === 'drop') { q = p.life / p.max; if (q >= 1) { parts.splice(i, 1); continue; } p.nx -= dt; if (p.nx < 0 && !p.sl) { p.sl = rnd(.5, 1.4); p.nx = rnd(3, 8); } if (p.sl > 0) { p.sl -= dt; p.y += 46 * dt; } var a = Math.sin(q * Math.PI);
+        ctx2d.globalAlpha = a * .22; ctx2d.strokeStyle = '#dfe9ff'; ctx2d.lineWidth = 1; ctx2d.beginPath(); ctx2d.arc(p.x, p.y, p.r, 0, 6.283); ctx2d.stroke(); ctx2d.globalAlpha = a * .08; ctx2d.fillStyle = '#cfe0ff'; ctx2d.fill(); ctx2d.globalAlpha = a * .5; ctx2d.fillStyle = '#fff'; ctx2d.beginPath(); ctx2d.arc(p.x - p.r * .3, p.y - p.r * .35, p.r * .22, 0, 6.283); ctx2d.fill();
+        if (p.y - p.ty > 6) { ctx2d.globalAlpha = a * .07; ctx2d.strokeStyle = '#dfe9ff'; ctx2d.beginPath(); ctx2d.moveTo(p.x, p.ty); ctx2d.lineTo(p.x, p.y - p.r); ctx2d.stroke(); } }
       else if (p.t === 'snow') { p.x += (p.vx + gust * .6 + Math.sin(p.life * 1.3 + p.ph) * 18) * dt; p.y += p.vy * dt; if (p.y > H + 10) { parts.splice(i, 1); continue; } ctx2d.globalAlpha = p.a; ctx2d.fillStyle = '#fff'; ctx2d.beginPath(); ctx2d.arc(p.x, p.y, p.r, 0, 6.283); ctx2d.fill(); }
       else if (p.t === 'fog') { p.x += p.vx * dt; q = p.life / p.max; if (q >= 1) { parts.splice(i, 1); continue; } ctx2d.globalAlpha = p.a * Math.sin(q * Math.PI) * (.4 + T.fog); ctx2d.drawImage(fogSprite(), p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
       else if (p.t === 'ember') { p.x += (p.vx + Math.sin(p.life * 3 + p.ph) * 22) * dt; p.y += p.vy * dt; q = p.life / p.max; if (q >= 1 || p.y < -20) { parts.splice(i, 1); continue; } ctx2d.globalAlpha = (1 - q) * (.55 + .45 * Math.sin(p.life * 17 + p.ph)); ctx2d.drawImage(glow(p.col[0], p.col[1], p.col[2]), p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
-      else if (p.t === 'fly') { p.x += (p.vx + Math.sin(p.life * .9 + p.ph) * 16) * dt; p.y += (p.vy + Math.cos(p.life * 1.2 + p.ph) * 14) * dt; q = p.life / p.max; if (q >= 1) { parts.splice(i, 1); continue; } ctx2d.globalAlpha = Math.sin(q * Math.PI) * (.45 + .55 * Math.sin(p.life * 2.4 + p.ph) * Math.sin(p.life * 2.4 + p.ph)); ctx2d.drawImage(glow(p.col[0], p.col[1], p.col[2]), p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
+      else if (p.t === 'fly') { p.x += (p.vx + Math.sin(p.life * .9 + p.ph) * 16) * dt; p.y += (p.vy + Math.cos(p.life * 1.2 + p.ph) * 14) * dt; q = p.life / p.max; if (q >= 1) { parts.splice(i, 1); continue; } ctx2d.globalAlpha = Math.sin(q * Math.PI) * (.45 + .55 * Math.sin(p.life * 2.4 + p.ph) * Math.sin(p.life * 2.4 + p.ph)) * (p.bk ? .5 : 1); ctx2d.drawImage(glow(p.col[0], p.col[1], p.col[2]), p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
       else if (p.t === 'petal') { p.x += (p.vx + gust * 1.6) * dt; p.y += (p.vy + Math.sin(p.life * 2 + p.ph) * 26) * dt; p.rot += p.vr * dt; if (p.x > W + 30 || p.y > H + 30) { parts.splice(i, 1); continue; } ctx2d.globalAlpha = p.a; ctx2d.fillStyle = p.col; ctx2d.save(); ctx2d.translate(p.x, p.y); ctx2d.rotate(p.rot); ctx2d.scale(1, Math.abs(Math.cos(p.life * 2 + p.ph)) * .7 + .3); ctx2d.beginPath(); ctx2d.ellipse(0, 0, p.r * 1.5, p.r, 0, 0, 6.283); ctx2d.fill(); ctx2d.restore(); }
       else { p.x += p.vx * dt; p.y += p.vy * dt; q = p.life / p.max; if (q >= 1) { parts.splice(i, 1); continue; } ctx2d.globalAlpha = Math.sin(q * Math.PI) * .2; ctx2d.drawImage(glow(p.col[0], p.col[1], p.col[2]), p.x - p.r * 1.6, p.y - p.r * 1.6, p.r * 3.2, p.r * 3.2); }
     }
@@ -290,10 +297,11 @@
     setL('rain', rainK * .42); setL('wind', .05 + (tg.petal || 0) * .22 + (tg.storm || 0) * .35 + (tg.snow || 0) * .3 + (tg.fog || 0) * .12);
     setL('sea', (tg.sea || 0) * .4); setL('fire', (tg.ember || 0) * .5);
     setL('night', rainK > .3 ? 0 : Math.max(tg.night || 0, tg.fly || 0) * .09);
-    setL('drone', kid ? 0 : (.16 + (tg.beat || 0) * .12));
+    setL('drone', kid ? 0 : (SCORE_FOR[genre()] && ['horror', 'mystery', 'thriller'].indexOf(SCORE_FOR[genre()]) < 0 ? .06 : .16) + (tg.beat || 0) * .1);
     if (!kid) droneFor(genre());
+    scoreStart();
   }
-  function audioFade() { if (!AC || !M) return; M.gain.setTargetAtTime(0, AC.currentTime, .5); }
+  function audioFade() { scoreStop(); if (!AC || !M) return; M.gain.setTargetAtTime(0, AC.currentTime, .5); }
   function thunder() {
     if (!AC || !ambient || AC.state !== 'running') return; var t = AC.currentTime, s = noiseSrc(false), f = filt('lowpass', 420), g = AC.createGain();
     f.frequency.setValueAtTime(420, t); f.frequency.exponentialRampToValueAtTime(70, t + 2.6); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.95, t + .08); g.gain.exponentialRampToValueAtTime(.0001, t + 3);
@@ -311,6 +319,181 @@
     else if (reading && ambient && audioStart()) audioTargets(targets, false);
   });
 
+  /* ---------------------------------------------------------------- the score: music that fits the kind of story */
+  var BUS = null, SC = { timer: 0, next: 0, n: 0, key: '' };
+  function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function rb() { return Math.random(); }
+  function bus() {
+    if (BUS || !AC) return BUS;
+    var inp = AC.createGain(), dry = AC.createGain(), wet = AC.createGain(); dry.gain.value = .85; wet.gain.value = .5; inp.connect(dry); dry.connect(M);
+    [[.037, .44, 3000], [.061, .4, 2500], [.097, .36, 2100], [.151, .32, 1700], [.233, .28, 1400]].forEach(function (d) {
+      var dl = AC.createDelay(1), fb = AC.createGain(), lp = filt('lowpass', d[2]); dl.delayTime.value = d[0]; fb.gain.value = d[1]; inp.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet);
+    });
+    wet.connect(M); BUS = inp; return BUS;
+  }
+  var PIANO = [[1, 'sine', 1], [2, 'triangle', .3], [3, 'sine', .1], [4, 'sine', .05]], BOX = [[1, 'sine', 1], [4, 'sine', .35], [6.3, 'sine', .12]], HARP = [[1, 'triangle', 1], [2, 'sine', .4], [3, 'sine', .15]], BELL = [[1, 'sine', 1], [2.76, 'sine', .45], [5.4, 'sine', .2], [8.9, 'sine', .08]];
+  function note(f, t, vel, o) {
+    o = o || {}; var dur = o.dur || 2.4, g = AC.createGain(), lp = filt('lowpass', 5200);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel * (o.gain || .2), t + (o.atk || .006)); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    lp.frequency.setValueAtTime(o.lp || 5200, t); lp.frequency.exponentialRampToValueAtTime(900, t + dur * .7);
+    (o.parts || PIANO).forEach(function (q) { var os = AC.createOscillator(), pg = AC.createGain(); os.type = q[1]; os.frequency.value = f * q[0]; os.detune.value = (rb() - .5) * 7; pg.gain.value = q[2]; os.connect(pg); pg.connect(g); os.start(t); os.stop(t + dur + .1); });
+    g.connect(lp); lp.connect(bus());
+  }
+  function pad(ms, t, dur, gain, cut) {
+    ms.forEach(function (m, i) {
+      [-7, 6].forEach(function (d) {
+        var os = AC.createOscillator(), g = AC.createGain(), lp = filt('lowpass', cut || 700); os.type = 'sawtooth'; os.frequency.value = mtof(m); os.detune.value = d + i;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime((gain || .05) / ms.length, t + dur * .42); g.gain.linearRampToValueAtTime(0, t + dur); os.connect(lp); lp.connect(g); g.connect(bus()); os.start(t); os.stop(t + dur + .1);
+      });
+    });
+  }
+  function click(t, v) { var s = noiseSrc(true), f = filt('highpass', 4200), g = AC.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .03); s.connect(f); f.connect(g); g.connect(M); s.start(t); s.stop(t + .05); }
+  function drum(t, v) { var o = AC.createOscillator(), g = AC.createGain(); o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(42, t + .22); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .45); o.connect(g); g.connect(bus()); o.start(t); o.stop(t + .5); }
+  function pick(a) { return a[Math.floor(rb() * a.length)]; }
+  var CH = {
+    romance: [[48, 55, 59, 64, 67], [45, 52, 55, 60, 64], [41, 48, 52, 57, 60], [43, 50, 55, 59, 64]],
+    dark: [[38, 45, 50, 53, 57], [34, 41, 46, 50, 53], [43, 50, 55, 58, 62], [45, 52, 55, 61, 64]]
+  };
+  var PENT = { major: [72, 74, 76, 79, 81, 84], dark: [62, 65, 69, 70, 74, 77], lyd: [62, 64, 66, 69, 71, 74, 76, 78, 81, 83, 86], kal: [62, 64, 67, 69, 71, 74] };
+  var walk = 3;
+  var PATT = {
+    romance: { bpm: 56, sub: 2, step: function (t, n, spb, L) {
+      var i = n % 8, ch = CH.romance[Math.floor(n / 8) % 4], ap = [1, 2, 3, 4, 3, 2, 4, 3];
+      if (i === 0) { note(mtof(ch[0]), t, .85, { dur: 5, gain: .26 }); pad(ch.slice(1, 4), t, 7.5, .07 + .05 * L, 800); }
+      if (i !== 7 || rb() < .5) note(mtof(ch[ap[i]] + (i > 3 ? 12 : 0)), t + (rb() - .5) * .02, .4 + .35 * L * rb() + .15, { dur: 3 });
+      if (i === 4 && rb() < .55) note(mtof(pick(PENT.major)), t, .5, { dur: 3.4, parts: BOX, gain: .16 });
+    } },
+    dark: { bpm: 46, sub: 2, step: function (t, n, spb, L) {
+      var i = n % 8, ch = CH.dark[Math.floor(n / 8) % 4];
+      if (i === 0) { note(mtof(ch[0]), t, .9, { dur: 6, gain: .3 }); pad(ch.slice(0, 3), t, 9, .09 + .05 * L, 420); }
+      if (i % 2 === 0 && rb() < .8) note(mtof(ch[1 + (i / 2) % 4]), t, .35 + .3 * L, { dur: 3.4 });
+      if (i === 5 && rb() < .5) note(mtof(pick(PENT.dark) + 12), t, .45, { dur: 4, parts: BOX, gain: .14 });
+    } },
+    fantasy: { bpm: 64, sub: 2, step: function (t, n, spb, L) {
+      if (n % 32 === 0) pad([38, 45, 52, 57], t, 14, .08, 900);
+      if (rb() < .42 + .2 * L) { walk = Math.max(0, Math.min(PENT.lyd.length - 1, walk + pick([-2, -1, 1, 2]))); note(mtof(PENT.lyd[walk]), t, .45 + .3 * rb(), { dur: 3, parts: HARP, gain: .17 }); }
+      if (n % 16 === 8 && rb() < .6) for (var k = 0; k < 5; k++) note(mtof(PENT.lyd[k * 2]), t + k * .08, .3 + k * .05, { dur: 3.2, parts: HARP, gain: .14 });
+      if (rb() < .07) note(mtof(pick([88, 91, 93, 95])), t, .3, { dur: 5, parts: BELL, gain: .09 });
+    } },
+    mystery: { bpm: 52, sub: 1, step: function (t, n, spb, L) {
+      if (n % 12 === 0) pad([33, 40, 46], t, 12, .06, 380);
+      if (rb() < .45) note(mtof(pick([33, 40, 45, 36])), t, .7, { dur: 5, gain: .27 });
+      if (rb() < .12 + .1 * L) note(mtof(pick([81, 84, 88, 78])), t, .3, { dur: 4.5, parts: BELL, gain: .08 });
+      click(t, .07);
+    } },
+    thriller: { bpm: 84, sub: 1, step: function (t, n, spb, L) {
+      note(mtof(28), t, .55 + .4 * L, { dur: .6, gain: .32, parts: [[1, 'sine', 1], [2, 'sine', .2]] }); if (n % 2) click(t + spb / 2, .05 + .06 * L);
+      if (n % 16 === 0) pad([33, 40, 45], t, 16, .06, 360); if (n % 4 === 3 && rb() < .5) note(mtof(pick([57, 58, 60])), t, .25, { dur: 2, gain: .1 });
+    } },
+    horror: { bpm: 40, sub: 1, step: function (t) {
+      var r = rb();
+      if (r < .1) note(mtof(pick([52, 55, 58])), t, .4, { dur: 7, parts: BELL, gain: .1 });
+      else if (r < .18) { var o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(1900, t); o.frequency.exponentialRampToValueAtTime(1250, t + 4); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.025, t + 2); g.gain.linearRampToValueAtTime(0, t + 4.2); o.connect(g); g.connect(bus()); o.start(t); o.stop(t + 4.3); }
+      else if (r < .25) FOL.creak(t); else if (r < .31) drum(t, .35);
+    } },
+    adventure: { bpm: 76, sub: 2, step: function (t, n, spb, L) {
+      if (n % 16 === 0) pad([38, 45, 50, 57], t, 12, .07, 900); if (rb() < .52) note(mtof(pick(PENT.kal) + (rb() < .3 ? 12 : 0)), t, .4 + .3 * rb(), { dur: 1.6, parts: [[1, 'triangle', 1], [3, 'sine', .15]], gain: .16 });
+      if (n % 8 === 0) drum(t, .22 + .3 * L);
+    } },
+    scifi: { bpm: 92, sub: 4, step: function (t, n, spb, L) {
+      var sc = [50, 53, 57, 60, 62, 65]; if (n % 64 === 0) pad([38, 45, 53], t, 14, .06, 600);
+      if (rb() < .7) note(mtof(sc[(n * 3 + Math.floor(n / 16)) % sc.length] + (n % 8 < 4 ? 12 : 0)), t, .22 + .15 * L, { dur: .5, gain: .1, parts: [[1, 'sawtooth', .6], [2, 'square', .2]], lp: 2600 });
+    } },
+    bedtime: { bpm: 54, sub: 2, step: function (t, n) {
+      if (n % 32 === 0) pad([48, 55, 60], t, 14, .05, 700); if (rb() < .5) { walk = Math.max(0, Math.min(5, walk + pick([-1, 1, 1, -2, 2]))); note(mtof(PENT.major[walk] - 12), t, .5, { dur: 2.6, parts: BOX, gain: .2 }); }
+    } }
+  };
+  var SCORE_FOR = { romance: 'romance', romance2: 'romance', drama: 'romance', darkromance: 'dark', fantasy: 'fantasy', mystery: 'mystery', psych: 'mystery', thriller: 'thriller', horror: 'horror', adventure: 'adventure', humor: 'adventure', scifi: 'scifi', bedtime: 'bedtime' };
+  function scoreKey() { var t = tier(); if (t === 'tiny') return 'bedtime'; return SCORE_FOR[genre()] || 'bedtime'; }
+  function intensity() { var m = Math.max(targets.beat || 0, targets.storm || 0, targets.shake || 0); var pr = parseFloat(html.style.getPropertyValue('--rd-p')) || 0; return Math.min(1, .25 + .4 * pr + .35 * m); }
+  function scoreTick() {
+    if (!AC || AC.state !== 'running' || !ambient || !M) return; var P = PATT[SC.key] || PATT.bedtime, spb = 60 / P.bpm, L = intensity();
+    while (SC.next < AC.currentTime + .9) { try { P.step(SC.next, SC.n, spb, L); } catch (e) {} SC.next += spb / P.sub; SC.n++; }
+  }
+  function scoreStart() {
+    if (!AC || !ambient) return; var k = scoreKey(); if (SC.timer && SC.key === k) return; scoreStop();
+    SC.key = k; SC.n = 0; SC.next = AC.currentTime + .5; walk = 3; SC.timer = setInterval(scoreTick, 200);
+  }
+  function scoreStop() { clearInterval(SC.timer); SC.timer = 0; SC.key = ''; }
+
+  /* ---------------------------------------------------------------- foley: the small sounds the words ask for */
+  var FOL = {
+    clink: function (t) { [2400, 3150].forEach(function (f, i) { note(f, t + i * .06, .5, { dur: 1.6, parts: BELL, gain: .09 }); }); },
+    creak: function (t) { var o = AC.createOscillator(), f = filt('bandpass', 520, 5), g = AC.createGain(), v = AC.createOscillator(), vg = AC.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(78, t); o.frequency.linearRampToValueAtTime(132, t + 1.3); v.frequency.value = 9; vg.gain.value = 9; v.connect(vg); vg.connect(o.frequency); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .2); g.gain.linearRampToValueAtTime(0, t + 1.4); o.connect(f); f.connect(g); g.connect(bus()); o.start(t); v.start(t); o.stop(t + 1.5); v.stop(t + 1.5); },
+    knock: function (t) { [0, .22, .46].forEach(function (d) { var o = AC.createOscillator(), g = AC.createGain(); o.frequency.setValueAtTime(170, t + d); o.frequency.exponentialRampToValueAtTime(80, t + d + .08); g.gain.setValueAtTime(.5, t + d); g.gain.exponentialRampToValueAtTime(.0001, t + d + .16); o.connect(g); g.connect(bus()); o.start(t + d); o.stop(t + d + .2); click(t + d, .08); }); },
+    steps: function (t) { for (var i = 0; i < 6; i++) { var s = noiseSrc(false), f = filt('lowpass', 420 + (i % 2) * 90), g = AC.createGain(), tt = t + i * .52; g.gain.setValueAtTime(.0001, tt); g.gain.linearRampToValueAtTime(.35, tt + .015); g.gain.exponentialRampToValueAtTime(.0001, tt + .16); s.connect(f); f.connect(g); g.connect(M); s.start(tt); s.stop(tt + .2); } },
+    tick: function (t) { for (var i = 0; i < 6; i++) click(t + i * .5, .12); },
+    bell: function (t) { note(392, t, .8, { dur: 7, parts: BELL, gain: .16 }); },
+    owl: function (t) { [0, .7].forEach(function (d) { var o = AC.createOscillator(), g = AC.createGain(); o.frequency.setValueAtTime(350, t + d); o.frequency.linearRampToValueAtTime(300, t + d + .45); g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.12, t + d + .08); g.gain.linearRampToValueAtTime(0, t + d + .5); o.connect(g); g.connect(bus()); o.start(t + d); o.stop(t + d + .55); }); },
+    howl: function (t) { var o = AC.createOscillator(), f = filt('bandpass', 850, 3), g = AC.createGain(), v = AC.createOscillator(), vg = AC.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(260, t); o.frequency.linearRampToValueAtTime(470, t + 1.1); o.frequency.linearRampToValueAtTime(330, t + 2.8); v.frequency.value = 5.5; vg.gain.value = 8; v.connect(vg); vg.connect(o.frequency); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.06, t + .6); g.gain.linearRampToValueAtTime(0, t + 3); o.connect(f); f.connect(g); g.connect(bus()); o.start(t); v.start(t); o.stop(t + 3.1); v.stop(t + 3.1); },
+    whisper: function (t) { [0, .3, .62].forEach(function (d) { var s = noiseSrc(true), f = filt('bandpass', 3600, .9), g = AC.createGain(); g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.11, t + d + .08); g.gain.linearRampToValueAtTime(0, t + d + .26); s.connect(f); f.connect(g); g.connect(bus()); s.start(t + d); s.stop(t + d + .3); }); },
+    sigh: function (t) { var s = noiseSrc(true), f = filt('lowpass', 1500), g = AC.createGain(); f.frequency.setValueAtTime(1500, t); f.frequency.exponentialRampToValueAtTime(380, t + 1.4); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.1, t + .35); g.gain.linearRampToValueAtTime(0, t + 1.5); s.connect(f); f.connect(g); g.connect(bus()); s.start(t); s.stop(t + 1.6); },
+    gasp: function (t) { var s = noiseSrc(true), f = filt('bandpass', 1500, .8), g = AC.createGain(); f.frequency.setValueAtTime(1500, t); f.frequency.exponentialRampToValueAtTime(3300, t + .3); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.16, t + .12); g.gain.linearRampToValueAtTime(0, t + .34); s.connect(f); f.connect(g); g.connect(M); s.start(t); s.stop(t + .4); },
+    sting: function (t) { [0, 1].forEach(function (k) { var o = AC.createOscillator(), lp = filt('lowpass', 2600), g = AC.createGain(), v = AC.createOscillator(), vg = AC.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(k ? 698 : 659, t); o.frequency.linearRampToValueAtTime(k ? 712 : 673, t + 1.5); v.frequency.value = 6; vg.gain.value = 6; v.connect(vg); vg.connect(o.frequency); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.045, t + .12); g.gain.linearRampToValueAtTime(0, t + 1.7); o.connect(lp); lp.connect(g); g.connect(bus()); o.start(t); v.start(t); o.stop(t + 1.8); v.stop(t + 1.8); }); },
+    match: function (t) { var s = noiseSrc(true), f = filt('highpass', 3200), g = AC.createGain(); g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.0001, t + .18); s.connect(f); f.connect(g); g.connect(M); s.start(t); s.stop(t + .2); var s2 = noiseSrc(true), f2 = filt('bandpass', 700, .7), g2 = AC.createGain(); f2.frequency.setValueAtTime(500, t + .1); f2.frequency.exponentialRampToValueAtTime(1800, t + .5); g2.gain.setValueAtTime(0, t + .1); g2.gain.linearRampToValueAtTime(.1, t + .22); g2.gain.linearRampToValueAtTime(0, t + .6); s2.connect(f2); f2.connect(g2); g2.connect(M); s2.start(t + .1); s2.stop(t + .7); },
+    chimes: function (t) { for (var i = 0; i < 6; i++) note(1200 + rb() * 1600, t + i * (.1 + rb() * .12), .4, { dur: 3, parts: BELL, gain: .07 }); },
+    page: function (t) { [0, .35].forEach(function (d) { var s = noiseSrc(true), f = filt('highpass', 2200), g = AC.createGain(); g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.09, t + d + .05); g.gain.linearRampToValueAtTime(0, t + d + .22); s.connect(f); f.connect(g); g.connect(M); s.start(t + d); s.stop(t + d + .25); }); },
+    phone: function (t) { [0, .35].forEach(function (d) { var o = AC.createOscillator(), g = AC.createGain(); o.type = 'square'; o.frequency.value = 190; g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.035, t + d + .01); g.gain.setValueAtTime(.035, t + d + .22); g.gain.linearRampToValueAtTime(0, t + d + .25); o.connect(g); g.connect(M); o.start(t + d); o.stop(t + d + .3); }); },
+    kiss: function (t) { note(1047, t + .2, .5, { dur: 2.4, parts: BOX, gain: .09 }); note(1319, t + .45, .5, { dur: 2.8, parts: BOX, gain: .09 }); FOL.sigh(t + .1); var ch = CH.romance[0]; pad(ch.slice(0, 4), t, 6, .09, 1100); },
+    sad: function (t) { [69, 67, 64].forEach(function (m, i) { note(mtof(m), t + i * .9, .55, { dur: 4, gain: .22 }); }); pad([45, 52, 57], t, 7, .07, 520); },
+    joy: function (t) { [60, 64, 67, 72, 76].forEach(function (m, i) { note(mtof(m + 12), t + i * .12, .5, { dur: 2.6, parts: HARP, gain: .14 }); }); },
+    heartbeat: function (t) { thumpAt(t); }
+  };
+  function thumpAt(t) { [0, .2].forEach(function (d, i) { var o = AC.createOscillator(), g = AC.createGain(); o.frequency.setValueAtTime(70, t + d); o.frequency.exponentialRampToValueAtTime(42, t + d + .14); g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(i ? .5 : .75, t + d + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d + .2); o.connect(g); g.connect(M); o.start(t + d); o.stop(t + d + .25); }); }
+  var FOLEY = [
+    [/\b(kiss\w*|embrac\w*|hugg\w*|held (?:her|his|my) hand|fell in love|in love|love you|lips)\b/i, 'kiss'],
+    [/\b(cry\w*|cried|tears?|sobb\w*|goodbye|funeral|grief|mourn\w*|alone|lost (?:her|him|them)|never see)\b/i, 'sad'],
+    [/\b(laugh\w*|giggl\w*|delight\w*|dancing|danced|celebrat\w*|cheer\w*|happiest|grinned)\b/i, 'joy'],
+    [/\b(whisper\w*|murmur\w*|hushed|breathed (?:into|against))\b/i, 'whisper'],
+    [/\b(sigh\w*|exhal\w*|let out a breath)\b/i, 'sigh'],
+    [/\b(wine|champagne|glasses?|toast|cheers|clinked|cups?)\b/i, 'clink'],
+    [/\b(knock\w*|tapped on)\b/i, 'knock'],
+    [/\b(door (?:creak\w*|opened|swung)|creak\w*|hinge\w*|attic|floorboards?)\b/i, 'creak'],
+    [/\b(footsteps?|footfalls?|walked|stalked|crept|tiptoe\w*|stairs)\b/i, 'steps'],
+    [/\b(clock|ticking|tick|midnight|deadline|countdown)\b/i, 'tick'],
+    [/\b(church bell|bells?|chim\w+|tolled)\b/i, 'bell'],
+    [/\b(owl|hooted)\b/i, 'owl'], [/\b(wolf|wolves|howl\w*)\b/i, 'howl'],
+    [/\b(wind chimes?|chimes)\b/i, 'chimes'],
+    [/\b(gasp\w*|startl\w*|froze|flinch\w*|jolt\w*)\b/i, 'gasp'],
+    [/\b(suddenly|shadow\w*|stranger|vanish\w*|figure in|watching (?:her|him|them))\b/i, 'sting'],
+    [/\b(match(?:es)?|lit (?:a|the) (?:candle|cigarette|lantern|fire)|struck a)\b/i, 'match'],
+    [/\b(page|pages|letter|diary|journal|book|notebook)\b/i, 'page'],
+    [/\b(phone (?:rang|buzzed|lit)|buzzed|notification|text message|ringing)\b/i, 'phone']
+  ];
+  var lastFoley = {}, foleyN = 0;
+  function foleyFor(text) {
+    if (!AC || !ambient || AC.state !== 'running') return; foleyN++; var t0 = AC.currentTime + .6, played = 0;
+    for (var i = 0; i < FOLEY.length && played < 2; i++) {
+      if (!FOLEY[i][0].test(text)) continue; var name = FOLEY[i][1]; if (foleyN - (lastFoley[name] || -9) < 4) continue;
+      lastFoley[name] = foleyN; try { FOL[name](t0 + played * 1.4); } catch (e) {} played++;
+    }
+  }
+
+  /* ---------------------------------------------------------------- pictures: the backdrop changes shot as the story moves */
+  var IMGS = {
+    romance: ['scenes/romance', 'covers/romance-1', 'covers/romance-2'], romance2: ['scenes/romance', 'covers/romance-1', 'covers/romance-2'], drama: ['scenes/romance', 'covers/romance-2'],
+    darkromance: ['scenes/darkromance', 'covers/darkromance-1', 'covers/darkromance-2'], fantasy: ['scenes/fantasy', 'covers/fantasy-1', 'covers/fantasy-2'],
+    horror: ['scenes/horror', 'covers/horror-1'], mystery: ['scenes/mystery', 'covers/mystery-1'], psych: ['scenes/mystery', 'covers/mystery-1'], thriller: ['scenes/thriller', 'scenes/mystery'],
+    adventure: ['scenes/adventure', 'covers/adventure-1']
+  };
+  var shotsEl, shotEls = [], seq = [], seqKey = '', shotIdx = -1, shotFlip = 0;
+  function shotsInit() {
+    root = $('ss-scene'); if (!root) return;
+    if (!shotsEl) { shotsEl = document.createElement('div'); shotsEl.id = 'rd-shots'; shotsEl.setAttribute('aria-hidden', 'true'); for (var i = 0; i < 2; i++) { var d = document.createElement('div'); d.className = 'rd-shot'; shotsEl.appendChild(d); shotEls.push(d); } var f = $('rd-fx'); root.insertBefore(shotsEl, $('rd-tint') || f || null); }
+    var g = genre(), list = IMGS[g]; if (tier() === 'tiny') list = null;
+    var key = g + (window.innerWidth < 700 ? 'm' : 'd'); if (key === seqKey) return; seqKey = key; shotIdx = -1; seq = [];
+    if (!list) { shotsEl.classList.remove('on'); return; }
+    var mob = window.innerWidth < 700, files = list.map(function (b) { return b.indexOf('scenes/') === 0 ? b + (mob ? '-m' : '') + '.webp' : b + '.webp'; });
+    for (var v = 0; v < 2; v++) files.forEach(function (u, i) { seq.push({ u: u, c: (i + v * 2) % 4, soft: u.indexOf('covers/') === 0 }); });
+    files.forEach(function (u) { var im = new Image(); im.src = u; });
+  }
+  function shotAt(pr) {
+    if (!shotsEl || !seq.length || !immersive) return; var k = Math.min(seq.length - 1, Math.floor(pr * seq.length));
+    if (k === shotIdx) return; shotIdx = k; var s = seq[k], on = shotEls[shotFlip % 2], off = shotEls[(shotFlip + 1) % 2]; shotFlip++;
+    on.style.backgroundImage = 'url(' + s.u + ')'; on.className = 'rd-shot c' + s.c + (s.soft ? ' soft' : '') + ' in'; off.classList.remove('in'); shotsEl.classList.add('on');
+  }
+  function shotsOff() { if (shotsEl) shotsEl.classList.remove('on'); shotIdx = -1; seqKey = ''; }
+
   /* ---------------------------------------------------------------- story screen lifecycle */
   function ending() {
     var old = $('rd-end'); if (old) old.remove(); var art = $('story'); if (!art) return;
@@ -323,13 +506,13 @@
   }
   function enter() {
     sec = $('s-story'); bodyEl = $('story-body'); if (!sec || !bodyEl) return;
-    build(); layers(); reading = true; html.classList.add('rd-reading'); html.classList.toggle('rd-on', immersive); sec.classList.add('rd-s');
+    build(); layers(); shotsInit(); reading = true; html.classList.add('rd-reading'); html.classList.toggle('rd-on', immersive); sec.classList.add('rd-s');
     fresh(); startLoop();
     if (ambient && audioStart()) audioTargets(targets, false);
     if (get(KEY_HINT, '0') < 2 && !ambient) { put(KEY_HINT, String(+get(KEY_HINT, '0') + 1)); setTimeout(function () { say('Tap Ambient sound for rain, wind and music that follow the story.'); }, 2600); }
   }
   function leave() {
-    reading = false; html.classList.remove('rd-reading'); stopLoop(); clearInterval(beatT); audioFade(); html.style.setProperty('--rd-p', '0'); idx = -1;
+    reading = false; html.classList.remove('rd-reading'); shotsOff(); stopLoop(); clearInterval(beatT); audioFade(); html.style.setProperty('--rd-p', '0'); idx = -1;
   }
   function watch() {
     sec = $('s-story'); bodyEl = $('story-body'); if (!sec || !bodyEl) return;
@@ -346,5 +529,5 @@
     }).observe(bodyEl, { childList: true, attributes: true, attributeFilter: ['class'], subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
-  window.SSReader = { analyse: analyse, blend: blend, set: setImmersive, ambient: setAmbient, get state() { return { immersive: immersive, ambient: ambient, reading: reading, idx: idx, targets: targets }; } };
+  window.SSReader = { _t: function () { return { PATT: PATT, FOL: FOL, FOLEY: FOLEY, get AC() { return AC; }, SC: SC }; }, analyse: analyse, blend: blend, set: setImmersive, ambient: setAmbient, get state() { return { immersive: immersive, ambient: ambient, reading: reading, idx: idx, targets: targets }; } };
 })();
