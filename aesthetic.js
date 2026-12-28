@@ -220,7 +220,7 @@
     }
     function retry() { var go = function () { document.removeEventListener('pointerdown', go, true); if (on && fel && fel.paused) { var q = fel.play(); if (q && q.catch) q.catch(function () {}); } }; document.addEventListener('pointerdown', go, true); }
     var tileG = ''; document.addEventListener('click', function (e) { var t = e.target && e.target.closest && e.target.closest('[data-genre],[data-art]'); if (t) tileG = t.getAttribute('data-genre') || t.getAttribute('data-art') || ''; }, true);
-    function trackOf(g) { if (document.documentElement.getAttribute('data-tier') === 'tiny') return 'bedtime'; var k = TRK[tileG] || TRK[g] || ''; return k && !ffail[k] ? k : ''; }
+    function trackOf(g) { if (document.documentElement.getAttribute('data-tier') === 'tiny') return 'bedtime'; var gg = TRK[tileG] ? tileG : g; if (gg === 'romance' || gg === 'romance2' || gg === 'darkromance') return ''; var k = TRK[gg] || ''; return k && !ffail[k] ? k : ''; }
     var DM = [[146.83, 174.61, 220], [116.54, 146.83, 174.61], [98, 116.54, 146.83], [110, 138.59, 164.81]];   // Dm  Bb  Gm  A
     function init() {
       if (ctx) return true; var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;

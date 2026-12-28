@@ -104,8 +104,8 @@
   }
   function setAmbient(v) {
     ambient = !!v; put(KEY_AMB, ambient ? 'on' : 'off'); if (btnA) btnA.setAttribute('aria-pressed', ambient ? 'true' : 'false');
-    html.classList.toggle('rd-amb', ambient);
-    if (ambient) { try { window.__ss && __ss.Music.stop(); } catch (e) {} if (audioStart()) audioTargets(targets, false); say('Ambient sound on. Turn your volume up a little.'); } else audioFade();
+    html.classList.toggle('rd-amb', ambient && !keepOld());
+    if (ambient) { if (!keepOld()) { try { window.__ss && __ss.Music.stop(); } catch (e) {} } if (audioStart()) audioTargets(targets, false); say('Ambient sound on. Turn your volume up a little.'); } else audioFade();
   }
 
   /* ---------------------------------------------------------------- paragraphs */
@@ -297,8 +297,8 @@
     setL('rain', rainK * .42); setL('wind', .05 + (tg.petal || 0) * .22 + (tg.storm || 0) * .35 + (tg.snow || 0) * .3 + (tg.fog || 0) * .12);
     setL('sea', (tg.sea || 0) * .4); setL('fire', (tg.ember || 0) * .5);
     setL('night', rainK > .3 ? 0 : Math.max(tg.night || 0, tg.fly || 0) * .09);
-    setL('drone', (kid || musicOn()) ? 0 : (SCORE_FOR[genre()] && ['horror', 'mystery', 'thriller'].indexOf(SCORE_FOR[genre()]) < 0 ? .06 : .16) + (tg.beat || 0) * .1);
-    if (!kid && !musicOn()) droneFor(genre());
+    setL('drone', (kid || musicOn() || keepOld()) ? 0 : (SCORE_FOR[genre()] && ['horror', 'mystery', 'thriller'].indexOf(SCORE_FOR[genre()]) < 0 ? .06 : .16) + (tg.beat || 0) * .1);
+    if (!kid && !musicOn() && !keepOld()) droneFor(genre());
     scoreStart();
   }
   function audioFade() { scoreStop(); if (!AC || !M) return; M.gain.setTargetAtTime(0, AC.currentTime, .5); }
@@ -447,8 +447,9 @@
   var MUS = { el: null, key: '', failed: {} };
   var tileGenre = ''; /* the tile the reader picked: more exact than the backdrop (Spooky shares the horror backdrop) */
   document.addEventListener('click', function (e) { var t = e.target && e.target.closest && e.target.closest('[data-genre]'); if (t) tileGenre = t.getAttribute('data-genre') || ''; var a = e.target && e.target.closest && e.target.closest('#age-grid [data-tier]'); if (a && !t) tileGenre = ''; }, true);
+  function keepOld() { var g = TRK[tileGenre] ? tileGenre : genre(); return g === 'romance' || g === 'romance2' || g === 'darkromance'; } /* these three keep the original Music button tunes */
   function trackFor() { return tier() === 'tiny' ? 'bedtime' : (TRK[tileGenre] || TRK[genre()] || 'bedtime'); }
-  function musicOn() { return !!window.Audio && !MUS.failed[trackFor()]; }
+  function musicOn() { return !!window.Audio && !keepOld() && !MUS.failed[trackFor()]; }
   function mfade(el, to, ms, done) {
     clearInterval(el._f); var from = el.volume, t0 = Date.now();
     el._f = setInterval(function () { var p = Math.min(1, (Date.now() - t0) / ms); try { el.volume = Math.max(0, Math.min(1, from + (to - from) * p)); } catch (e) {} if (p >= 1) { clearInterval(el._f); if (done) done(); } }, 60);
@@ -470,6 +471,7 @@
   }
   function scoreStart() {
     if (!AC || !ambient) return;
+    if (keepOld()) { scoreHalt(); musicOut(); return; }
     if (musicOn()) { scoreHalt(); musicStart(trackFor()); return; }
     var k = scoreKey(); if (SC.timer && SC.key === k) return; musicOut(); scoreHalt();
     SC.key = k; SC.n = 0; SC.next = AC.currentTime + .5; walk = 3; SC.timer = setInterval(scoreTick, 200);
