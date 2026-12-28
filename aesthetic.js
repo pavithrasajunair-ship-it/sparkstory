@@ -207,6 +207,20 @@
   var Music = (function () {
     var ctx, master, bus, timer, mood = '', on = store.get('ss-music') !== '0', nextT = 0, bar = 0, ducked = false;
     var BASE = .55;
+    /* recorded-sound loops (music/*.mp3): every genre has its own, the built-in synth below is only the fallback */
+    var TRK = { romance: 'romance', romance2: 'romance', darkromance: 'darkromance', drama: 'drama', fantasy: 'fantasy', mystery: 'mystery', psych: 'mystery', thriller: 'thriller', horror: 'horror', adventure: 'adventure', scifi: 'scifi', bedtime: 'bedtime', hero: 'hero', superhero: 'hero', dystopian: 'dystopia', humor: 'humor', comedy: 'humor', friends: 'friends', friendship: 'friends', historical: 'historical', spooky: 'spooky', animals: 'animals' };
+    var fel = null, fkey = '', ffail = {}, fvol = .5, fT = 0;
+    function fvolNow() { var sp = window.speechSynthesis && speechSynthesis.speaking; return fvol * (sp ? .3 : 1); }
+    function ffade(el, to, ms, done) { clearInterval(el._f); var from = el.volume, t0 = Date.now(); el._f = setInterval(function () { var q = Math.min(1, (Date.now() - t0) / ms); try { el.volume = Math.max(0, Math.min(1, from + (to - from) * q)); } catch (e) {} if (q >= 1) { clearInterval(el._f); if (done) done(); } }, 60); }
+    function fstop(ms) { clearInterval(fT); var el = fel; if (el) ffade(el, 0, ms || 700, function () { el.pause(); }); }
+    function fplay(k) {
+      if (fel && fkey === k) { if (fel.paused) { var q = fel.play(); if (q && q.catch) q.catch(retry); } ffade(fel, fvolNow(), 1500); }
+      else { fstop(1500); var a = new Audio('music/' + k + '.mp3'); a.loop = true; a.volume = 0; a.preload = 'auto'; a.onerror = function () { ffail[k] = 1; if (fel === a) { fel = null; fkey = ''; mood = ''; Music.play(state.genre); } }; fel = a; fkey = k; var pr = a.play(); if (pr && pr.catch) pr.catch(retry); ffade(a, fvolNow(), 2600); }
+      clearInterval(fT); fT = setInterval(function () { if (fel && !fel.paused) { var v = fvolNow(); if (Math.abs(fel.volume - v) > .02 && !fel._f_busy) { try { fel.volume += (v - fel.volume) * .4; } catch (e) {} } } }, 400);
+    }
+    function retry() { var go = function () { document.removeEventListener('pointerdown', go, true); if (on && fel && fel.paused) { var q = fel.play(); if (q && q.catch) q.catch(function () {}); } }; document.addEventListener('pointerdown', go, true); }
+    var tileG = ''; document.addEventListener('click', function (e) { var t = e.target && e.target.closest && e.target.closest('[data-genre],[data-art]'); if (t) tileG = t.getAttribute('data-genre') || t.getAttribute('data-art') || ''; }, true);
+    function trackOf(g) { if (document.documentElement.getAttribute('data-tier') === 'tiny') return 'bedtime'; var k = TRK[tileG] || TRK[g] || ''; return k && !ffail[k] ? k : ''; }
     var DM = [[146.83, 174.61, 220], [116.54, 146.83, 174.61], [98, 116.54, 146.83], [110, 138.59, 164.81]];   // Dm  Bb  Gm  A
     function init() {
       if (ctx) return true; var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
@@ -258,6 +272,7 @@
     function setBtn() { var b = $('#ss-music'); if (b) { b.setAttribute('aria-pressed', on && mood ? 'true' : 'false'); b.textContent = on ? 'Music on' : 'Music off'; b.setAttribute('aria-label', on ? 'Turn music off' : 'Turn music on'); } }
     return {
       play: function (genre) {
+        var tk = on && window.Audio ? trackOf(genre) : ''; if (tk) { clearInterval(timer); if (ctx) master.gain.setTargetAtTime(0, ctx.currentTime, .4); mood = tk; fplay(tk); setBtn(); return; }
         var m = moodOf(genre); if (m === mood && ctx && ctx.state !== 'suspended') { setBtn(); return; }
         mood = m; clearInterval(timer);
         if (!m || !on) { if (ctx) master.gain.setTargetAtTime(0, ctx.currentTime, .5); setBtn(); return; }
@@ -265,11 +280,11 @@
         bar = 0; nextT = ctx.currentTime + .3; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(BASE, ctx.currentTime, 1.2);
         timer = setInterval(tick, 250); tick(); setBtn();
       },
-      stop: function () { mood = ''; clearInterval(timer); if (ctx) master.gain.setTargetAtTime(0, ctx.currentTime, .5); setBtn(); },
+      stop: function () { mood = ''; fstop(600); clearInterval(timer); if (ctx) master.gain.setTargetAtTime(0, ctx.currentTime, .5); setBtn(); },
       toggle: function () { on = !on; store.set('ss-music', on ? '1' : '0');
-        if (!on) { clearInterval(timer); if (ctx) master.gain.setTargetAtTime(0, ctx.currentTime, .4); mood = ''; setBtn(); }
+        if (!on) { fstop(500); clearInterval(timer); if (ctx) master.gain.setTargetAtTime(0, ctx.currentTime, .4); mood = ''; setBtn(); }
         else this.play(state.genre || keyOf(($('#story-meta') || {}).textContent || '')); },
-      pause: function () { if (ctx && ctx.state === 'running') ctx.suspend(); }, resume: function () { if (ctx && on && mood && ctx.state === 'suspended') ctx.resume(); },
+      pause: function () { if (fel && !fel.paused) fel.pause(); if (ctx && ctx.state === 'running') ctx.suspend(); }, resume: function () { if (fel && on && mood && fel.paused) { var q = fel.play(); if (q && q.catch) q.catch(function () {}); } if (ctx && on && mood && ctx.state === 'suspended') ctx.resume(); },
       _probe: function () { return { ctx: ctx, master: master }; }
     };
   })();
