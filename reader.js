@@ -297,8 +297,8 @@
     setL('rain', rainK * .42); setL('wind', .05 + (tg.petal || 0) * .22 + (tg.storm || 0) * .35 + (tg.snow || 0) * .3 + (tg.fog || 0) * .12);
     setL('sea', (tg.sea || 0) * .4); setL('fire', (tg.ember || 0) * .5);
     setL('night', rainK > .3 ? 0 : Math.max(tg.night || 0, tg.fly || 0) * .09);
-    setL('drone', kid ? 0 : (SCORE_FOR[genre()] && ['horror', 'mystery', 'thriller'].indexOf(SCORE_FOR[genre()]) < 0 ? .06 : .16) + (tg.beat || 0) * .1);
-    if (!kid) droneFor(genre());
+    setL('drone', (kid || musicOn()) ? 0 : (SCORE_FOR[genre()] && ['horror', 'mystery', 'thriller'].indexOf(SCORE_FOR[genre()]) < 0 ? .06 : .16) + (tg.beat || 0) * .1);
+    if (!kid && !musicOn()) droneFor(genre());
     scoreStart();
   }
   function audioFade() { scoreStop(); if (!AC || !M) return; M.gain.setTargetAtTime(0, AC.currentTime, .5); }
@@ -442,6 +442,26 @@
     } }
   };
   var SCORE_FOR = { romance: 'romance', romance2: 'romance', drama: 'romance', darkromance: 'dark', fantasy: 'fantasy', mystery: 'mystery', psych: 'mystery', thriller: 'thriller', horror: 'horror', adventure: 'adventure', humor: 'humor', comedy: 'humor', scifi: 'scifi', bedtime: 'bedtime', hero: 'hero', superhero: 'hero', dystopian: 'dystopia', friends: 'friends', friendship: 'friends', historical: 'historical', spooky: 'spooky', animals: 'animals' };
+  /* real recorded-sound music: one looping track per kind of story (music/*.mp3), with the synth score as a fallback */
+  var TRK = { romance: 'romance', romance2: 'romance', darkromance: 'darkromance', drama: 'drama', fantasy: 'fantasy', mystery: 'mystery', psych: 'mystery', thriller: 'thriller', horror: 'horror', adventure: 'adventure', scifi: 'scifi', bedtime: 'bedtime', hero: 'hero', superhero: 'hero', dystopian: 'dystopia', humor: 'humor', comedy: 'humor', friends: 'friends', friendship: 'friends', historical: 'historical', spooky: 'spooky', animals: 'animals' };
+  var MUS = { el: null, key: '', failed: {} };
+  var tileGenre = ''; /* the tile the reader picked: more exact than the backdrop (Spooky shares the horror backdrop) */
+  document.addEventListener('click', function (e) { var t = e.target && e.target.closest && e.target.closest('[data-genre]'); if (t) tileGenre = t.getAttribute('data-genre') || ''; var a = e.target && e.target.closest && e.target.closest('#age-grid [data-tier]'); if (a && !t) tileGenre = ''; }, true);
+  function trackFor() { return tier() === 'tiny' ? 'bedtime' : (TRK[tileGenre] || TRK[genre()] || 'bedtime'); }
+  function musicOn() { return !!window.Audio && !MUS.failed[trackFor()]; }
+  function mfade(el, to, ms, done) {
+    clearInterval(el._f); var from = el.volume, t0 = Date.now();
+    el._f = setInterval(function () { var p = Math.min(1, (Date.now() - t0) / ms); try { el.volume = Math.max(0, Math.min(1, from + (to - from) * p)); } catch (e) {} if (p >= 1) { clearInterval(el._f); if (done) done(); } }, 60);
+  }
+  function musicStart(k) {
+    var vol = tier() === 'kids' ? .42 : .5;
+    if (MUS.el && MUS.key === k) { if (MUS.el.paused) { var q = MUS.el.play(); if (q && q.catch) q.catch(function () {}); mfade(MUS.el, vol, 1800); } return; }
+    var old = MUS.el; if (old) mfade(old, 0, 1800, function () { old.pause(); });
+    var a = new Audio('music/' + k + '.mp3'); a.loop = true; a.volume = 0; a.preload = 'auto';
+    a.onerror = function () { MUS.failed[k] = 1; if (MUS.el === a) { MUS.el = null; MUS.key = ''; if (ambient) { audioTargets(targets, false); } } };
+    MUS.el = a; MUS.key = k; var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); mfade(a, vol, 2600);
+  }
+  function musicOut() { var el = MUS.el; if (!el) return; mfade(el, 0, 700, function () { el.pause(); }); }
   function scoreKey() { var t = tier(); if (t === 'tiny') return 'bedtime'; return SCORE_FOR[genre()] || 'bedtime'; }
   function intensity() { var m = Math.max(targets.beat || 0, targets.storm || 0, targets.shake || 0); var pr = parseFloat(html.style.getPropertyValue('--rd-p')) || 0; return Math.min(1, .25 + .4 * pr + .35 * m); }
   function scoreTick() {
@@ -449,10 +469,13 @@
     while (SC.next < AC.currentTime + .9) { try { P.step(SC.next, SC.n, spb, L); } catch (e) {} SC.next += spb / P.sub; SC.n++; }
   }
   function scoreStart() {
-    if (!AC || !ambient) return; var k = scoreKey(); if (SC.timer && SC.key === k) return; scoreStop();
+    if (!AC || !ambient) return;
+    if (musicOn()) { scoreHalt(); musicStart(trackFor()); return; }
+    var k = scoreKey(); if (SC.timer && SC.key === k) return; musicOut(); scoreHalt();
     SC.key = k; SC.n = 0; SC.next = AC.currentTime + .5; walk = 3; SC.timer = setInterval(scoreTick, 200);
   }
-  function scoreStop() { clearInterval(SC.timer); SC.timer = 0; SC.key = ''; }
+  function scoreHalt() { clearInterval(SC.timer); SC.timer = 0; SC.key = ''; }
+  function scoreStop() { scoreHalt(); musicOut(); }
 
   /* ---------------------------------------------------------------- foley: the small sounds the words ask for */
   var FOL = {
@@ -567,5 +590,5 @@
     }).observe(bodyEl, { childList: true, attributes: true, attributeFilter: ['class'], subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
-  window.SSReader = { _t: function () { return { PATT: PATT, FOL: FOL, FOLEY: FOLEY, get AC() { return AC; }, SC: SC }; }, analyse: analyse, blend: blend, set: setImmersive, ambient: setAmbient, get state() { return { immersive: immersive, ambient: ambient, reading: reading, idx: idx, targets: targets }; } };
+  window.SSReader = { _t: function () { return { MUS: MUS, PATT: PATT, FOL: FOL, FOLEY: FOLEY, get AC() { return AC; }, SC: SC }; }, analyse: analyse, blend: blend, set: setImmersive, ambient: setAmbient, get state() { return { immersive: immersive, ambient: ambient, reading: reading, idx: idx, targets: targets }; } };
 })();
