@@ -1,0 +1,426 @@
+{
+ "simple": [
+  {
+   "id": "asker-did-it",
+   "turn": [
+    "{H} found {I} hidden in {A}'s own bag. {A} had asked for help, so why hide it?",
+    "A tiny muddy footprint led straight to {A}'s shoes. {H} frowned. Something was odd here.",
+    "{A} kept changing the story. First it was lost, then it was taken. {H} started to wonder."
+   ],
+   "crisis": [
+    "{H} asked {A} one quiet question, and {A} went very still. {A} did not want to answer.",
+    "{A} tried to hurry {H} away from {P}. The last clue was right there, and {A} knew it.",
+    "The room was silent. {H} held up {I}, and {A} looked at the floor."
+   ],
+   "finale": {
+    "happy": [
+     "{A} said sorry and told the truth. It was a silly worry that grew too big. {H} and {A} fix it together and share a snack.",
+     "{A} gave {I} back and laughed a shaky laugh. Everyone forgave the mix-up. {H} was proud of solving the puzzle.",
+     "{A} blushed and hands over {I}. It was borrowed for a secret reason, and {A} was too shy to say. {H} grinned, and they solved the rest as a team."
+    ],
+    "bitter": [
+     "{A} admitted the truth, and it was a little sad. {H} and {A} stay friends, but it took a few days to feel easy again. Some puzzles left a small ache.",
+     "{H} solved it, and {A} said sorry in a tiny voice. They shook hands and promised to be honest. The friendship was kind but new.",
+     "{A} confessed, and {H} felt a small pang. They sat on the steps of {P} and talked until the sky turned pink. It was kind, and a little blue."
+    ],
+    "open": [
+     "{A} said sorry, but one clue still did not fit. {H} tucked it in a pocket. Maybe there was more to the story.",
+     "{I} was back where it belonged, yet a strange note stayed unexplained. {H} smiled and kept it safe, just in case.",
+     "{A} gave back {I} but would not say why. {H} let it go for now. A small question kept tapping all the same."
+    ],
+    "surprise": [
+     "{A} had hidden {I} to make a surprise gift for {H}! The asking for help was part of the plan. {H} laughed and hugged {A}.",
+     "It turned out {A} wanted a mystery to share with {H}. The whole puzzle was a present. Best puzzle ever!",
+     "{A} had asked for help because {A} wanted to be found out! The secret was too big to carry alone. {H} was glad to carry half."
+    ]
+   }
+  },
+  {
+   "id": "no-crime",
+   "turn": [
+    "{H} looked closer at {P}. Nothing was broken. Nothing was stolen. Was there even a puzzle?",
+    "The clues all pointed in a circle. {H} scratched their head. Maybe nobody did anything wrong at all.",
+    "{A2} showed up and said everything was fine. But {I} was still missing. {H} kept thinking."
+   ],
+   "crisis": [
+    "{V} was getting blamed by everyone. {H} had to find the real answer before the blame sticks.",
+    "Everyone wanted a name. {H} only had a strange feeling. Time was nearly up.",
+    "The crowd gathered at {P}. All eyes looked to {H} for the answer."
+   ],
+   "finale": {
+    "happy": [
+     "{I} was never taken at all. It slipped behind a shelf and sat there quietly. {V} got a big sorry, and everyone cheered for {H}.",
+     "{H} found {I} tucked in a safe spot, put there by the wind. Nobody was a thief. They all laughed and shared a treat.",
+     "It was only a gust of wind and a curious cat. {H} gave the cat a pat, and {V} got a cookie for being so patient."
+    ],
+    "bitter": [
+     "{I} was only misplaced, but the blame already hurt {V}. {H} helped make it right, though some words could not be taken back. Next time, they would look before they guessed.",
+     "No crime at all, only a mix-up. {V} was a little sad about the fuss. {H} gave a kind hug and stayed close.",
+     "Nobody did anything wrong, yet feelings got bumpy. {H} helped everyone say sorry, but {V} still looked small. Kindness took a little time."
+    ],
+    "open": [
+     "{I} was found, but nobody remembered how it got there. {H} looked at {P} one more time. Something cozy and strange stays in the air.",
+     "The puzzle ended with no villain. Still, {H} saw a small light blink once in the dark. Maybe next time.",
+     "The puzzle ended with a shrug and a smile. Still, a faint tapping came from inside the wall of {P}. {H} listened closely."
+    ],
+    "surprise": [
+     "{A2} moved {I} to keep it safe for a party. The puzzle was a surprise all along! {H} grinned and blew a party horn.",
+     "It turned out {I} was waiting in a box with {H}'s name on it. No crime, only a gift. {H} could not stop smiling.",
+     "{I} was never lost! It was in {H}'s own pocket the whole time. {H} turned pink, and everyone giggles."
+    ]
+   }
+  },
+  {
+   "id": "two-in-one",
+   "turn": [
+    "{H} found a second puzzle that seemed to have nothing to do with the first. Two mysteries at once!",
+    "A second clue showed up that did not fit. {H} lined up both on the floor and stared.",
+    "{A} brought a new riddle about {Ib}. {H} said, now there were two puzzles to solve."
+   ],
+   "crisis": [
+    "{H} tried to solve both at once, and the pieces slid around. One wrong move and both stay lost.",
+    "The two puzzles tug in opposite directions. {H} felt dizzy and held both clues tight.",
+    "Time was almost up. {H} had two answers and only one guess left."
+   ],
+   "finale": {
+    "happy": [
+     "{H} saw it at last. The two puzzles were really one big puzzle! They fit together like a key in a lock, and everyone cheers.",
+     "Both clues clicked together with a happy snap. {V} gave a small sheepish wave. {H} solved two things for the price of one.",
+     "{H} taped the two clues together and they made a map. It led to a little treasure box, and the puzzle was solved twice over."
+    ],
+    "bitter": [
+     "The puzzles fit together, but the answer was a little sad. {V} only wanted to be noticed. {H} promised to visit often, and that helped.",
+     "{H} joined the two puzzles and found that the fix needed a goodbye. It was gentle, and it was right.",
+     "The two puzzles were one, and the answer meant a friend had to go away for a while. {H} waved goodbye, sad but proud."
+    ],
+    "open": [
+     "The two puzzles fit, but there was a spare piece left over. {H} turned it in the light. Was it part of a third puzzle?",
+     "One answer was found. The other sat quietly, humming. {H} put it in a pocket for later.",
+     "One puzzle was solved. The other had a locked door that nobody could open yet. {H} kept the key and waited."
+    ],
+    "surprise": [
+     "The two puzzles were drawn by the same hand. {A} had a funny habit of leaving riddles around! {H} laughed and drew one back.",
+     "The second puzzle was the answer to the first all along. It was written upside down! {H} twirled and bowed.",
+     "The two puzzles were twins! {A} and {A2} each made one and forgoted to say. {H} laughed and invented a third."
+    ]
+   }
+  },
+  {
+   "id": "staged",
+   "turn": [
+    "{H} noticed the mess looked too neat. Nothing was truly broken. Someone arranged it all.",
+    "A pillow was out of place, but everything else was perfect. {H} tilted their head. This looked like a stage.",
+    "{V} was the 'victim,' but {V} looked oddly cheerful. {H} narrowed their eyes."
+   ],
+   "crisis": [
+    "{V} was sure the 'crime' was real and cried out loud. {H} had to prove it was a show without spoiling things.",
+    "Everyone was upset, and {H} held the one clue that said it was pretend. Could {H} speak up in time?",
+    "{A} wanted to call for help. {H} had to say the truth before it got bigger."
+   ],
+   "finale": {
+    "happy": [
+     "{V} giggled and admitted it was a game to get {H} to come play. {H} laughed and joined in. The best playdate ever!",
+     "{V} staged a big bow and the whole room claps. It was a play to cheer up a gloomy day. {H} took a bow too.",
+     "{V} was only practicing a magic trick. {H} clapped loudly, and everyone asked for an encore."
+    ],
+    "bitter": [
+     "{V} staged it because they felt lonely and wanted company. {H} understood and promised to come back. It was a soft, quiet ending.",
+     "{V} said sorry for the trick. {H} forgave, though it still stung a bit. They agreed: ask for friends next time, not tricks.",
+     "{V} staged it to feel brave, and it got out of hand. {H} helped tidy up and promised to keep the secret. A small hug closed the day."
+    ],
+    "open": [
+     "{V} admitted the staging, but one thing was not part of the plan. {I} was still missing. {H} peeked into the shadows.",
+     "The play was over, but a strange footprint was not part of it. {H} smiled and wondered who else was there.",
+     "The staging was solved, but who left the muddy boots was not. {H} left them by the door and wondered."
+    ],
+    "surprise": [
+     "The whole thing was staged by {A}, not {V}! {A} wanted {H} to practice being a detective. {H} gave {A} a big high five.",
+     "{V} was only an actor hired by {A2}. They were all in on it! {H} laughed until their sides hurt.",
+     "{H} was the one being tricked! The whole show was made so {H} would feel like a real detective. {H} took a very big bow."
+    ]
+   }
+  },
+  {
+   "id": "planted-clue",
+   "turn": [
+    "A big clue points at {V}. It was almost too easy. {H} wondered why it was so shiny.",
+    "Everyone said it was {V}, because of {I}. But {H} saw a tiny crumb that did not match.",
+    "{A} was sure {V} did it. {H} was not so sure. The clue seemed placed on purpose."
+   ],
+   "crisis": [
+    "Everyone was cross at {V}. {H} had to show the clue was a trick before {V} got sent away.",
+    "{V} looked small and sad. {H} had one idea left and very little time.",
+    "The crowd pointed. {H} was the only one who saw the thread that did not belong."
+   ],
+   "finale": {
+    "happy": [
+     "{H} showed that the clue was put there on purpose. {V} was cleared and got a big hug. The real trickster said sorry.",
+     "The clue was a cardboard fake! {V} was free, and {H} was the hero of the day. Everyone shared cookies.",
+     "{H} washed off the fake clue and found the real one underneath. {V} was cheered, and the trickster said sorry."
+    ],
+    "bitter": [
+     "{V} was cleared, but the hurt words stayed a little. {H} sat beside {V} and listened. Time would help, and so would friends.",
+     "The fake clue was shown. {V} was safe but quiet. {H} promised to be a friend who looked twice.",
+     "{V} was safe, but the fuss left a mark. {H} sat close and shared a snack. Friends helped hurt feelings feel smaller."
+    ],
+    "open": [
+     "{V} was cleared, but nobody knew who planted the clue. {H} kept watching. Someone clever was still about.",
+     "The trick was found, but the trickster was gone. {H} found a small note: See you soon. Hmm.",
+     "The fake clue was found, and the real one was still a mystery. {H} tucked it in the notebook and kept looking."
+    ],
+    "surprise": [
+     "The clue was planted by {V}, who wanted {H} to look closely! {V} loved mysteries and wanted a friend to share them.",
+     "{A2} made the fake clue as a test. {H} passed with flying colors! Everyone cheers and had a picnic.",
+     "The clue was planted by the wind, which blew a hat onto {V}'s head! There was no trick at all, only a silly breeze. {H} laughed."
+    ]
+   }
+  },
+  {
+   "id": "watched",
+   "turn": [
+    "{H} felt someone watching from the shadows of {P}. A pair of eyes blinks and vanished.",
+    "Footsteps match {H}'s steps, a beat behind. Someone was following the detective!",
+    "{H} found a tiny sketch of themselves tucked in a drawer. Who had been watching?"
+   ],
+   "crisis": [
+    "The watcher stepped out of the dark, and {H}'s knees wobbled. Was it friend or foe?",
+    "{H} had to turn around. The watcher was right there, and the puzzle was not solved yet.",
+    "Every clue now pointed at {H}'s own shadow. {H} had to find the watcher before the watcher found {H}."
+   ],
+   "finale": {
+    "happy": [
+     "The watcher was {V}, who only wanted to learn from {H}. They teamed up and solved the rest together. Two detectives were better than one!",
+     "{V} was shy and wanted to ask for help. {H} said yes with a big smile. A new club was born.",
+     "The watcher was a friendly owl who lived in {P}. {H} waved, and the owl hooted hello. {H} had a brand new friend."
+    ],
+    "bitter": [
+     "The watcher was lonely and followed {H} to feel less alone. {H} gave a gentle hello, and it was kind, but there was much to fix. They sat and talked until dusk.",
+     "{V} watched because {V} missed having a friend. {H} promised to stay close, though it took time to trust.",
+     "The watcher wanted to say goodbye and was too shy. {H} listened, and it was gentle and a little blue."
+    ],
+    "open": [
+     "The watcher stepped away before {H} could see a face. A small bell rings in {P}. Someone was still near.",
+     "{H} solved the puzzle, but a pair of eyes blinked once more from a window. Maybe tomorrow.",
+     "{H} saw a flicker of a cloak and nothing more. The watcher seemed kind, but was still a secret. {H} left a cookie out."
+    ],
+    "surprise": [
+     "The watcher was {A}, keeping {H} safe the whole time! {A} was a secret guard. {H} said thanks and gave a big hug.",
+     "It was only {H}'s own reflection in a funny mirror! {H} laughed so hard the whole room joined.",
+     "The watcher was {H}'s own shadow, which had been trying to say hi! {H} danced with it, and it danced back."
+    ]
+   }
+  }
+ ],
+ "rich": [
+  {
+   "id": "client-did-it",
+   "turn": [
+    "{A} swore the story was true, but a detail slipped: {A} knew where {I} was kept before anyone said. {H} filed it away and said nothing.",
+    "The case had too many tidy edges. Every lead ended at a door {A} opened first. {H} began to suspect the client was the shape of the problem.",
+    "A receipt turned up in {P}, dated the day before the supposed theft. {A}'s handwriting, unmistakable. {H} folded it into a pocket and kept nodding."
+   ],
+   "crisis": [
+    "{H} laid the evidence out in a room with one exit, and {A} was standing near it. The silence stretched until it hummed.",
+    "{A} smiled, too late and too wide. {H} realized the real danger was never the thief, only the person paying to find one.",
+    "Every thread now looped back to {A}, who was calmly pouring tea. {H} had one chance to say it aloud without being shut out."
+   ],
+   "finale": {
+    "happy": [
+     "{A} confessed with a long, tired breath: the debt, the panic, the plan to blame {V}. {H} made sure {I} went home and {V} was cleared. The air in {P} felt lighter than it had in weeks.",
+     "{A} hands over the truth as though it were a heavy coat. {H} took it, returned {I}, and saw to it that {V} got an apology in writing. Justice, for once, tasted clean.",
+     "{A} broke first, the way tidy people did. The story about {V} unraveled, and {I} was returned before anyone was truly harmed. {H} left {P} with the case closed and one new rule: always ask why the client was smiling."
+    ],
+    "bitter": [
+     "{A} was led away, still insisting it was for love. {H} recovers {I}, but the fee stayed unpaid and the friendship, if it was one, ended in {P}. Some cases were won in a way that felt like losing.",
+     "{H} proved it, and {A} never looked up. {V} was free, but the name had already been dragged through town. {H} walked home slowly, weighing what the truth cost.",
+     "{H} names {A} and watched a long friendship end in a single sentence. {I} was recovered, but the fee was tainted and the cost landed on {H}. The office felt smaller afterward."
+    ],
+    "open": [
+     "{A} walked out of {P} before anyone could act. {I} was found, but a second envelope, addressed to {H}, was not. Somewhere a door was still unlocked.",
+     "The case closed on paper. {H} kept one page back, a page {A} never explained. The ink on it was still wet.",
+     "{A} did not deny it. {A} only asked whether {H} had considered who {A} was working for. The door to {P} closes, and the question followed {H} home."
+    ],
+    "surprise": [
+     "{A} did hire {H} to catch a culprit, and the culprit was {A}, but only to {A}'s own past. The letter {H} found in {I} reveals {A} had been trying to confess for years. {H} now saw every earlier clue as a plea.",
+     "The clients ledger showed {A} paid {H} before the crime ever happened. {A} had planned to be caught by the best. {H} read the note twice and understood: it was a test, and {H} was the answer.",
+     "{A}'s confession names {V} as the mastermind, and then {H} noticed the signature on the hiring letter was {V}'s. The client had been a hostage, and the hiring was a cry for help in code. {H} reread the first meeting, and every smile in it flipped."
+    ]
+   }
+  },
+  {
+   "id": "staged",
+   "turn": [
+    "The scene in {P} was too composed: a toppled chair set exactly where it would be photographed, a scuffed floor with no scuffs beyond it. {H} crouched and saw the staging in the dust.",
+    "{V} was missing, but the bag was packed with the right clothes. {H} began to suspect the victim wrote this story and cast everyone else in it.",
+    "A single phone call from a number nobody knew arrived with {V}'s breathing in the background. It was calm, practiced. {H} listened for the seam."
+   ],
+   "crisis": [
+    "{A} wanted the police, the press, the noise. {H} had hours before the staged story hardens into fact and someone innocent paid for it.",
+    "The real danger was not a killer. It was the lie, which was gathering weight. {H} had to find {V} before the lie became a verdict.",
+    "{H} traced the last step to a door in {P}. Behind it, someone was waiting who had been very careful not to be found."
+   ],
+   "finale": {
+    "happy": [
+     "{V} came out alive and embarrassed, admitting the disappearance was the only way to escape a danger no one would believe. {H} untangled the false trail and helped {V} start over. {I} was tucked away where it could do no harm.",
+     "{H} found {V} in a rented room, safe and sheepish. The staged scene saved a life, and {H} quietly let it stand for the rest. The case ended with an open window and a long breath.",
+     "{V} stepped out from behind the curtain in {P}, alive and unrepentant. The staging bought time to expose the real danger, and {H} helped finish what {V} started. The ending was warm, and a little theatrical."
+    ],
+    "bitter": [
+     "{V} was found, alive, but the people who mourned would not forgive the lie. {H} had to decide what to tell them and how much cruelty was fair. The truth arrived like a bill nobody wanted.",
+     "{H} solved it, and {V} lost everyone who believed the story. {A} turned away, hurt. {H} sat with {I} in {P} until the light went.",
+     "{H} found {V} and learned the vanishing was a gift to someone else, a way of taking the blame. {I} proved it. {H} agreed to keep the secret, and the secret kept {H}."
+    ],
+    "open": [
+     "{V} vanished again, this time for real, leaving the staging half finished. {H} found the final page missing from the script. Someone else was writing now.",
+     "{H} proved it was staged, but not why. {V}'s real reasons stay sealed. A faint knock on {P}'s door said the show was not over.",
+     "{H} followed the staged trail to its end and found a last footprint pointing back toward {P}. {V} was alive, but not alone. {H} turned off the light and listened."
+    ],
+    "surprise": [
+     "{V} was not the author. {A} wrote the whole scene to push {H} into taking the case, and every clue was a breadcrumb meant for {H}. {A} needed a detective who would not look away.",
+     "The staged scene was a message written to {H} in a language only {H} could read. The sender, {V}, wanted to know if {H} was still the sharpest. The answer, {H} realized, was a trap and a gift.",
+     "{H} realized {V} sent the anonymous tip that started the case, months ago, under a false name. The disappearance was an audition, and {H} passed. The job offer arrived whether {H} wanted it or not."
+    ]
+   }
+  },
+  {
+   "id": "planted-clue",
+   "turn": [
+    "{I} lay in plain view in {V}'s coat, so obvious it almost glowed. {H} had been doing this long enough to distrust a gift.",
+    "A fingerprint on {I} was perfect, a single clean thumb with no smudge. Nobody left evidence that tidied by accident. {H} started working backward from the person who wanted it found.",
+    "Everyone, even {A}, was sure it was {V}. The evidence arrived too quickly and too kindly. {H} noticed who suggested it first."
+   ],
+   "crisis": [
+    "{V} was about to be taken in on the strength of a lie, and {H} had one fragile contradiction to stand on. The room was already convinced.",
+    "The planted evidence was getting louder. {H} had to find the hand that placed it, in {P}, before the story sets.",
+    "{A2} pressed {H} to drop it. The pressure itself was a clue. {H} kept going, and the cost climbs."
+   ],
+   "finale": {
+    "happy": [
+     "{H} showed the thumbprint was lifted from a drinking glass, the placement staged, the timing too good. {V} was cleared, and the true planter, caught in the contradiction, confessed in a cold, small voice. {I} was returned, and {P} exhales.",
+     "The false trail collapsed like wet paper. {V} walked out into daylight with {H} beside. Whoever tried to make a monster out of {V} was the one left in the shadows.",
+     "{H} traced the paper the clue was wrapped in to a stationer, then to a name. {V} was cleared that afternoon. {I} went home, and the planter was led out very quietly and very civilly."
+    ],
+    "bitter": [
+     "{V} was cleared, but a clean name did not wash out a month of whispers. {H} won the case and lost the easy afternoon. {I} went back on a shelf, and {V} did not look at it again.",
+     "{H} exposed the trick, but the person behind it was someone {H} liked. The arrest felt like a grief. {P} was quiet for a long time.",
+     "The frame failed, but not before it cracked {V}'s trust in everyone. {H} won, and watched {V} flinch at every knock. {I} sat on the shelf like a verdict."
+    ],
+    "open": [
+     "{V} was cleared, but the planter was a name {H} could not prove. A copy of the thumbprint turned up elsewhere, in an unrelated file. Someone was practising.",
+     "{H} found the hand that placed {I}, only to find the hand was also borrowed. The real author was still out there, patient as a clock.",
+     "{H} proved the clue was planted. By whom, the gloves left no print and the paper no mark. A second clue appeared the next morning in {P}, tidy and wrong."
+    ],
+    "surprise": [
+     "{V} planted the clue on {V}, a desperate move to force {H} to look deeper at the people who would profit. {H} read the gesture and quietly changed the question the case was asking. The culprit was in the audience all along.",
+     "The planted clue was {H}'s own, left months ago in a different case and quietly recycled. Someone had been studying {H}'s methods. {H} realized the frame was built from their own habits.",
+     "The clue was planted, yes, but by {A}, who was trying to make {H} look at the real culprit. {A} knew {H} would only trust a mystery. {H} saw that the lie was kinder than the truth would have been."
+    ]
+   }
+  },
+  {
+   "id": "two-in-one",
+   "turn": [
+    "A second crime, miles away and weeks apart, landed on {H}'s desk. The two seemed unrelated, until {H} noticed both victims shared a single, forgotten address.",
+    "{A} brought news of another incident that fit nothing the case suggested. {H} pinned both to the wall and let the string wander, and it found {P}.",
+    "A detail repeats: the same brand of tobacco, the same odd knot. {H} stopped treating them as two cases and began to treat them as one story told twice."
+   ],
+   "crisis": [
+    "{H} had to choose which crime to chase first. Following one would bury the other, and the culprit was counting on exactly that choice.",
+    "The two threads were pulling tight around {V}'s throat, or perhaps {H}'s own. One wrong tug and both snapped.",
+    "With one night left, {H} finally saw how the crimes were built to hide each other. The only way out was through {P}."
+   ],
+   "finale": {
+    "happy": [
+     "The first crime was cover for the second, the second the motive for the first. {H} laid them side by side, and {V}'s careful alibi tears along the fold. {I} came home, and two families finally slept.",
+     "{H} unspooled the pair into one clean line and followed it to {V}. The arrest was quiet and almost courteous. The wall of string came down at last.",
+     "{H} bound both cases with a single red thread and followed it to {V}. The arrest was neat, and two families could finally say a name aloud. The wall of string came down in {P}."
+    ],
+    "bitter": [
+     "Solving both meant naming someone {H} could not protect. {V} would pay for both, and one of the victims was never quite innocent. {H} filed the paper with steady hands and an unsteady heart.",
+     "The two crimes were one, and the truth cost {A} a long friendship with {V}. {H} got the answer and lost the room.",
+     "The crimes resolved into one, and the thread led to someone {H} trusted. {H} handed over the evidence, because the alternative was letting it keep happening. It was the right thing, and it felt like a loss."
+    ],
+    "open": [
+     "The two crimes join, but a third thread hung off the knot. {H} pulled, and it led somewhere the files did not go. {I} was found; its twin was not.",
+     "{H} solved one half cleanly. The other half stayed dark, and the same tobacco smell drifted through {P} that night.",
+     "One crime closed. The second stayed open, and {H} now suspected they were never the same at all. {I} sat between two files, the only link, and maybe a lie."
+    ],
+    "surprise": [
+     "There was only ever one crime, committed twice by people who each thought they were the only one. {H} realized {V} and {A2} were trying to cover for each other. Their lies cancelled out, and the truth walked straight through.",
+     "The second crime was {H}'s own mistake, a file misread months ago. {H} had been solving a puzzle of their own making. The relief and the shame arrived together.",
+     "The two crimes were reenactments: {V} was copying a case from twenty years ago, one {H} had missed as a junior. The first was never truly solved. {H} finally closed both."
+    ]
+   }
+  },
+  {
+   "id": "hurts-innocent",
+   "turn": [
+    "{H} closed in on the answer and saw where it landed: on {A2}, who had done nothing but love the wrong person. The truth was getting heavier with each clue.",
+    "The evidence was airtight, and it pointed at someone who had every reason to be kind. {H} hesitated before turning the page.",
+    "{V} offered {H} a way out: leave the last piece unturned and everyone slept. It was the first honest bargain anyone had offered."
+   ],
+   "crisis": [
+    "{H} held the final proof in {P}, knowing that saying it would break a life that did not deserve breaking. Silence was easy and wrong.",
+    "Everyone was waiting for the name. {H} had it, and for the first time wished the work were harder to do well.",
+    "{A} begged {H} to let this one go. The truth was a stone in the hand, and {H} had to decide where to throw it."
+   ],
+   "finale": {
+    "happy": [
+     "{H} told the truth in a way that kept the innocent standing, naming the failing, not the person. {I} was returned, and {A2} walked free with one hard lesson and a hand held out. The ending was not clean, but it was kind.",
+     "The answer was spoken softly, and the harm was shared out so no one was crushed. {V} accepted the cost. {H} walked out of {P} lighter than expected.",
+     "{H} spoke the truth, and {A2}, braver than expected, stood and took responsibility for the part that was real. The consequences were fair and the wound was clean. {I} was returned, and healing, slowly, began."
+    ],
+    "bitter": [
+     "{H} named the truth, and {A2} was broken by it. The case was closed, the guilty exposed, and nothing felt solved. {H} kept {I} on the desk as a reminder of what correct answers could cost.",
+     "The solution hurt the one person who did not deserve it. {H} held that fact and did not look away. Some endings were only the least bad one.",
+     "The truth landed, and it hurt the right and the wrong people alike. {H} signed the report with a heavy hand. Nobody thanks {H}, and nobody should have to."
+    ],
+    "open": [
+     "{H} chose to say nothing yet, and the file stayed open. In {P}, the lights went on in the evening, as if someone were waiting to be told. The truth was on a short leash.",
+     "{H} said half the answer and kept the other half. {V} and {A2} both knew it. Neither asked.",
+     "{H} laid out the answer and then asked {A2} a single question that had no answer yet. The room waited. Outside {P}, rain starts, and no one moves."
+    ],
+    "surprise": [
+     "The innocent {H} spared turned out to have known the whole time and chosen to let {H} decide. {A2} nodded and said it was the only way to find out who {H} really was. {H} sat very still, understanding who was being tested.",
+     "{H} revealed the answer, and {A2} smiled: the pain was staged to see if {H} would flinch. The real culprit, {V}, was counting on it. The flinch was the clue.",
+     "The innocent one was never innocent, only carefully absent from the facts. {H} saw how {A2} used pity as a shield all the way through. The case flipped, and {H} felt foolish and grateful at once."
+    ]
+   }
+  },
+  {
+   "id": "watched",
+   "turn": [
+    "{H} noticed a car idle too long outside {P}, then the same coat in two different cities. The detective had become the case, and someone had been taking careful notes.",
+    "A drawer in {H}'s office had been tidied by someone who understood {H}'s system. Nothing was missing, which was the worst part. {H} started acting as if every window had an eye.",
+    "{A} mentioned something {H} had never told anyone. Either {A} was watching, or {A} was being used to watch. {H} smiled and said nothing."
+   ],
+   "crisis": [
+    "{H} had to finish the case while being followed, every step reported. To solve it was to hand the watcher the final piece.",
+    "The watcher sent a photograph of {H} solving the puzzle, taken that very moment. {H} had minutes to decide whether to run, bluff, or burn the file.",
+    "{V} waited at the last door, looking relaxed. {H} realized the investigation was the bait, and {H} walked in willingly."
+   ],
+   "finale": {
+    "happy": [
+     "{H} fed the watcher a false conclusion, then ambushed the real one at the place where everyone looked away. {V} was cornered, {I} was recovered, and the surveillance ended with a clicked-off lamp. {H} slept that night with the curtains open.",
+     "The watcher turned out to be one patient person with a grudge and a camera. {H} turned the lens around. By morning, {P} was empty and the file was complete.",
+     "{H} stopped running and started setting traps. The watcher, a patient figure in a long coat, steps in and was caught. {I} was recovered, and {P} felt like a room again, not a stage."
+    ],
+    "bitter": [
+     "{H} won, but only by giving up a lifetime of privacy: records burned, routines abandoned, a name quietly changed. {I} went home, and {H} did not. The city looked different through eyes that learned to flinch.",
+     "The watcher was caught, and the cost was {A}, who was the leak all along. {H} sat in the empty office and learned what safety costs.",
+     "The watcher was found, an old colleague who believed {H} was a danger. {H} won, and the colleague lost everything. {H} filed a short, honest report and felt very old."
+    ],
+    "open": [
+     "{H} closed the case, yet the idling car returned the next evening, and the next. The watcher was never {V}. Somewhere, a notebook had a new page with {H}'s name on it.",
+     "The watcher slipped away, leaving only a coffee ring on the sill of {P}. {H} took the file home and locked every door twice.",
+     "{H} saw the watcher once, a silhouette in a lit window, and the figure waves. The light went out. {H} understood the game had only changed shape."
+    ],
+    "surprise": [
+     "The watcher was {A2}, hired by {H}'s own conscience years ago, in the form of an old promise. {A2} had been keeping {H} alive by following at a distance. {H} saw every shadow differently now.",
+     "{H} was the watched and the watcher: the surveillance was {H}'s own camera, set up months ago and forgotten. The case had been {H}'s own warning. The face on the screen was, finally, recognizable.",
+     "The watcher was keeping {H} from a danger {H} could not see: {V} had been planning something all along. Every shadow was a guard. {H} thanked the empty street, quietly."
+    ]
+   }
+  }
+ ]
+}

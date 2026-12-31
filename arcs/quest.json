@@ -1,0 +1,426 @@
+{
+ "simple": [
+  {
+   "id": "borrowed-by-friend",
+   "turn": [
+    "{I} was gone from where {H} left it! {A} looked away and would not say why.",
+    "{H} reached for {I}, but it was not there. {A} went very quiet and stared at their feet.",
+    "Someone had moved {I} in the night. {A} fidgeted and could not meet {H}'s eyes."
+   ],
+   "crisis": [
+    "{H} felt hurt and wanted to walk away from {A}. The way home looked long and lonely.",
+    "{H}'s tummy felt wobbly and sad. Could a friend really keep a secret like this?",
+    "All {H} wanted was to be cross and go home. But {P} was so big and quiet without a friend."
+   ],
+   "finale": {
+    "happy": [
+     "{A} whispered that they hid {I} to keep it safe from {V}, and they were very sorry. {H} gave a big hug and they carried {I} home together. Friends who said sorry were the best kind.",
+     "{A} brought {I} out from a secret spot and said sorry in a tiny voice. {H} smiled and said it was all right. They walked home side by side, holding {I} between them.",
+     "{A} handed {I} back and told the whole story. {H} listened, and the hurt melts away like snow in the sun. They finished the journey as friends again."
+    ],
+    "bitter": [
+     "{A} gave {I} back with shaky hands and said sorry. {H} forgave, but {P} did not feel quite the same for a while. Trust was a little seed, and they planted it again together.",
+     "{H} got {I} back, and {A} got a gentle talking-to from the quiet. It was a bit sad, but they both learned something kind. Next time they would tell each other the truth.",
+     "{A} said sorry, and {H} said it was okay, though a little ache stayed. They walked home slowly, learning how to trust again. It took a few days, and that was all right."
+    ],
+    "open": [
+     "{A} said sorry, and {H} said maybe. They walked home side by side, with {I} between them. Tomorrow they would try again to be good friends.",
+     "{H} took {I} and gave {A} a small nod. It was not a hug yet, but it was a start. The road home was long, and they had time.",
+     "{A} promised to do better, and {H} promised to listen. Nobody knew quite how it would go. They set off together anyway."
+    ],
+    "surprise": [
+     "{A} opened a hand and showed that {I} was never taken, only hidden to be polished as a surprise for {H}. {H} laughed until happy tears came. What looked like a secret was really a present.",
+     "It turned out {A} was keeping {I} safe from {V} all along. {H} had misunderstood everything, and said so with a big grin. The quiet looks were just {A} trying not to giggle.",
+     "{A} pulled {I} from behind a tree, shining like new. It had been hidden to keep a birthday surprise! {H} had forgotten it was today."
+    ]
+   }
+  },
+  {
+   "id": "item-is-something-else",
+   "turn": [
+    "{H} finally held {I} and saw it was not what the stories said. It was something quite different!",
+    "Oh my! {I} was not a treasure at all. It was small and plain, and nobody expected that.",
+    "{I} looked different up close. {A} tilted their head and said it was not what they thought either."
+   ],
+   "crisis": [
+    "{H} felt silly. All that way for the wrong thing?",
+    "{V} laughed, and {H} wondered if the whole trip was a mistake.",
+    "{H} sat down in {P} with a sad little sigh. Nothing here was what it seemed."
+   ],
+   "finale": {
+    "happy": [
+     "{H} looked closer and learned what {I} truly was, and it was just what everyone needed. {A} cheered and they shared it with all. Sometimes the wrong thing was the very best thing.",
+     "{H} turned {I} over and found something wonderful hiding inside. {A} clapped, and even {V} was smiling. It was better than the stories after all.",
+     "{I} was not shiny, but it was useful, and that was even better. {H} and {A} take it home and everyone cheers. The surprise was the nicest part."
+    ],
+    "bitter": [
+     "{I} was not what {H} wanted, but it was what {P} needed. {H} let go of the old dream and shared {I} with everyone. It stung a little, and it felt kind too.",
+     "{H} was hoping for something grand, and got something small. It did help, though, and that mattered. {H} walked home quietly, but with a gentle smile.",
+     "{H} gave up the dream of a big treasure and took home a small, true one. {A} said that was brave. It was a little sad and very good."
+    ],
+    "open": [
+     "{H} did not yet know what {I} was for. {A} said they would find out together, one clue at a time. The next adventure was already waiting.",
+     "{I} hums a tiny, puzzling tune, and nobody knew why. {H} tucked it safely away to learn more tomorrow. A mystery was a lovely thing to carry home.",
+     "{H} and {A} sit down to study {I} and could only guess. It might be anything! They would be back to find out."
+    ],
+    "surprise": [
+     "{I} turned out to be something {H} made long ago and quite forgot. {A} giggled. The quest led {H} right back to a happy memory.",
+     "{H} peeked inside {I} and found a tiny note for whoever came looking. It said, well done for being curious. The note was the true treasure.",
+     "{I} was never meant to be kept, only found. {H} saw that the finding was the gift, and shared the happy news with {A} and {V}."
+    ]
+   }
+  },
+  {
+   "id": "give-up-something-dear",
+   "turn": [
+    "To win, {H} had to give up something dear. {P} would only help if it was given freely.",
+    "A choice appeared: keep a favorite thing, or carry on. {A} said nothing, and just waited.",
+    "{H} learned that {I} could be won only by letting go of something precious."
+   ],
+   "crisis": [
+    "{H} held the favorite thing tight. It was so hard to let go.",
+    "{H}'s hands shook. Letting go felt like the biggest thing in the world.",
+    "{V} said to keep it, and {H} almost did."
+   ],
+   "finale": {
+    "happy": [
+     "{H} let go, and a warm glow filled {P}. {I} was theirs, and kind {A} gave back the favorite thing as a present. Giving made {H} feel rich.",
+     "{H} opened both hands, and {P} sparkled all around. {I} was won, and the dear thing came home too. Being brave and kind was the best prize.",
+     "{H} gave the precious thing away with a deep breath. A soft warm feeling rose up like sunshine. {A} cheered, and {I} was theirs."
+    ],
+    "bitter": [
+     "{H} gave up the dear thing, and {I} was won. {H} missed it often, but someone else now smiled because of it. A small loss could still be a kind one.",
+     "{H} said goodbye to the favorite thing and took {I} home. {A} held {H}'s hand all the way. It was a little sad and a little proud.",
+     "{I} was won, and the dear thing was gone. {H} felt a small hollow, and a bigger warmth beside it. Letting go was hard and good at once."
+    ],
+    "open": [
+     "{H} let go and took {I} home. Maybe the dear thing would come back one day, and {A} thought it might. For now {H} walked on with light hands.",
+     "{H} gave the dear thing away and wondered where it would go. {A} said that good things found their way. The road ahead was wide and quiet.",
+     "{H} waved goodbye to the precious thing, and held {I} close. Nobody knew what happened next. That was the beginning of the next story."
+    ],
+    "surprise": [
+     "{H} let go, and the dear thing floated right into {I} as if they were always one. {A} gasped: it was the missing piece! What {H} gave was exactly what the quest needed.",
+     "The dear thing and {I} fit together like two halves of a hug. {H} had been carrying the missing piece the whole time. {V} smiled and clapped.",
+     "{H} put the favorite thing down, and {P} shone bright. {I} appeared, and the dear thing was part of it now. {H} gave it, and it grew bigger."
+    ]
+   }
+  },
+  {
+   "id": "rival-becomes-ally",
+   "turn": [
+    "{V} was stuck too, and called for help. {H} had to choose to listen or walk on.",
+    "{V} stumbled and dropped everything. {A} looked at {H} and waited.",
+    "Something blocked the way for {V} and {H} alike. Neither could pass alone."
+   ],
+   "crisis": [
+    "{H} thought about leaving {V} behind. It would be easy, but it did not feel right.",
+    "The path was too hard to do alone. {H} wondered if help could come from anyone, even {V}.",
+    "{V} was frightened and said sorry in a tiny voice. {H} had to decide."
+   ],
+   "finale": {
+    "happy": [
+     "{H} and {V} work together, and {I} was found at last. {V} smiled a real smile and shared it with {H}. A rival could turn into a friend.",
+     "Side by side, {H} and {V} lifted the heavy thing out of the way. {I} was there, shining. Now they had each other, and {A} to cheer.",
+     "{H} reached a hand to {V}, and the way opened up. They found {I} together and laughed about it all the way home."
+    ],
+    "bitter": [
+     "{H} and {V} reach {I} together, but there was only one. {H} let {V} have it, since {V} needed it more. They parted as friends with a gentle wave.",
+     "They found {I}, and {V} needed it most. {H} gave it up with a small sigh. Making a friend was worth more than winning.",
+     "{H} helped {V}, and {V} took {I} home. {H} went back with empty hands and a full heart. {A} said that was the bravest thing yet."
+    ],
+    "open": [
+     "{V} was not quite a rival now, but not quite a friend yet. They walked home on the same path. Tomorrow would tell what they became.",
+     "{H} and {V} were quiet together at the end of the day. Nobody said what happened next. They both looked forward to seeing.",
+     "{V} said maybe they could meet again at {P}. {H} said maybe too. It was a good kind of maybe."
+    ],
+    "surprise": [
+     "{V} was only ever trying to reach {I} to fix something broken at home. With {H}'s help, they mended it together. Now {V} asked to join {A} and {H} on the next adventure.",
+     "{V} turned out to be very good at making things, and {I} got a lovely mend. {H} and {A} were amazed. A new friend joined the team.",
+     "All along, {V} was lost and lonely and wanted someone to ask. {H} asked, and {V} lit up. They all went home together."
+    ]
+   }
+  },
+  {
+   "id": "the-map-was-wrong",
+   "turn": [
+    "The map was wrong! The path ended at a wall of nothing.",
+    "{H} turned the map round and round. It led nowhere {H} could see.",
+    "{A} pointed out that the river was not where the map said. The map had led them astray."
+   ],
+   "crisis": [
+    "Evening was coming and nobody knew the way. {H} felt small and lost.",
+    "{H} and {A} were tired, and {P} looked like a maze. The map was no help.",
+    "Every path looked the same. {H} wanted to cry, just a little."
+   ],
+   "finale": {
+    "happy": [
+     "{H} stopped looking at the map and looked around instead. {A} spotted a clue, and they found {I} at last. Their own eyes were the best map.",
+     "{H} listened to the birds and followed the trickling water. It led right to {I}. {A} cheered, and they made a new, better map together.",
+     "{A} climbed a little hill and saw the way. They found {I} just as the stars came out. Everyone slept well that night."
+    ],
+    "bitter": [
+     "They found {I}, but the one who drew the map had gone, and {H} wished to say thanked you. {H} drew a better map for the next traveler. Maps change, and so did people.",
+     "{I} was found, but a long way from where it was meant to be. {H} sighed, and then smiled. The wrong map brought them somewhere new.",
+     "{H} and {A} get to {I} very late and very tired. The old map was torn into pieces and kept as a keepsake. It was a hard way, and a good one."
+    ],
+    "open": [
+     "{H} and {A} did not find {I} today, but they found a new path. They added it to the map in their own writing. Tomorrow they would see where it went.",
+     "The map was wrong, but {H} did not mind. There was a whole new world to draw! {A} packed a snack, and they set off again.",
+     "{H} folded the old map and kept going. Somewhere ahead, {I} was waiting. They would find it soon."
+    ],
+    "surprise": [
+     "The map was not wrong; it was made to be read from a different place. {A} turned it around and it all fit. {I} was right beside them all along.",
+     "{H} flipped the map and found a tiny arrow on the back. It pointed straight to {I}! The map-maker had a funny sense of humor.",
+     "The map was drawn by someone small, and they had been right all along. {H} crouched down low, and there was {I}. Sometimes you just needed to look from another angle."
+    ]
+   }
+  },
+  {
+   "id": "the-reason-behind",
+   "turn": [
+    "{V} had been crying behind a tree. {H} saw that {V} was sad, not mean.",
+    "{H} learned why {V} wanted {I}. It was a sad little reason.",
+    "{A} overheard {V} talking quietly. They were not bad, only worried."
+   ],
+   "crisis": [
+    "{H} had to choose between {I} and {V}'s feelings. Both matter.",
+    "{H} wondered how to be fair when two people wanted the same thing.",
+    "{V} was very upset, and {H} did not want to make it worse. What was right?"
+   ],
+   "finale": {
+    "happy": [
+     "{H} and {V} found a way for both of them to be happy. {A} helped share {I}, and {V} said thanked you. Understanding could fix a lot.",
+     "{H} listened, and {V} listened back. They worked out a kind plan for everybody. {I} brought joy to {P}.",
+     "{H} gave {V} what they truly needed, and kept {I} safe too. {A} cheered. It was easier to be friends than to be foes."
+    ],
+    "bitter": [
+     "{H} gave {I} to {V}, who needed it more. {H} went home with empty hands and a full heart. It was a little bit sad and a lot kind.",
+     "{V} took {I} gently and said a wobbly thanked you. {H} waved goodbye and did not mind too much. Being kind sometimes cost a little.",
+     "Hhed let {V} have {I}, and the quest ended differently than planned. {A} walked home beside {H}. It was the right thing, even if it was hard."
+    ],
+    "open": [
+     "{V} said they would think about what to do. {H} left {I} where it could be reached. Maybe {V} would do the right thing tomorrow.",
+     "{H} and {V} sat together in the quiet of {P}. Nothing was decided yet. It felt like the start of something.",
+     "{V} nodded slowly and said they would talk again. {H} smiled and went home. There was a lot still to figure out."
+    ],
+    "surprise": [
+     "{V} was only ever protecting {I} from someone worse. {H}, {A} and {V} became guardians together. Now there were three.",
+     "It turned out {V} had been looking after {P} all along, quietly. {H} said thanked you, and {V} blushed. They shared {I} and shared the job.",
+     "{V} showed {H} a secret place, full of lost and found things. {V} had been keeping them safe for their owners. {H} helped give them back."
+    ]
+   }
+  }
+ ],
+ "rich": [
+  {
+   "id": "trusted-hand",
+   "turn": [
+    "The knot in {H}'s stomach tightens when the trail went cold in exactly the place only {A} knew about. Someone had been talking, and the footprints in the dust said it was no stranger. {A} would not meet {H}'s eyes.",
+    "A door that should have stayed hidden stood open, and the dust inside had been freshly disturbed. {V} knew too much: every turning, every hiding place. Only {A} was ever told those secrets.",
+    "{H} found {A}'s handwriting on a note meant for {V}, creased soft from being carried. The words were polite and horribly specific. Somewhere between {P} and here, a friend had changed sides."
+   ],
+   "crisis": [
+    "Alone at the edge of {P}, {H} heard {A} step out of the shadows and had no idea what to say. Every kindness of the journey rewinds and looked different. The worst part was that {H} still wanted to believe in them.",
+    "{V} closed in, {I} lay within reach, and the one voice {H} trusted most had gone silent. The cold of betrayal was worse than any danger so far. Whatever {H} did next would cost a friendship either way.",
+    "With the way home barred and {A} standing on the wrong side of it, {H} felt the whole journey tilt. A friend's reasons would not mend what was done. Still the questions burned: why, and was any of it true?"
+   ],
+   "finale": {
+    "happy": [
+     "{A} broke first, confessing that {V} held something over them and that every step of the betrayal made them sick. {H} listened, and then did the harder thing: forgives, and asked for help. Together they turned the trap back on {V} and walked out of {P} carrying {I}. The trust that came back was quieter, and stronger than before.",
+     "{A} fell to their knees in the dust and told it all, the threat, the shame, the sleepless nights. {H} had never been angrier or gladder. By dawn they had outwitted {V} side by side, and {I} was theirs. Some friendships were only proved by breaking them.",
+     "{H} chose to hear {A} out, and what came out was fear, not malice. It was not an excuse, and {H} said so, but it was a beginning. They finished what they started, together, and {A} carried {I} the last mile as penance. By the time {P} was behind them, something had been mended that was never meant to break."
+    ],
+    "bitter": [
+     "{H} won {I}, but not {A}. The apology arrived too late and too small, and both of them knew it. {H} walked home with the prize and one fewer companion, and learned that some doors, once opened, could not be closed again. The road was lighter, and lonelier.",
+     "{I} was {H}'s at last, and it felt like holding a stone. {A} was allowed to go without a word of hate, and without one of welcome. {H} had become harder to hurt and a little harder to love. That was the real price of the journey.",
+     "{A}'s betrayal failed and {I} was saved, and still {H} could not look at {A} without seeing the note. They part at the crossroads with great courtesy and no warmth. {H} went on carrying {I} and an absence the exact shape of a friend."
+    ],
+    "open": [
+     "{A} stood at the gate and said only that they would make it right. {H} took {I} and left without promising anything. Behind them, a lantern stayed lit in the window of {P}, in case anyone returned. Whether to trust again was a question for another season.",
+     "{H} did not forgive {A}, and did not send them away. They walked on at a careful distance, close enough to shout across, far enough to think. {I} was safe, {V} was unfinished business, and the road ahead was long. Time would say what {A} turned out to be.",
+     "{A} offered an explanation, and {H} said it would have to be proven, not spoken. {I} stayed in {H}'s keeping. Somewhere {V} was still watching. Nothing was settled but the willingness to find out."
+    ],
+    "surprise": [
+     "The note, it turned out, was a decoy, and {A} wrote it to feed {V} false directions. Every cold look was acting, and every silence was a signal. {H} sat down hard in the dust, furious, then laughing, then very grateful. The best liar in {P} had been on {H}'s side all along.",
+     "{A} slid a second note across the dust, the true one, hidden inside the first. The betrayal was a stage built for {V} to walk into, and {H} was the only audience not told. {V} was already caught in the trap. {H} forgave {A} in about a breath, and did not forgive the lack of warning for much longer.",
+     "{H} confronted {A} and found the answer already waiting: {A} had been turned long ago, and turned back. The double game was the only way to reach {V}. {I} was in {H}'s hands, and the friend {H} mourned was standing in front of {H}, tired and very much alive."
+    ]
+   }
+  },
+  {
+   "id": "old-promise",
+   "turn": [
+    "Carved into the wall of {P} was a name {H} knew: a promise made long before {H} was old enough to remember it. {A} watched the colour drain from {H}'s face. The quest was never only about {I}; it was about a debt.",
+    "An old letter slipped from the dust, addressed to {H} in a hand that should not exist yet. It called in a promise sworn years ago. {V} smiled, because {V} had been waiting for it to come due.",
+    "{H} recognised the voice of the stranger at {P}'s gate: it kept a vow {H} once made and forgot. The promise was simple. Keeping it would be anything but."
+   ],
+   "crisis": [
+    "To keep the old word, {H} had to give up the clean, easy victory that was a single step away. {A} said nothing, which said everything. The vow pulled one way, ambition another.",
+    "The deadline of an old oath closed round {H} like a hand. Break it and the past stayed unpaid; keep it and {I} slipped away. {H} had never felt so thoroughly held to account by a younger self.",
+    "{H} stood with the vow in one palm and {I} in the other, and the weight was not equal. The air in {P} went still, waiting. Honour had a price, and it was due now."
+   ],
+   "finale": {
+    "happy": [
+     "{H} kept the promise to the letter, and in doing so found it was never a burden but a key. The old debt was paid, {I} was freely given, and {A} laughed with relief. {H} left {P} lighter than arrived, with the strange feeling of having been forgiven by the past. Some words were worth the keeping.",
+     "{H} spoke the old oath aloud, and {P} answered in kind. Everything that was owed was settled, and what was withheld was returned with interest. {A} said that a promise kept was a door unlocked. {H} walked out into the daylight with nothing left to hide from.",
+     "The vow, once honoured, turned out to have been a blessing in disguise. {V} bowed, {I} was released, and the years fell away like dust from a coat. {H} had spent so long running from the promise that the keeping felt like coming home."
+    ],
+    "bitter": [
+     "{H} honoured the old promise, and it cost {I}. It went to the one it was owed to, and {H} walked away with empty hands and a clear conscience. {A} said that was the rarest kind of wealth, but it was hard to hold in the cold. The debt was gone, and so was the prize.",
+     "The promise was kept, and the cost was exactly as heavy as feared. {H} gave up the victory, the credit, and the story that would have been told. {A} walked beside {H} down the long road home and did not offer comfort, only company. Honour was a small fire, but it was a fire.",
+     "{H} paid what was owed, and {I} went to someone who needed it more than {H} ever did. There was no applause. The only reward was a quiet sense of being the person {H} swore to become, and the long walk home."
+    ],
+    "open": [
+     "{H} kept half the promise, all that was possible tonight. The rest was a road that would take years, and {H} stepped onto it. {A} fell in beside {H}, and {I} stayed where it was, for now. Some vows were not paid in a day.",
+     "The old promise was not finished; it had only been understood. {H} set down the first stone of a long work and did not look back. {A} offered to help carry the next. The ending of this quest was only the beginning of that one.",
+     "{H} made the promise again, in new words, and left {I} for another time. {V} accepted this with a nod that could mean anything. The matter was not closed. It had simply been carried forward."
+    ],
+    "surprise": [
+     "The one the promise was made to was {V}, who had been waiting only to be visited. {H} remembered the childhood oath: to come back. {V}'s hard face softened, and {I} was only ever the lure to bring {H} home. {A} quietly left the two of them to talk.",
+     "The promise was never a debt. It was a gift {H} gave at the very start, and {P} had been keeping it safe until {H} was ready. {A} read the carved name aloud and it was {H}'s own, in {H}'s childhood hand. The quest was a letter {H} wrote to the future, and it had finally arrived.",
+     "{V} was the keeper of the promise, not its enemy, and had been guarding the wording for years. When {H} spoke the old vow, {V} hands over {I} with something like relief. It was never a contest. {V} had simply been waiting for the right person to say it."
+    ]
+   }
+  },
+  {
+   "id": "unravelled-lie",
+   "turn": [
+    "A detail did not add up: the story that sent {H} out into the world had a hole in it, and the hole was growing. {A} pulled on the loose thread and the whole account started to come apart. Somebody lied, and had been counting on nobody checking.",
+    "The one who set {H} on this road never visited {P}, though they described it in perfect detail. {A} noticed first. The lie was built carefully, and it was cracking.",
+    "A local at {P} laughs at what {H} was told about {I}, kindly and without malice. Nothing in the tale held up. {H} felt the ground shift: who had been steering this journey, and why?"
+   ],
+   "crisis": [
+    "Everything {H} believed was suspect, and {V} knew it. Without the old story there was no map, no purpose, and no clear enemy. {H} had to decide who to believe with no evidence but instinct.",
+    "{H} stood in the wreckage of a convincing falsehood, with {I} still just out of reach. If the lie was false, so was the reason for the fight. Doubt tasted like iron.",
+    "{A} offered a comfort {H} could not take, because comfort was how the lie got in. The truth was close, and it was bigger and uglier than expected. {H} had to walk toward it anyway."
+   ],
+   "finale": {
+    "happy": [
+     "{H} followed the truth to its source and found it kinder than the lie. {V} was not the monster the tale promised, and {I} was not what was sworn. Together with {A}, {H} put things right and gave the real story back to {P}. Afterwards the true version was told, and it was better.",
+     "The lie fell, and what lay under it was simpler and warmer. {H} made peace where there was meant to be war, and {I} was shared rather than seized. {A} said the best stories were the ones that survived being checked. {P} slept easy that night.",
+     "{H} dragged the truth into the light, and nobody could unsee it. The liar was named, the harm was undone, and {I} went to the one it always should have. {H} slept well for the first time in weeks, and woke to a world that finally made sense."
+    ],
+    "bitter": [
+     "The truth freed {P}, but it ruined the one who invented the lie, and {H} took no joy in it. {I} was real but smaller, and the glory was gone. {A} said that a hard truth beat a pretty lie. {H} agreed, and carried the cost home.",
+     "{H} learned everything, and wished for a while that it had stayed hidden. The old story was warmer than the real one. {I} was won, the lie was dead, and {H} grieved a little for both.",
+     "The lie was exposed, and the one who told it did so out of love, which made it harder. {H} set things right and lost a friend of long standing in the doing. {A} stayed close. The truth was worth it, though nobody felt like cheering."
+    ],
+    "open": [
+     "{H} learned enough to know the lie was a cover for something bigger, and not enough to say what. {I} was in hand but its meaning was not. {A} folded the evidence away carefully. The real story was only beginning.",
+     "The truth was out, but only a corner of it. {H} and {A} look at each other across the ruins of the first tale and silently agreed to keep digging. {V} watched from the treeline, no longer certain who the enemy was.",
+     "{I} was won, and the lie was cracked but not broken. Somewhere, someone still believed it, and someone profited from that. {H} set out again with fewer illusions and a much longer list of questions."
+    ],
+    "surprise": [
+     "The liar was {H}'s own memory, sanded smooth by years of retelling. {A} produced the old account written in {H}'s own hand, and it differed in three crucial places. {V} never did the deed. {H} set the quest down, humbled, and started again from the truth.",
+     "The tale was true all along, only told by someone who left out the hardest part. {A} filled it in, and {H} was silent for a long while. The hero of the story was never the one who told it. {I} was never the point.",
+     "The one who lied turned out to be {V}, and the lie was a warning. {V} had made the tale up to keep {H} away from {P}, out of the fear of what it held. {H} could almost forgive such terrible, tender lying."
+    ]
+   }
+  },
+  {
+   "id": "against-the-hour",
+   "turn": [
+    "A bell tolled somewhere in {P}, and {A} went pale: the time they thought they had was gone. By nightfall, {I} would be lost beyond reach. Every minute spent now was stolen from the end.",
+    "A rumour reached {H}: {V} moved at dawn, and what {H} came for would be out of reach by then. The sky was already turning the colour of old coins. There was no time for the careful way.",
+    "The clock {H} had been ignoring began to shout. Sand, light, tide: whatever its form, it was running out, and {A} counted what was left aloud. {H} broke into a run."
+   ],
+   "crisis": [
+    "{H}'s lungs burned and the last obstacle rose ahead, taller than anything yet. Behind, {V} gained with the patient certainty of the tide. One mistake, one stumble, and it was over.",
+    "With the final minutes draining away, {H} had to choose between the safe path and the fast one. {A} shouted something lost in the wind. The light was nearly gone.",
+    "At the very last threshold of {P}, {H}'s legs gave a little. Every sound narrowed to a heartbeat, and the deadline closed like a door. {I} was in sight, and so was the end of the time."
+   ],
+   "finale": {
+    "happy": [
+     "Hhed crossed the line with a breath to spare, {I} blazing in both hands. {A} collapsed laughing, and even {V} had to admire the run. The deadline passed harmlessly overhead. {H} would remember the sweet burn of that last sprint for years.",
+     "{H} threw everything at the final stretch, and it was enough, just. The hour struck as {I} was secured, and the world held its breath and then let it out. {A} pulled {H} up from the dust, grinning. They had never been so tired or so glad.",
+     "The last grain fell, and {H} was already through. {I} was safe, {V} was left standing at the wrong side of the closing door, and {P} exhales. {H} lay flat on the ground and laughed at the sky."
+    ],
+    "bitter": [
+     "{H} made it, but only just, and not with everyone. {A} stayed behind to hold the door so that {H} could pass, and the door closed between them. {I} was saved. The price of the hour was a friend left on the other side, and {H} stopped running to look back.",
+     "The deadline was beaten, and {H} was the only one still standing to see it. {I} was saved, but at a cost counted in what was left on the road. {A} got word home at last, in a different way than hoped. Victory was quiet and heavy.",
+     "{H} won the race and lost what was running beside {H}. {I} was secured, but the person who gave up their place to make it possible was gone. There was no triumph, only a thanks that never got said."
+    ],
+    "open": [
+     "The hour passed, and {H} was not sure which side of it they landed on. {I} was warm in hand, but something had changed in {P}, and {V} was gone. {A} said the deadline moved. They walked on into the early light, still counting.",
+     "{H} reached the end of the race and found there was another beyond it. {I} was secure for now, but now it had a new clock. {A} laughed, tired and worried, and they kept going.",
+     "The time ran out, and nothing happened. Or something did, somewhere {H} could not see. {I} was in {H}'s hands, and the world felt slightly rearranged. The only way to know was to keep walking."
+    ],
+    "surprise": [
+     "The deadline was never real. {V} invented the countdown so that {H} would hurry and stumble into the place {V} wanted. {A} saw it first and started to laugh, because the clock they had been racing was painted on the wall. The running was the trap, and {H} won by arriving anyway.",
+     "The bell that rang in {P} was rung by {A}, to wake {H} up. There was never any hour at all, only the fear of one. {H} had been running from nothing, and the speed was what shook {I} loose. {V} could not decide whether to be angry or amused.",
+     "{H} crashed over the line and found {V} already waiting, not as an enemy but as the timekeeper. The race was a test, and {H} passed the instant the running began. {I} was handed over with a stopwatch and a smile."
+    ]
+   }
+  },
+  {
+   "id": "borrowed-face",
+   "turn": [
+    "{A2} arrived at just the right moment with just the right help, and something about it was wrong. The kindness was too smooth, the knowledge too complete. {H} began to wonder who {A2} really was.",
+    "A slip of the tongue gave {A2} away: they knew a name they should never have heard. {A} caught {H}'s eye. The stranger who had been guiding them was not a stranger at all.",
+    "{H} saw {A2} in a reflection and the reflection did not match. The friendly helper had another face beneath. {P} suddenly felt like a stage."
+   ],
+   "crisis": [
+    "{H} was deep in {P} with {A2} at the lead and nowhere to run. Whatever {A2} truly wanted, {H} had made it easy for them. The only way out ran through the truth.",
+    "The mask came off at the worst moment, with {I} between them. {A2}'s face was not cruel, but it was not friendly either. {H} had to decide in a heartbeat whether to trust or fight.",
+    "Alone with {A2}'s secret and no time to weigh it, {H} felt the cold of having been guided from the start. Every choice so far might not have been {H}'s own. {A} steps close, ready to follow {H}'s lead."
+   ],
+   "finale": {
+    "happy": [
+     "{A2} turned out to be someone who had quietly worked against {V} for years, and an unlikely ally. With their help, {H} and {A} finish the task and send {V} home chastened. {A2} let the disguise fall, grinning, and {H} grinned back. {I} was carried out of {P} by three pairs of hands.",
+     "The disguise falls, and under it was a friend of the very oldest kind, one who had to stay hidden to help. {H} was angry for exactly one breath, and then too relieved to stay angry. They finished the work together, and {I} was theirs.",
+     "{A2} confessed and proved it with an act no enemy would risk. {H} accepted, and they were all stronger for it. {V} was outflanked, and {I} came home as the sun came up."
+    ],
+    "bitter": [
+     "{A2} was revealed as the one who set {V} on the path, and no amount of help could wash that away. {H} took {I} anyway, and {A2} walked into the dusk with shoulders low. Gratitude and anger sat side by side in {H}'s chest. Neither went away.",
+     "The helper was a debt collector all along, and the help was payment in advance. {H} won, and {A2} left with something taken in return. It was fair, in a way, and it hurt all the same.",
+     "{A2} dropped the disguise and the pretence together. They did help, and they did harm. {H} let them go without forgiving or punishing, which was its own sort of loss. {I} was safe, and so was the memory of being deceived."
+    ],
+    "open": [
+     "{A2} steps back into the shadows and said only that they would see {H} again. {H} never learned their true name. {I} was safe, {A} was at {H}'s side, and a thread of the mystery trails away into the dark.",
+     "The mask slipped and then settled back. {A2} would explain, when the time came, and the time was not now. {H} accepted the help and the secret in the same hand. Whatever happened next, it would happen with a stranger who knew far too much.",
+     "{A2} vanished in the confusion, leaving only a borrowed glove and a trace of a smile. {H} and {A} look at each other. Who that was, and what they wanted, would have to wait for another day."
+    ],
+    "surprise": [
+     "{A2} turned out to be kin {H} never knew, who had been shadowing {H} since {H} left home because they could not bear to just wait. The guidance was a family trait, and so was the stubbornness. {A} watched the first reunion with wet eyes. {I} was almost forgotten.",
+     "{A2} was {A}'s secret, the one they promised to keep. A rescue arranged in whispers, since the first day, in the hope it would never be needed. {H} was moved and a little insulted. {V} was rather taken aback.",
+     "The helper was {V} in a borrowed face, and had been quietly helping {H} win this whole time. The villain wanted to be beaten by the right person, and {H} was the only one who qualified. {V} bowed and removed the mask, laughing."
+    ]
+   }
+  },
+  {
+   "id": "the-toll",
+   "turn": [
+    "{P} asked a price, and it was not gold. {H} had to surrender something of real value, and the surrender had to be freely given. {A} looked away: they had seen what such tolls took.",
+    "The way forward was paid for in memory or in comfort, in something {H} would feel missing. {V} had already paid, and it showed in the hollow of their eyes.",
+    "{I} could be won, but only at a cost that had nothing to do with strength. {H} read the terms twice. They did not improve."
+   ],
+   "crisis": [
+    "{H} stood before the choice with {I} near and the cost nearer. To keep what {H} loved was to lose the quest; to win was to lose it. Every option left a hole.",
+    "The toll was set, and the hour to pay was here. {A} offered to pay in {H}'s place, and {H} had to refuse. This was a debt only {H} could settle.",
+    "With every part of {H} arguing for the other path, the one thing left was to choose. The silence in {P} was complete. What was given could not be taken back."
+   ],
+   "finale": {
+    "happy": [
+     "{H} paid, and the price turned out to be one {H} could afford: a habit, a fear, a worry carried too long. {I} came free of the debt, and {H} felt lighter than ever. {A} said that the best toll was the thing holding you back. {H} went home having lost nothing worth keeping.",
+     "{H} gave up the thing and found that {P} meant something quite different by the price. What was surrendered was only the weight of it. {I} was placed in {H}'s hands, and {A} laughed for the sheer relief. A fair trade, and rarely so fair.",
+     "The toll was paid and handsomely repaid. {H} lost a certainty and gained a freedom. {A} and {H} carry {I} out together, with the odd and pleasant sense of having got away with something."
+    ],
+    "bitter": [
+     "{H} paid the price in full: the most treasured thing {H} owned. {I} was won, and it was a thin comfort. {A} walked beside {H} for a long time without talking. {H} would pay again, which was the worst part, and the best.",
+     "{I} was won and {H} was poorer. Nothing about the loss was noble in the moment; it only felt like grief with a purpose. {A} said that the purpose would show itself in time. {H} hoped so, and carried on.",
+     "The toll was taken, and it was as large as feared. {H} gave it without bargaining and walked out of {P} with less than arrived. {I} was real, and so was the gap it cost. Wisdom was what was left after the paying."
+    ],
+    "open": [
+     "{H} paid part of the price and promised the rest. {P} accepted, for now, and the debt followed {H} home like a faint shadow. {I} was in hand, and the reckoning was still to come.",
+     "The toll was partly paid, partly deferred. {H} had {I} and a promissory silence hanging over everything. {A} said they would face the balance when it came. It might come tomorrow, or in ten years.",
+     "{H} refused the toll, and took {I} anyway, and {P} let it happen with an air of watching. Whatever was owed had not been forgiven, only postponed. {H} walked on knowing that someone was keeping a ledger."
+    ],
+    "surprise": [
+     "The toll was returned the moment it was paid, doubled. {P} only wanted to know that {H} would. {I} was placed in {H}'s hands, and the thing surrendered was waiting beside it. {V} bowed in respect: the toll was a test, and {H} was the first to pass it.",
+     "What {H} gave up was never lost; it was only moved somewhere safe. {A} pointed, and there it was in the next room, polished and waiting. {P} operated on one rule: it gave to those who gave. {I} came with a wink.",
+     "{V} was the one who paid the toll long ago, and had been waiting ever since for someone to pay it again and set them free. When {H} paid, {V} stood up, light as air. {I} was only ever the second prize."
+    ]
+   }
+  }
+ ]
+}

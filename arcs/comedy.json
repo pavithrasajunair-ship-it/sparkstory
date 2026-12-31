@@ -1,0 +1,371 @@
+{
+ "simple": [
+  {
+   "id": "snowball-fib",
+   "turn": [
+    "{H} told one teeny-tiny fib to get out of a small problem. By lunch the fib had grown as big as a hippo.",
+    "{A} asked a question about the fib, so {H} made up another one. Soon there were three fibs, and they were all wobbling.",
+    "Everyone in {P} had heard the fib and loved it. Now {H} had to keep it going, and that was very hard work."
+   ],
+   "crisis": [
+    "The fibs piled up like a wobbly tower of pancakes. Everyone wanted to see {I}, which did not exist.",
+    "{V} said, Prove it! {H} opened a mouth to talk and a big squeaky hiccup came out instead.",
+    "All the fibs crashed together at once. {H} stood in the middle with a very red face."
+   ],
+   "finale": {
+    "happy": [
+     "{H} told the truth, and everyone laughed so hard they cried. {A} said it was the funniest story ever, even if it was not true.",
+     "{H} confessed and made {I} for real, out of cardboard and glitter. The fibs became a story, and everybody clapped.",
+     "The truth popped out like a cork. {P} cheered, because honest {H} was even more fun than fibbing {H}."
+    ],
+    "bitter": [
+     "{H} said sorry for every fib, and it took all afternoon. It was embarrassing, but {A} stayed close and said it was brave.",
+     "{H} had to give up the fun fib castle everyone loved. It was a little sad, but nobody had to wobble anymore.",
+     "The fib tower was gone, and {H} felt light as a feather. Next time {H} promised to tell the small truth first."
+    ],
+    "open": [
+     "{H} told the truth about almost everything. One tiny fib still hid in a pocket, and {A} wondered if it would grow tomorrow.",
+     "The fibs were gone, but a mysterious squeak came from {I}. {H} decided not to look just yet.",
+     "{V} said, I would be watching you! {H} grinned and waved, and everybody wondered what would happen next."
+    ],
+    "surprise": [
+     "The fib turned out to be true after all! {I} was real, and it had been hiding in {P} the whole time.",
+     "{A} had secretly believed every fib and had made {I} to match. {H} could not stop laughing.",
+     "{V} had been telling fibs too, bigger ones! Now everyone told the truth together, and it was the best day."
+    ]
+   }
+  },
+  {
+   "id": "mixed-up-guest",
+   "turn": [
+    "A very important guest was due at {P}, and everyone thought it was {H}. {H} had a funny hat on, and that was the only reason.",
+    "A grand welcome began, with a red carpet and a trumpet. {H} said, Um, hello? and everyone cheered.",
+    "{A} whispered that {H} was being mixed up with a famous visitor. {H} decided to play along, just for a moment."
+   ],
+   "crisis": [
+    "The real guest walked in wearing the very same hat. Two hats looked at each other across a very quiet room.",
+    "{H} had to give a speech to the whole of {P}. {H} had no idea what the important guest was supposed to say.",
+    "{V} spotted the mix-up and pointed a finger. {H} had to choose between running away or doing something silly."
+   ],
+   "finale": {
+    "happy": [
+     "{H} told the crowd the truth and made up a funny song about hats. The real guest joined in, and everyone danced the hat dance.",
+     "The real guest laughed and said {H} was the best welcome ever. {A} gave both of them a slice of cake.",
+     "{H} handed over the hat and got a big hug. The mix-up became a party, and {P} was full of giggles."
+    ],
+    "bitter": [
+     "{H} had to give back the red carpet and the trumpet. It was a little sad to be ordinary again, but {A} cheered anyway.",
+     "The real guest was kind, but there was only one chair of honor. {H} sat in a regular chair and found it was just as comfy.",
+     "{H} said sorry and handed back the shiny sash. Being a nobody felt fine, because friends still waved."
+    ],
+    "open": [
+     "The two hat-wearers walked off together, whispering. {A} wondered what they were planning, and {P} buzzed.",
+     "{H} kept the hat just in case. Another visitor might show up someday, and {H} would be ready.",
+     "A third person in a matching hat peeked around the corner. Nobody could figure out who it was."
+    ],
+    "surprise": [
+     "The important guest was {H}'s long-lost cousin! They had been mixed up because they looked alike, and now they had a new best friend.",
+     "The real guest was a tiny robot in a hat. It had been waiting to meet {H} all along.",
+     "The whole welcome was a surprise party for {H}. Everyone knew about the hat, and {A} had planned it for weeks."
+    ]
+   }
+  },
+  {
+   "id": "giant-plan",
+   "turn": [
+    "{H} had a simple plan to get {I} from the high shelf. Then {H} added a ladder, then a rope, then a pulley.",
+    "{A} joined in and the plan got bigger. Soon it had wheels, flags, and a very long slide.",
+    "The plan was supposed to take five minutes. It was already hour three, and it was still growing."
+   ],
+   "crisis": [
+    "The giant plan started to wobble, wiggle, and creak. {H} pushed the big red button and held on tight.",
+    "Everything in {P} was tied to everything else. If one piece moved, they would all go whoosh at once.",
+    "{V} walked in and asked a plain question: why not just ask someone to hand it over? {H} opened a mouth and could not answer."
+   ],
+   "finale": {
+    "happy": [
+     "The plan whooshed, and {I} flew through the air and landed right in {H}'s hands. The whole machine got a standing ovation.",
+     "{H} and {A} took a bow. The plan had been silly, but it was also the best machine {P} had ever seen.",
+     "The slide, the flags, and the wheels worked at last. {I} dropped into {H}'s lap, and everyone cheered."
+    ],
+    "bitter": [
+     "The plan fell apart in a heap, and {I} stayed on the shelf. But {H} and {A} had so much fun that they did not mind.",
+     "{H} had to take the whole machine down, one piece at a time. It took all day, but the pile of parts made a fine fort.",
+     "The big plan was a flop, though a magnificent one. {H} said maybe asking nicely was the cleverest idea of all."
+    ],
+    "open": [
+     "{H} looked at the pile of parts and had a brand new idea. {A} groaned happily, and the plan began again.",
+     "{I} was still on the shelf, and the plan was still not finished. {H} was sure the next version would work, probably.",
+     "{V} had left a mysterious drawing on the wall. It looked like an even bigger plan!"
+    ],
+    "surprise": [
+     "{V} had been hiding the whole time to make the plan work. The big machine was really a joint project, and they shared the cake.",
+     "{I} had been on the shelf by mistake. It was a prop for a surprise show, and the show started right then.",
+     "The ladder was not needed at all, because {I} was never on the shelf. It had been in {H}'s pocket the whole time!"
+    ]
+   }
+  },
+  {
+   "id": "secret-teammate",
+   "turn": [
+    "{V} was always trying to beat {H} in {P}. One day {H} found a plan with the very same silly idea on it.",
+    "{H} sneaked up to spy on {V} and found {V} sneaking up to spy on {H}. They bonked heads and said, Ouch!",
+    "{A} noticed something funny. {H} and {V} had been building opposite halves of the same big surprise."
+   ],
+   "crisis": [
+    "The two halves did not fit, and the surprise was due in one minute. {H} and {V} had to share their secrets quickly.",
+    "{H} had the middle bit and {V} had the shiny end. Neither wanted to give it up, and the clock went tick-tock.",
+    "The whole of {P} was waiting for the surprise. {H} and {V} pulled the halves together and held their breath."
+   ],
+   "finale": {
+    "happy": [
+     "The halves clicked together, and {I} sparkled with a happy pop. {H} and {V} shook hands, and {A} said it was the best team ever.",
+     "The big surprise worked, and confetti rained down. {H} and {V} bowed together, and both of them were winners.",
+     "{H} and {V} laughed about all the sneaking. Now they were co-champions, and {P} had a brand new tradition."
+    ],
+    "bitter": [
+     "The surprise worked, but there was only one trophy. {H} and {V} agreed to share it, one week each.",
+     "{V} got the credit for the surprise, and {H} got a pat on the back. It stung a little, but the team felt good anyway.",
+     "{H} and {V} had to stop being rivals, which was a little boring. But it was a lot nicer to have a friend."
+    ],
+    "open": [
+     "{H} and {V} said they were not rivals now. Still, they glanced at each other and wondered who would win next time.",
+     "The two halves made one thing, but a third half was still missing. {A} said someone else was building it.",
+     "{V} winked and said, Same time tomorrow? {H} wondered whether that meant a plan or a duel."
+    ],
+    "surprise": [
+     "{A} had planned the whole thing to bring them together. The rival plans were written on matching paper, and {A} had a good giggle.",
+     "{I} had been built by someone else, and both halves were just parts. The someone turned out to be the grumpy gardener of {P}.",
+     "The surprise had been for {H} and {V}, not from them. The whole town of {P} yelled, Surprise, partners!"
+    ]
+   }
+  },
+  {
+   "id": "oops-works",
+   "turn": [
+    "{H} dropped {I} and it rolled down the hill. {A} slipped on a banana peel, and a duck started quacking.",
+    "Everything went wrong at once in {P}. The cake fell flat, the music went squeaky, and the curtain stuck.",
+    "{H} tried to fix one thing and broke two more. {A} laughed so hard that a hiccup popped out."
+   ],
+   "crisis": [
+    "The last thing that could go wrong was about to go wrong. {H} closed both eyes and hoped for the best.",
+    "{V} watched with a grin, waiting for the big crash. {H} bowed, tripped, and spun around three times.",
+    "Everything was a total mess, and the guests were coming. {H} took a deep breath and a funny little hop."
+   ],
+   "finale": {
+    "happy": [
+     "The mess turned out to be perfect. The guests thought it was a funny show on purpose, and they clapped until their hands were sore.",
+     "The cake that fell flat became a pancake picnic, and the squeaky music became a silly song. {H} and {A} took a bow.",
+     "Every mistake fit together like a puzzle, and {I} twinkled at the end. {H} learned that ooped could be wonderful."
+    ],
+    "bitter": [
+     "The party was messy and a little bit sad about the cake. But everyone shared crackers and told jokes, and that was nice.",
+     "{H} had to say sorry for the mess, and {A} helped clean up. It was not a perfect day, but it was a very funny one.",
+     "{I} was dented, but it still worked. {H} decided a dent was just a smile that had been squished."
+    ],
+    "open": [
+     "The mess was still all over {P}, and the guests were still laughing. {H} was not sure if the party was over or just starting.",
+     "The duck was still quacking and the cake was still flat. {A} said they would clean up tomorrow, maybe.",
+     "{V} whispered that the next thing to go wrong would be even bigger. {H} wiggled eyebrows and could not wait."
+    ],
+    "surprise": [
+     "The mistakes were exactly what {V} wanted for a silly surprise. The whole mess had been planned, and {H} was the star.",
+     "The duck was the guest of honor! It had been invited to the party, and every wrong turn had been leading it to {P}.",
+     "The cake fell flat because {A} had swapped it for a trampoline cake. It was the best bounce ever."
+    ]
+   }
+  },
+  {
+   "id": "kind-prank",
+   "turn": [
+    "{H} set up a harmless prank for {V}: a squeaky cushion and a pile of feathers. It seemed like a very funny idea.",
+    "{A} helped hide the squeaky cushion. But something got mixed up, and the prank was heading toward the wrong person.",
+    "The prank was ready, but {H} saw {V} looking sad all alone. Suddenly the plan felt a little bit mean."
+   ],
+   "crisis": [
+    "The cushion went squeak, and the feathers went flying. The wrong person sat down, and it was the grumpy neighbor!",
+    "The prank went off, but it landed on {V} in a very surprising way. {H} froze, and the whole of {P} went quiet.",
+    "{I} popped open and covered everyone in glitter. {H} was not sure whether to run or to laugh."
+   ],
+   "finale": {
+    "happy": [
+     "Everyone looked like a sparkly chicken, and everyone laughed. {V} said it was the nicest prank ever, and invited {H} for cocoa.",
+     "The feathers floated down, and {V} giggled for the first time all year. {H} and {A} and {V} had a feather fight.",
+     "The glitter made {P} sparkle. {H} said sorry, and {V} said thanked you, and they became friends."
+    ],
+    "bitter": [
+     "The prank had a messy cleanup, and {H} swept feathers for an hour. It was a little sad, but {V} came to help.",
+     "{H} apologized, and {V} said it was okay. They both sneezed from the feathers and laughed together.",
+     "The squeaky cushion was ruined, but a new friendship was born. {H} promised to prank only with permission next time."
+    ],
+    "open": [
+     "{V} said, Nice one, I would get you back! {H} giggled and wondered what a kind payback might look like.",
+     "A single feather drifted down onto {H}'s head, and nobody noticed. {A} wondered who would prank next.",
+     "{H} and {V} shook on a friendly prank war. The rules were still being written."
+    ],
+    "surprise": [
+     "{V} had been planning a prank on {H} at the very same moment! The two pranks crashed together and made a rainbow of confetti.",
+     "The squeaky cushion had been a gift for {V}'s birthday all along. {A} had swapped the labels, and it was perfect.",
+     "The prank turned out to be a magic trick. {V} said thanked you, because {H} had given the whole town a show."
+    ]
+   }
+  }
+ ],
+ "rich": [
+  {
+   "id": "lie-snowball",
+   "turn": [
+    "{H} told one small, perfectly reasonable lie to dodge an awkward moment, and by evening {A} had repeated it to three people who each add a detail. The lie now had a backstory, a limp, and a cousin in another country.",
+    "A throwaway line about {I} had become a rumor, then an expectation, then a reservation at {P} for twelve. {H} smiled through the first dinner like a hostage reading cue cards.",
+    "{V} asked one innocent follow-up question, and {H} answered it with a second lie that contradicted the first. The two lay stare at each other across the room like cats."
+   ],
+   "crisis": [
+    "Everyone who had ever heard the lie ended up in the same room at the same time, with {A} holding a microphone for a toast. {H} had about forty seconds and a drink going warm.",
+    "{V} produced a photo that proved something false and something true at once, and the true part was worse. {H} felt the whole structure lean, like a ladder on a wet floor.",
+    "The lie had grown so large that {I} would have to exist, and everyone had come to see it. {H} reached for a plausible excuse and found an empty drawer."
+   ],
+   "finale": {
+    "happy": [
+     "{H} confessed in the middle of the toast, and the room went quiet for exactly one breath before {A} started laughing. The truth was smaller than the lie, and funnier, and everybody agreed to keep the cousin. By midnight, {V} was telling the story better than {H} ever did.",
+     "{H} stopped, set down the glass, and said, I made all of it up. The relief in the room was almost physical, and a stranger shouted that it was a great limp. They remembered the evening for years, with the truth attached as a footnote."
+    ],
+    "bitter": [
+     "{H} came clean, and some of the people who loved the lie leave with a flat politeness. {A} stayed, helped stack the chairs, and said nothing about the cousin. It was a small, real loss, and {H} learned how much trust costs to rebuild when it was rented.",
+     "The truth came out in pieces over the next week, each pieced a fresh apology. {V} forgave quickly, and {A} forgave slowly, and {H} found the slow kind worth more."
+    ],
+    "open": [
+     "{H} told everyone, and a few believe it. The cousin, however, had started getting letters, and no one could say who was writing them. {A} slid one across the table and raised an eyebrow.",
+     "{H} confessed, and the room laughed, and the laughter had an edge. Somewhere in the back, {V} wrote something in a notebook, and the next day a rumor began that was true for the first time."
+    ],
+    "surprise": [
+     "Every person in the room had worked out the lie in the first hour and played along out of affection. {A} had been coordinating the whole thing, and the reservation, the cousin, and the limp were collaborative art. {H} had been the only person fooled.",
+     "The photo {V} produced was real, and it showed {H} at a place {H} swore never to have visited. The lie, it turned out, had been covering for a true thing that {H} forgot, and the cousin had a very specific birthday."
+    ]
+   }
+  },
+  {
+   "id": "wrong-person",
+   "turn": [
+    "A courier hands {H} a sealed envelope addressed to someone with a far more impressive name, and a polite bow came with it. {H} opened it out of curiosity and was now, legally and socially, a person who had been invited to {P}.",
+    "{A} spotted the mistake first and pulled {H} into a doorway to whisper it. Then the doors opened, a string quartet started up, and the moment to correct anything was gone.",
+    "Everyone in {P} treats {H} like a legend, and {H} improvised accordingly, using a stern look and a long pause. It worked unreasonably well."
+   ],
+   "crisis": [
+    "The real person arrived, and they were shorter, kinder, and wearing the exact same jacket. {V} was the only one who noticed, and {V} had been waiting for exactly this.",
+    "{H} was asked to give the keynote that the real guest was supposed to give, on a subject {H} knew nothing about. The microphone hums like a verdict.",
+    "{I} was wheeled out to be judged by the one expert who could tell a fake at fifty paces. {A} made a face of pure panic and tried to mime a cough."
+   ],
+   "finale": {
+    "happy": [
+     "{H} admitted the mix-up in the first sentence and delivered the speech anyway, a nonsense masterpiece about doorways. The real guest laughed hardest, then offered a duet. By the end, the two of them were the best-reviewed double act the evening had ever seen.",
+     "The real guest took one look at {H}, took off the jacket, and handed it over. The mix-up became a running joke, and {A} got a rare moment of being right and quiet about it."
+    ],
+    "bitter": [
+     "{H} was politely escorted out, and the string quartet played a little too loudly to cover it. The embarrassment was complete and clean, and {A} walked beside {H} the whole way home. It was the most honest dinner of the year.",
+     "The real guest forgave it, and the room did not. {H} kept the invitation framed on a shelf as a reminder that being believed and being known were different currencies."
+    ],
+    "open": [
+     "{H} slipped out during the applause, leaving the jacket on a chair. The real guest picked it up, found a note in the pocket, and read it slowly. {A} said nothing, and a cab idled outside.",
+     "The keynote was a success, and the real guest asked for a private word. {H} agreed, and the door of {P} swings shut with the sound of a very long sentence just beginning."
+    ],
+    "surprise": [
+     "The real guest did not exist. The invitation was a test, and {H} was the only person who accepted it with a straight face, which was the point. {V} was the organizer, and the job was {H}'s if wanted.",
+     "The real guest was {A} in a wig, and had been the whole time. It was a scheme to get {H} into the building, and the scheme was fond, elaborate, and far too funny to confess before the keynote."
+    ]
+   }
+  },
+  {
+   "id": "plan-escalates",
+   "turn": [
+    "{H} had a modest plan to retrieve {I} before anyone notices, and it needed one distraction. {A} suggested a second, and a third, and soon {P} contained a fog machine, a borrowed goat, and a forged permit.",
+    "Each fix for the plan created a new problem that needed a bigger fix, like a staircase built out of apologies. {H} kept a list, and the list had started to look like a novel.",
+    "The plan had acquired a code name, a hierarchy, and a catering budget. {H} was fairly sure that none of this was in the original brief."
+   ],
+   "crisis": [
+    "Every moving part moves at once, and {V} wandered directly into the center of it with a clipboard. The fog machine took the cue and did what fog machines did.",
+    "The goat broke the chain of command, the forged permit was read aloud by the wrong person, and {I} was, at last, within reach. {H} realized the whole plan was solving a problem that dissolved two hours ago.",
+    "{H} stood in a cloud of fog, holding a megaphone, with three separate crowds waiting for three separate cues. The plan had outgrown the person who made it."
+   ],
+   "finale": {
+    "happy": [
+     "Somehow every piece landed in the right spot, and {I} dropped into {H}'s hands with the grace of a thing that did not know it was part of a scheme. {A} bowed to an audience of confused strangers, and the goat got a standing ovation. It was the most elaborate way anyone had ever walked across a room.",
+     "The fog cleared, and {V} was standing with a tray of tea, having been quietly coordinating the real plan all evening. They shook hands over the chaos, and the permit, being forged so well, was framed."
+    ],
+    "bitter": [
+     "The plan collapsed, and {I} stayed where it was, but {H} walked away having learned the price of ambition: a very long invoice. {A} split the cost, and the goat was returned with a handwritten apology.",
+     "{H} got {I} and lost the next three weekends to paying for the fog. It was a fair trade, mostly, and {A} reminded {H} every Friday with a tiny, solemn salute."
+    ],
+    "open": [
+     "{I} was retrieved, but the goat was missing, and {A} was already drafting plan B on a napkin. {H} stared at the napkin, then at the ceiling of {P}, and said, Absolutely not.",
+     "The plan ended, and a new one began, because {V} had left a note that said only: you left the fog machine on. Somewhere, something was still hissing, and {H} reached for the clipboard."
+    ],
+    "surprise": [
+     "{I} was never in danger. It was a decoy placed by {V}, who wanted to see how far a person would go for a thing they had not checked, and {H} went all the way. The real {I} had been in {H}'s bag since breakfast.",
+     "The goat was the actual target of the whole operation. It had been stolen by the wrong people, and {H}, by accident, had performed a flawless rescue while believing it was a distraction."
+    ]
+   }
+  },
+  {
+   "id": "rival-other-half",
+   "turn": [
+    "{H} discovered that the plot to sabotage {V} was being run, in parallel and with matching stationery, by {V}, against {H}. The two schemes shared a shopping list and a babysitter.",
+    "The mysterious saboteur who had been wrecking {H}'s mornings turned out to be {V}, who had been getting the exact same treatment. They compared notes in a corridor of {P} and found the dates line up like a handshake.",
+    "{A} pointed out that both schemes needed the same missing piece, which was {I}. Neither plan worked without the other, and both people were too proud to admit it."
+   ],
+   "crisis": [
+    "The two schemes collide on the same night, in the same room, with the same disguise. {H} and {V} were both wearing a fake mustache and both held the same fake mustache with surprising dignity.",
+    "A deadline loomed and neither of them could finish alone. {H} reached for {I} and {V} reached for it from the other side, and for one long second they held it between them like a very awkward dance.",
+    "{A} announced that the whole thing was set up as a test, and that only one of them could pass. The room was silent, and the mustaches began to droop."
+   ],
+   "finale": {
+    "happy": [
+     "{H} and {V} put the schemes together like halves of a coin, and the combined plan worked perfectly for the first time. They celebrated by arguing happily about who got credit, and {A} sold tickets. Rivals, it turned out, were just people with the same good idea and the wrong audience.",
+     "The mustaches came off, and so did a long-held grudge. {V} said a quiet thanked you, and {H} said a louder one, and the two of them got the biggest laugh in the history of {P}."
+    ],
+    "bitter": [
+     "The combined plan worked, and only one of them could take the prize. They flipped a coin, and the loser applauds loudest, a gesture {A} would remember. The rivalry ended, and so did a little of the fun.",
+     "They finished the plan together and discovered they had run out of reasons to dislike each other. It was oddly lonely, and {H} spent a week looking for another enemy and found only a friend."
+    ],
+    "open": [
+     "{H} and {V} agreed to a truce until Thursday. {A} marked it on the calendar with a skull and a heart, and neither of them could tell which one was for whom.",
+     "The plans merged, and the result was something nobody had a name for. {V} offered a handshake that was also, by an odd coincidence, a challenge, and {H} accepted both."
+    ],
+    "surprise": [
+     "{A} wrote both schemes and slipped them to each of them under the door, because {A} was bored and thought they would get along. The matching stationery was {A}'s, and so was the babysitter.",
+     "The real saboteur was {I} itself, which had been rolling between rooms of {P} for a month and causing every single incident. The two rivals owed it a very awkward apology."
+    ]
+   }
+  },
+  {
+   "id": "wrong-works",
+   "turn": [
+    "{H} took the wrong train, the wrong exit, and the wrong stairs, and arrived at {P} forty minutes late and wearing someone else's lanyard. The room was waiting with a polite hush that suggested a prior disaster.",
+    "Each mistake {H} made lands in a way that fixed a problem nobody had mentioned. A spilled coffee revealed a crack in the plan, and a wrong turn found {A} exactly when needed.",
+    "The schedule was a ruin, {I} was missing, and {V} was delighted, because disaster was the only thing that confirmed a prediction. {H} shrugged and began to improvise."
+   ],
+   "crisis": [
+    "Every mishap arrived in the same minute, a symphony of small catastrophes. {H} stood in the center with a wet shoe, a broken heel, and the single best idea of the day.",
+    "{V} was about to call the whole thing off, and {H} had the choice of fixing it properly or finishing the disaster with a flourish. {A} nodded very slowly, which was the same as a drumroll.",
+    "{I} rolled off the stage, into the audience, and back again, courtesy of a stranger's umbrella. {H} realized the audience thought this was the show."
+   ],
+   "finale": {
+    "happy": [
+     "The collapse was received as a triumph, and the audience insisted it was the funniest thing they had ever seen. {H} took the bow with an air of dignified luck, and {A} quietly picked up the lanyard. By morning, the disaster had a fan club.",
+     "Every wrong thing turned out to have been a right thing in a funny hat. {V} was forced to admit the show worked, and the wet shoe was signed by the entire room."
+    ],
+    "bitter": [
+     "The disaster worked, and {H} was praised for a plan that did not exist. The truth was that it was luck, and being thanked for luck was a lonely thing. {A} bought the first round and told the truth so that {H} did not have to.",
+     "{H} got the win, but lost the lanyard, the shoe, and a decent night's sleep. It was a fair price, and it was nice to be the sort of person that chaoed liked."
+    ],
+    "open": [
+     "The audience left delighted, and {H} was not sure what actually happened. {A} pointed at the schedule and said there was another one tomorrow, and it was somehow worse.",
+     "The disaster was applauded, and a stranger hands {H} a card and said, Call me. The card had no name on it, and the phone number was, suspiciously, {V}'s."
+    ],
+    "surprise": [
+     "None of it was an accident. {A} had been rerouting every sign and swapping every lanyard to engineer a perfect disaster, because {H} had never believed anything could go wrong in a way that helped. It was a gift, wrapped in chaos.",
+     "The wrong train was the right train. The audience was a different audience, in a different place, waiting for a different show, and {H} was exactly the person they had hoped would be late."
+    ]
+   }
+  }
+ ]
+}
