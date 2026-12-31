@@ -1,0 +1,214 @@
+{
+ "simple": [
+  {
+   "id": "wrong-delivery",
+   "turn": [
+    "Oh dear, {A} brought the wrong thing, and it was not {I} at all. Everyone stares at it.",
+    "A mix-up! What {H} was waiting for was not here, and something else was instead.",
+    "{H} opened the box and found something different inside. {I} was nowhere to be seen."
+   ],
+   "crisis": [
+    "{H} frowned and the day felt a little crumpled. Was the whole plan spoiled?",
+    "{A} said sorry three times and {H}'s cheeks went pink. {P} was very quiet.",
+    "Time was ticking and nothing was right. {H} felt like crying, just a tiny bit."
+   ],
+   "finale": {
+    "happy": [
+     "{H} looked again and saw the mix-up was lovely in its own way. {A} and {H} used it, and {I} turned up later under a pillow. The day ended warm and just right.",
+     "The wrong thing turned out to be just right for a cozy afternoon. {I} arrived by evening, and {A} got a big thank-you. Mix-ups could be nice.",
+     "{H} laughed at the silly mix-up, and {A} laughed too. They enjoyed the surprise, and {I} found its way to {P} in the end."
+    ],
+    "bitter": [
+     "{I} never turned up, and {H} had to make do. The new thing was not the same, but it was kind. {H} learned to love what was there instead of what was missing.",
+     "{H} waited and waited, and {I} did not come. {A} sat close, and that helped. The surprise thing became a little favorite.",
+     "{I} was lost for good, and {H} felt a small ache. {A} made a warm drink, and the ache got smaller. Some days were like that."
+    ],
+    "open": [
+     "{I} was still lost, and {A} promised to look tomorrow. For now {H} made the best of the other thing. A small mystery was a nice thing to sleep on.",
+     "Nobody knew where {I} went. {H} and {A} make a funny list of places to look. Tomorrow would be a treasure hunt.",
+     "{H} tucked the wrong thing in with a blanket and smiled. {I} would turn up, or it would not. Either way, {P} was cozy tonight."
+    ],
+    "surprise": [
+     "The mix-up was planned: the wrong thing was {A}'s gift, and {I} was wrapped up behind it all along. {H} gasped and laughed. Everyone knew but {H}.",
+     "{A} was only teasing! {I} was in the last box, with a bow on it. {H} threw a pillow, and everyone giggles.",
+     "The wrong thing opened up, and {I} was tucked inside, as snug as could be. {H} was meant to find it that way. {A} grinned from ear to ear."
+    ]
+   }
+  },
+  {
+   "id": "uninvited-guest",
+   "turn": [
+    "Knock, knock! {V} turned up at {P}, uninvited, with cold toes and a shy face.",
+    "A visitor stood at the door. It was {V}, who said they were just passing.",
+    "Someone unexpected steps into {P}: {V}, shivering a little."
+   ],
+   "crisis": [
+    "There was not enough to go round, and {H} worried. Should {H} share the last of {I}?",
+    "{H} wanted the evening just as planned. But {V} looked so small by the door.",
+    "{A} whispered to ask them to go. {H} was not sure that was kind."
+   ],
+   "finale": {
+    "happy": [
+     "{H} made room, and {A} poured something warm for {V}. There turned out to be plenty to go round. Three was a lovely number for a cozy night.",
+     "{V} got a cushion and a cup, and {I} was shared in three. Everyone felt warm. The evening was better with one more.",
+     "{H} said come in, and {V} beamed. There was always room for one more at {P}. They stayed up late and told stories."
+    ],
+    "bitter": [
+     "{V} stayed only for the evening, and then had to go. {H} waved at the door and tucked the memory away. The room felt a bit bigger after, and a bit emptier.",
+     "{V} said thanked you and went back out into the dark. {H} wished they could have stayed. The cup was still warm on the table.",
+     "They had a lovely time, and then it was time to say goodbye. {H} gave {V} a little parcel for the road. It was a gentle sort of sad."
+    ],
+    "open": [
+     "{V} said maybe they would visit again. {H} left the porch light on, just in case. Maybe tomorrow, maybe next week.",
+     "{V} waved from the gate and said see you. {H} did not know when. {A} put the kettle by, just in case.",
+     "The evening ended, and nobody said goodbye. {V} just said later, and smiled. {P} felt like it had one more friend."
+    ],
+    "surprise": [
+     "{V} was the one who had been leaving little gifts at {P} all along. {H} and {A} look at each other, then at {V}, and smile. A secret friend, at last.",
+     "{V} was lost, and also was looking for {H} all along, to say thanked you. {H} had once helped, and had forgotten. Kind deeds came back around.",
+     "It turned out {V} had been shy for ages, and today finally knocked. {H} was so glad they did. {A} poured the tea."
+    ]
+   }
+  },
+  {
+   "id": "rainy-day",
+   "turn": [
+    "Splish splash! Rain poured down just as {H} and {A} were ready to start.",
+    "Dark clouds rolled over {P}, and the plan was washed out.",
+    "A big gray storm sat on top of {P}, and nobody could go out."
+   ],
+   "crisis": [
+    "Everyone was stuck inside and getting grumpy. {H} sighed at the window.",
+    "The rain drummed on, and {I} was out in the wet! {H} bit a lip.",
+    "It was getting late and the puddles were growing. {A} flopped down with a groan."
+   ],
+   "finale": {
+    "happy": [
+     "{H} and {A} make a new plan indoors, with blankets and a warm drink. When the sun peeked out, {I} was shining and dry. Rainy days could be the coziest.",
+     "The rain stopped, and the whole world smelled fresh. {H} and {A} find {I} safe and sound. They had the best day after all.",
+     "{H} made a pillow fort, and the rain sang on the roof. By the end, {I} was safe, and {V} had dropped in for cocoa too."
+    ],
+    "bitter": [
+     "The rain stayed all day, and the first plan was gone for good. But {H} and {A} have a lovely time anyway. They kept a tiny jar of rain for remembering.",
+     "{I} got a little wet and a little wrinkled. {H} dried it by the fire and did not mind much. It had a story now.",
+     "The rain won, and the plan was cancelled. {H} was sad for a bit, and then cozy. The next sunny day would be extra nice."
+    ],
+    "open": [
+     "The rain was still falling when it was time for sleep. {H} listened to it on the roof and wondered what the morning would bring. {A} whispered that it would be something new.",
+     "Nobody knew when the rain would stop. {H} and {A} watch the window and play guessing games. {I} would keep till tomorrow.",
+     "The storm went on, and {P} glowed warm inside. {H} yawned. It would all be sorted out in the morning."
+    ],
+    "surprise": [
+     "The rain was exactly what {P} needed, and a hidden garden of tiny flowers bursts opened. {H} and {A} step out and gasp. {I} was never the best part.",
+     "When the rain stopped, a rainbow stretched right over {P}. {H} and {A} run out to see. {I} was at the end, shining.",
+     "The puddles turned out to hold tiny floating boats, left by {V} for a surprise. {H} clapped with joy. The best plan was the one that got rained on."
+    ]
+   }
+  },
+  {
+   "id": "goodbye-gift",
+   "turn": [
+    "{A} said they had to move far away soon. {H} went quiet and looked at {I}.",
+    "Sad news: {A} would be leaving {P} at the end of the week.",
+    "{A} had a suitcase by the door and a wobbly smile."
+   ],
+   "crisis": [
+    "{H} did not know how to say goodbye. The last day was here.",
+    "{H} wanted to hide {A}'s shoes, just a little. But that would not be fair.",
+    "The goodbye was coming and {H}'s tummy was full of butterflies."
+   ],
+   "finale": {
+    "happy": [
+     "{H} gave {A} {I} to take along, and {A} promised to write every week. The letters arrived and arrive. Friends stayed close even when far apart.",
+     "{H} and {A} swapped little gifts and big hugs. They planned a visit for the summer. Goodbye was just see you later.",
+     "{A} drove away waving, and {H} waved back until the road bends. A letter came the very next day. It said, I missed you already, and so the missing was shared."
+    ],
+    "bitter": [
+     "{A} went, and {P} felt quiet. {H} kept {I} on the shelf and smiled at it each morning. A kind goodbye was a little ache with a lot of love.",
+     "{H} waved until {A} was out of sight. The house was quiet, and {H} sat with {I} for a while. It would get easier, slowly.",
+     "{A} was gone, and the chair was empty. {H} put a flower on it and smiled. Some friends stayed in your heart even when they went."
+    ],
+    "open": [
+     "{A} waved from the window of the car. Nobody said when they would meet again. {H} kept a chair free at the table, just in case.",
+     "{A} said maybe next year, and {H} said maybe. They both hoped very much. {I} stayed between them as a small promise.",
+     "The car turned the corner, and {H} stood a long time. {A} might come back, or {H} might go and visit. The road was open both ways."
+    ],
+    "surprise": [
+     "{A}'s new home was just over the hill, so near! {H} laughed and ran there at once. Goodbye was much too early.",
+     "{A} came back the very next day: the move was cancelled. {H} nearly squeezed the stuffing out of them. {I} was passed around in celebration.",
+     "{A} was only moving to the house next door. {H} had misheard the whole thing. They had tea over the fence to celebrate."
+    ]
+   }
+  },
+  {
+   "id": "grumpy-neighbor",
+   "turn": [
+    "Grumble, grumble. {V} frowned at {H} and said the noise was too loud.",
+    "{V} put up a sign that said go away. {H} felt a little prickly.",
+    "{V} shut the gate with a bang. {H} blinked in surprise."
+   ],
+   "crisis": [
+    "{H} wondered if {V} would ever be friends. It felt like a wall.",
+    "{A} said give up, but {H} did not want to.",
+    "A small, sad moment: {V} looked at {H} and turned away."
+   ],
+   "finale": {
+    "happy": [
+     "{H} left a little gift at the gate, and {V} smiled for the first time. They shared {I} over a warm drink. Grumbles melted like butter.",
+     "{V} knocked on the door with a plate of something warm. {H} said thanked you, and meant it. A friendship began at {P}.",
+     "{H} said good morning every day, and one day {V} said it back. Soon they were sitting together in the sun. {A} cheered from the window."
+    ],
+    "bitter": [
+     "{V} did not quite say thanked you, but left a flower on the step. {H} took that as a hug. Some friends said it slowly.",
+     "{V} was still a bit grumpy, but waved once over the fence. {H} would take it. It was a small step, and a real one.",
+     "{H} tried and tried, and {V} softened only a little. It was not much, but it was something. {H} learned that kindness did not always get a big reply."
+    ],
+    "open": [
+     "{V} nodded, just a tiny nod, and shut the gate softly this time. {H} thought it might be a start. Tomorrow would tell.",
+     "{H} left {I} by the gate and went home. Whether {V} took it, nobody knew yet. The gate stayed unlatched, just in case.",
+     "{V} peeked over the fence now and again. {H} waved, and {V} did not wave back yet. But the peeking was new."
+    ],
+    "surprise": [
+     "{V} was grumpy only because {V} was lonely and had no one to ask in. {A} opened the gate, and in they all went. {V} turned out to be wonderful company.",
+     "{V} was only grumpy because of a sore toe, and {H} brought a soft cushion. {V} melted at once. Now {V} was the one who waved first.",
+     "It turned out {V} used to love noise and music long ago, and missed it. {H} played a song, and {V} hummed along. The wall was only made of memories."
+    ]
+   }
+  },
+  {
+   "id": "happy-mistake",
+   "turn": [
+    "Oops! {H} dropped {I}, and it went crash. Little pieces were everywhere.",
+    "{H} made a mistake and {I} came out all wrong.",
+    "Uh-oh, something went wobbly and {I} was spoiled."
+   ],
+   "crisis": [
+    "{H} was so sorry, and {A} just stared. {H}'s eyes went watery.",
+    "The thing {H} worked so hard on was ruined. {H} wanted to hide.",
+    "Everyone was waiting and nothing was ready. {H} felt very small."
+   ],
+   "finale": {
+    "happy": [
+     "{A} found that the odd new thing was even better, and everyone loved it. {H} grinned, cheeks pinked. Mistakes could be the best surprises.",
+     "{H} and {A} stick the bits together in a funny new way. It was the prettiest thing in {P}. They put it on the shelf with pride.",
+     "The mistake turned out to be delicious, or lovely, or both. {V} asked for another. {H} laughed, and {A} took notes."
+    ],
+    "bitter": [
+     "{I} was never quite the same, but {H} kept the pieces in a jar. {A} said every crack told a story. {H} liked that.",
+     "{H} could not fix it, and that was okay. {A} helped sweep up, and they made something small instead. It was not the same, and it was still nice.",
+     "The first one was gone for good. {H} sighed and started a new one, slower this time. It was a little sad and a little wise."
+    ],
+    "open": [
+     "{H} put the pieces on the table to think. {A} brought tea. Maybe tomorrow, glue and patience would tell.",
+     "Nobody knew if it could be mended. {H} and {A} sit with the pieces and a plan. Tomorrow was for trying.",
+     "{H} lined up all the little bits by the window. They looked like a puzzle with no picture. That might be fun."
+    ],
+    "surprise": [
+     "Inside the broken bits was a tiny note from someone long ago, saying well done. {H} read it twice. The mistake opened a door.",
+     "The crash revealed a hidden drawer in {I}, full of little treasures. {H} and {A} gasp. It had been waiting to be found.",
+     "The pieces fit together into something even nicer, as if they had always planned it. {A} said that was called luck. {H} said that was called a happy accident."
+    ]
+   }
+  }
+ ]
+}

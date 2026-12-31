@@ -1,0 +1,426 @@
+{
+ "simple": [
+  {
+   "id": "s-guarding-nest",
+   "turn": [
+    "{A} noticed that every spooky thing happened near one corner of {P}. It looked as if {V} was guarding something there.",
+    "A tiny squeak came from behind a loose board, and {V} let out a very worried moan.",
+    "{H} followed a trail of glittery crumbs to the corner, where {V} floated in front of it, waving wildly."
+   ],
+   "crisis": [
+    "{H} reached toward the corner, and {V} puffed up as big as a wardrobe and wobbled like jelly.",
+    "{A2} sneezed so hard that the loose board popped off, and the whole room went quiet.",
+    "Just then, {V} fluttered across the path like a flapping bedsheet, and {H} had to choose between peeking and being polite."
+   ],
+   "finale": {
+    "happy": [
+     "Behind the board sat a nest of baby bats with nowhere warm to sleep. {H} and {A} knitted tiny blankets while {V} hummed a lullaby, and soon everyone was snoring.",
+     "The sparkly crumbs belonged to a family of glow-worms, and {V} had only been keeping them safe. {H} built them a cozy lantern home, and {V} gave the happiest wobble ever.",
+     "By then, {V} had been guarding a lost kitten the whole time. {H} carried the kitten home, and {V} floated along, giggling like a kettle."
+    ],
+    "bitter": [
+     "The bat babies were ready to fly away that very night, and {V} watched them go with a small wet sniffle. {H} waved goodbye beside {V}, and the quiet afterward felt kind of nice and kind of sad.",
+     "The glow-worms moved on to a bigger garden. {V} missed them, so {H} left a tiny light in the window to say hello.",
+     "The kitten's family arrived and took it home. {V} drooped a little, but {H} promised to visit, and that helped."
+    ],
+    "open": [
+     "The nest was empty by morning, with only a feather and a faint squeak somewhere above. {H} wondered what {V} had been guarding next.",
+     "Something small and glittery still sparkled behind the board. {H} decided not to peek, just in case it wanted to stay a secret.",
+     "The corner went quiet, but one crumb of glitter kept appearing each night. {A} never could work out who left it."
+    ],
+    "surprise": [
+     "The nest had been {V}'s own idea all along, because {V} had hatched a plan to adopt the bats. {H} laughed so hard that {A} snorted.",
+     "The board covered a mirror, and the guarded treasure was {V}'s own reflection. {V} had never seen it before and was delighted.",
+     "The squeaking turned out to be {A2}'s stomach, and {V} had been guarding a snack. {H} shared half of it with everyone."
+    ]
+   }
+  },
+  {
+   "id": "s-ghost-wants-heard",
+   "turn": [
+    "{A} figured out that {V} wasn't trying to scare anyone. {V} was trying to tell a joke, and nobody was laughing.",
+    "The strange noises came in a pattern, like a song with too many hiccups. {V} was singing, and it was very, very off-key.",
+    "{H} found a tiny stage made of boxes in the attic. {V} had been performing for an empty room."
+   ],
+   "crisis": [
+    "Soon after, {V} floated up to {H} and looked nervous, because the big finish was coming. {H} had to decide whether to laugh politely or honestly.",
+    "{A2} giggled at the wrong moment, and {V} drooped like a wet sock.",
+    "The lights flickered and the show nearly fell apart, so {H} stood up and clapped before anyone else could."
+   ],
+   "finale": {
+    "happy": [
+     "{H} laughed until tears came, and {V} glowed bright as a birthday candle. From then on, {P} held a comedy night every Friday.",
+     "{A} requested an encore, and {V} sang another off-key song. Everyone joined in, and it was the loudest, silliest night {P} had ever had.",
+     "In the end, {V} finally got the applause, and the little ghost twirled until dizzy. {H} took a bow right beside {V}."
+    ],
+    "bitter": [
+     "The joke was a little old and not very funny, but {H} laughed anyway. {V} knew the laugh was kind, and that turned out to be even better.",
+     "At that point, {V} sang one last song and then admitted it was time to rest. {H} promised to remember every note, even the wrong ones.",
+     "The room only had a few listeners, but {V} said a few was plenty. {H} wished there had been more, and sat in the front row next time."
+    ],
+    "open": [
+     "The last note hung in the air long after {V} stopped singing. {H} was sure something clapped back from the dark.",
+     "A new joke appeared on a scrap of paper each morning, and nobody could say who wrote them. {H} kept collecting them.",
+     "Just then, {V} went quiet after the show, and {A} swore the humming started up again somewhere deep in the walls."
+    ],
+    "surprise": [
+     "The strange noises had been {V} practicing for a talent show, and {H} was the judge. {H} gave a very sparkly score.",
+     "By then, {V} was not a ghost at all but a very theatrical radiator. {H} bought it a tiny bow tie anyway.",
+     "The joke's punchline turned out to be {H}'s own name, and everyone cheered. {H} had been the star of the show all along."
+    ]
+   }
+  },
+  {
+   "id": "s-monster-afraid",
+   "turn": [
+    "{A} noticed that {V} was shaking harder than anyone. {V} was afraid of {H}.",
+    "A whimper came from under the stairs, and it was not a scary whimper. It was the sound of someone hiding.",
+    "{H} found a small blanket fort in the corner, and {V} was inside it, clutching a flashlight."
+   ],
+   "crisis": [
+    "{H} reached into the fort, and {V} squeaked so loudly that {A2} fell off a chair.",
+    "The lights went out, and {V} grabbed {H}'s hand, trembling like a leaf.",
+    "Soon after, {V} had to cross the dark hallway alone, and {H} had to decide whether to follow quietly."
+   ],
+   "finale": {
+    "happy": [
+     "{H} sat beside {V} and shared a flashlight and a sandwich. By bedtime, they were the best of friends, and {P} was no longer scary at all.",
+     "In the end, {V} peeked out, smiled a wobbly smile, and said boo very softly. {H} said boo back, and they laughed together.",
+     "{H} taught {V} a brave song, and {V} sang it all the way down the hallway. {A} cheered from the stairs."
+    ],
+    "bitter": [
+     "At that point, {V} was still a little afraid of most things, but {H} stayed nearby just in case. That was enough for now.",
+     "Just then, {V} moved to a quieter attic so it could be less scared. {H} left a night-light on the stairs as a goodbye.",
+     "{H} and {V} said goodbye at sunrise, because {V} was too shy for daytime. {H} knew {V} would be okay."
+    ],
+    "open": [
+     "The blanket fort stayed up in the corner, and something small still peeked out at night. {H} waved, and a flashlight waved back.",
+     "Footsteps pattered away down the hall, light and quick. {H} wondered if {V} had been the scared one all along or just the first to hide.",
+     "A second blanket fort appeared in the attic the next week. Nobody had built it, and {A} was a little curious."
+    ],
+    "surprise": [
+     "The scariest noise in {P} was {V} trying not to cry. {H} made a hot chocolate, and the whole house felt warm.",
+     "By then, {V} had been hiding from {A2}'s vacuum cleaner the whole time. {H} promised to put it away.",
+     "Soon after, {V} was not a monster but a very big, very shy puppy. {H} gave it a belly rub and it wagged its entire body."
+    ]
+   }
+  },
+  {
+   "id": "s-silly-deal",
+   "turn": [
+    "In the end, {V} drifted over with an odd offer. If {H} would do one small favor, the spooky stuff would stop.",
+    "{A} spotted a note slipped under the door in loopy handwriting. It was a trade, and {V} had signed it with a smiley face.",
+    "At that point, {V} held out a tiny scroll and cleared its throat. It was a very official deal, with a very wobbly signature."
+   ],
+   "crisis": [
+    "The favor turned out to be tricky, and {H} had to decide whether to keep the promise. {A2} chewed a pencil nervously.",
+    "Just then, {V} waited by the door with a hopeful grin as {H} reached the hardest part of the deal.",
+    "The clock chimed, and {H} had one chance to keep the bargain before midnight."
+   ],
+   "finale": {
+    "happy": [
+     "{H} kept the promise, and {V} kept theirs. The spooky noises stopped, and a delicious smell of cookies filled {P} instead.",
+     "The favor was to find a lost sock, and {H} found it behind the dryer. {V} danced a happy ghost dance and tidied the whole room.",
+     "{H} did the favor and {V} did one back, so both of them had the best week ever. {A} got a cookie too."
+    ],
+    "bitter": [
+     "{H} kept the deal, and it cost a favorite toy. {V} gave it back a day later with a tiny bow, which helped a little.",
+     "The deal ended the spooky stuff, but {P} felt a little too quiet. {H} missed the creaks and left a note on the door.",
+     "{H} fixed the favor, and {V} left forever, as agreed. A single cold breeze said thank you on the way out."
+    ],
+    "open": [
+     "The deal was done, but {V} left one tiny line of writing at the bottom of the scroll. {H} couldn't read it yet.",
+     "By then, {V} said they would be back with another favor soon. {H} wasn't sure whether to look forward to it or hide.",
+     "The scroll rolled itself up and floated away. {A} swore it winked."
+    ],
+    "surprise": [
+     "The favor was a birthday party for {V}, and {H} was the first guest. Everyone sang, and {V} cried happy ghost tears.",
+     "Soon after, {V} had written the deal to ask {H} for a hug, because ghosts cannot ask for hugs in any other way. {H} hugged back.",
+     "The deal was not for {H} at all but for {A2}, who had been hiding behind the curtain. They all shook hands."
+    ]
+   }
+  },
+  {
+   "id": "s-moving-in",
+   "turn": [
+    "In the end, {V} was not leaving, and said so with a polite little cough. {V} had unpacked a tiny suitcase and hung up a picture.",
+    "{A} found a toothbrush for ghosts in the bathroom. {V} had clearly moved in.",
+    "At that point, {V} had already picked a favorite chair in {P}, and it had a cushion that said Home Sweet Haunt."
+   ],
+   "crisis": [
+    "{H} tried to politely ask {V} to leave, and {V} gave the saddest wobbly lip in the history of ghosts.",
+    "{A2} suggested a ghost-moving van, and {V} hid under the bed with the blanket over their head.",
+    "The family dinner was ready, and {V} wanted a chair. {H} had to decide quickly."
+   ],
+   "finale": {
+    "happy": [
+     "{H} set a place at the table, and {V} floated into it proudly. From then on, {P} had the friendliest ghost on the street.",
+     "Just then, {V} became the house ghost, and every visitor got a spooky wave at the door. {A} said it was the best welcome ever.",
+     "{H} and {V} made house rules together, and ruled one was no scaring the mailman. {V} agreed to everything."
+    ],
+    "bitter": [
+     "By then, {V} stayed, but only in the attic, which meant fewer snacks and more floorboard creaks. {H} brought up cookies on Sundays.",
+     "Soon after, {V} agreed to stay quiet at night, which was hard because ghosts love to sing. {H} gave {V} earplugs for the neighbors.",
+     "In the end, {V} could only come down on weekends, and {H} counted the days all week."
+    ],
+    "open": [
+     "At that point, {V} was around, and the suitcase was always half-open. Nobody could say how long this would last.",
+     "The picture on the wall kept changing, and {H} never saw anyone swap it. {A} thought it was fun.",
+     "A second suitcase turned up in the hall the next morning. {H} wondered who was moving in next."
+    ],
+    "surprise": [
+     "Just then, {V} had not moved in at all but had been invited by {A2} weeks ago. {A2} had forgotten, and {H} laughed.",
+     "The tiny suitcase was empty except for a cookie, and {V} offered it to {H} as a thank-you gift. {H} ate half.",
+     "By then, {V} was the house's old owner, back for just one more birthday. {H} baked a cake, and the candles glowed extra bright."
+    ]
+   }
+  },
+  {
+   "id": "s-bumps-are-message",
+   "turn": [
+    "{H} noticed that the bumps came in threes, then twos, then threes again. {V} was sending a message in a silly code.",
+    "{A} wrote down the knocks and found they spelled out a word. {V} was trying to say something, one thump at a time.",
+    "The creaks made a rhythm like a tiny drum solo. {H} tapped back, and {V} answered."
+   ],
+   "crisis": [
+    "The message was almost finished, but {V} got hiccups and lost count. {H} had to guess the last letter.",
+    "{A2} wrote down the wrong word, and the knocks turned into a very worried drumroll.",
+    "{H} stood before the wall with a pencil and one chance to answer correctly."
+   ],
+   "finale": {
+    "happy": [
+     "The message said happy birthday, and {V} had been practicing for days. {H} blew out a candle, and {P} filled with cheerful thumps.",
+     "It spelled out thank you for the cookies, and {H} grinned. {V} did a small ghostly cartwheel.",
+     "The knocks said let's play, and {H} knocked back. They played a thumping game until bedtime."
+    ],
+    "bitter": [
+     "The message was a goodbye, and {V} tapped it softly. {H} tapped back, and the quiet afterward felt gentle.",
+     "It said sorry for the noise, and {H} had actually liked the noise. {V} promised to knock a little on Sundays.",
+     "The knocks said it was time to move on, and {H} understood. One last tap said thank you."
+    ],
+    "open": [
+     "The last message was only half finished, and the knocks stopped in the middle of a word. {H} kept the pencil nearby.",
+     "A new pattern started up in the attic the next night. {A} wrote it down but couldn't read it yet.",
+     "The code had one number {H} could not solve. It was probably a joke, but maybe not."
+    ],
+    "surprise": [
+     "The code spelled out the name of {H}'s favorite cake, and {V} had hidden one in the pantry. It was a surprise party.",
+     "The bumps were {A2}'s tummy rumbling in the wall, and the message was lunch. {V} floated off, whistling.",
+     "Every knock was {V} tapping to the beat of {H}'s favorite song. {H} had been dancing to it for weeks."
+    ]
+   }
+  }
+ ],
+ "rich": [
+  {
+   "id": "r-house-is-memory",
+   "turn": [
+    "{H} touched the banister and felt it, a memory not their own. {P} was not haunted by {V}. It was replaying something, and {V} was only a part of it.",
+    "The rooms rearranged themselves whenever {H} stopped looking. {A} swore the furniture had once stood exactly that way, in a year before either of them was born.",
+    "Dust settled in footprints that led nowhere, and the clock in the hall ran backward. {H} realized {P} was remembering, and {V} was what it remembered."
+   ],
+   "crisis": [
+    "The memory sped up, and {H} saw the moment it kept returning to. The only way to survive was to step into it.",
+    "{A2} vanished into the replay, and {H} had to follow through a door that had not existed a moment earlier. {V} waited there, patient as a held breath.",
+    "The house closed around {H}, forcing the memory to play out. {H} could stop it only by finishing what had been left unfinished."
+   ],
+   "finale": {
+    "happy": [
+     "{H} finished the sentence the memory could never end, and {P} exhaled. Sunlight fell across rooms that were suddenly only rooms, and {V} faded into it, finally allowed to rest. {A} and {H} stayed until evening.",
+     "{H} gave the memory a different ending, one with a held hand and a spoken apology. {P} warmed, and {V} dissolved like frost in morning light. The clocks started again.",
+     "{H} stood in the doorway and said goodbye on {V}'s behalf. The walls loosened their grip, and {P} became an ordinary place. {A} carried out the last box."
+    ],
+    "bitter": [
+     "{H} broke the loop, but the memory could not survive it. {P} went blank and cold, and {V} was gone with everything it had held. {H} kept one photograph, the only proof it had been real.",
+     "The house forgot, and with it went {V}, who had been the last piece of it. {H} walked out grieving something never really known. {A} said nothing and carried the {Ib}.",
+     "{H} freed the memory, and {P} began to crumble at the edges. Whatever had lived there died with the replay. {H} told themselves it was kinder this way."
+    ],
+    "open": [
+     "The memory stopped, but only for a moment. {H} heard a door close upstairs, a door that had been open all night. {V} was still somewhere in {P}, replaying something new.",
+     "{H} left {P} at dawn, and the curtains drew themselves behind. The same footsteps started again on the stairs. {A} did not look back.",
+     "The loop ended, but a single room stayed untouched, locked from within. {H} could hear {V} humming a tune that had no name."
+    ],
+    "surprise": [
+     "The memory was not the house's at all, but {H}'s own, from a childhood forgotten long ago. {V} had been waiting for {H} to remember. {P} had been home all along.",
+     "{H} realized the house had not been replaying the past. It was rehearsing the future, and {V} was {H}, years from now, returning to say goodbye.",
+     "{A} had been the memory's author, and the haunting was {A}'s grief given a shape. {V} was the thing {A} could not stop remembering."
+    ]
+   }
+  },
+  {
+   "id": "r-haunted-is-haunting",
+   "turn": [
+    "{A} showed {H} a photograph, and {H} was in it, in a year that had not yet happened. The cold in {P} followed {H} from room to room, not the other way around.",
+    "Every door {H} opened slammed shut a second after {H} walked through. {V} was never in the room first. {H} was.",
+    "The footprints in the dust matched {H}'s own shoes, and they had been there before {H} arrived. {A} stopped speaking and stepped back."
+   ],
+   "crisis": [
+    "{H} found a mirror, and {V} stood in it, wearing {H}'s face. The reflection mouthed a word {H} had never learned.",
+    "The last piece fell into place, and {H} understood who had been moaning in the walls. {A2} was already backing toward the door.",
+    "{H} stood in the cellar and felt the temperature drop with each breath, the cold radiating from {H} outward. {V} was waiting for permission to stop."
+   ],
+   "finale": {
+    "happy": [
+     "{H} accepted what had happened and, for the first time, let go. The cold in {P} lifted, and {V} became only a draft that smelled of rain. {A} took {H}'s hand, and it was warm.",
+     "{H} spoke the unfinished thing aloud, and the walls grew quiet. {V} thinned like fog under the sun, and {H} walked out into a morning that finally seemed real. {A} was waiting at the gate.",
+     "{H} chose to stay and look after the place and the people that remained. {V} was no longer a haunting but a vigil. The lamps in {P} burned steadily after that."
+    ],
+    "bitter": [
+     "{H} understood and stayed, because someone had to. {A} visited on the long evenings, speaking to a figure only partly there. {P} stayed warm, but {H} could not leave it.",
+     "{H} made peace, and the price was the world beyond the door. {V} faded, and so did the sound of {A}'s voice. The house kept {H}, and the dust settled gently.",
+     "{H} learned the truth too late to change it. {A} left at dawn, and {H} watched from the window, translucent in the glass."
+    ],
+    "open": [
+     "{H} walked out into the daylight, and the cold followed one step behind. {A} said nothing, and neither of them spoke of the mirror again. The chill never quite left.",
+     "The photograph changed again that night, showing a different year and a different room. {H} wondered which version was the real one. {V} was still watching.",
+     "{H} closed the door and heard it open again behind. {A} looked at {H} for a long moment and did not ask whose footsteps those were."
+    ],
+    "surprise": [
+     "{A} had known the whole time. They had been haunted by {H} for years and had kept it secret out of love. {V} was only the name {A} gave the grief.",
+     "Soon after, {P} was the one that was alive, and {H} was the ghost it had been trying to warm. {V} was a kindness the house had made. {H} finally understood the door had never been locked.",
+     "{H} was not the haunting but the survivor, and the cold was {V} trying to reach out. {A2} had been trying to say it for weeks."
+    ]
+   }
+  },
+  {
+   "id": "r-the-protector",
+   "turn": [
+    "{A} found a sealed door at the end of {P}, and the haunting was strongest around it. {V} was not trying to drive anyone out. It was trying to keep something from coming in.",
+    "The scratches on the walls were warnings, not threats, carved in a pattern that pointed away from the cellar. {H} realized {V} had been shielding {P} for years.",
+    "{H} noticed that every chill and every whisper ended at the same threshold. {V} was a guard, and what it guarded was far worse."
+   ],
+   "crisis": [
+    "The seal cracked, and something behind it stirred. {V} surged forward and screamed at {H} to leave, in a voice like wind through a keyhole.",
+    "{A2} reached for the door, and the whole of {P} shook. {V} was fading, and {H} had to decide whether to take its place.",
+    "The lock gave way, and a cold older than {V} poured through. {H} and {A} held the door with their bodies."
+   ],
+   "finale": {
+    "happy": [
+     "{H} and {A} sealed the door with salt and iron, and {V} watched from the stairs, quiet at last. The thing behind it slept again, and the guardian could finally rest. {P} was only a house after that.",
+     "{H} stood beside {V} and held the door until dawn, when the pressure from behind it eased. {V} bowed once and drifted into the morning. The seal held.",
+     "{H} took the key and swore to keep the secret. {V} gave a long, grateful sigh and faded like breath from glass. {P} stayed silent and safe."
+    ],
+    "bitter": [
+     "The door held, but {V} had spent everything holding it. {H} found only a faint cold spot on the stairs, and {A} left a candle there each evening. The thing behind the door still slept, and now {H} had to watch it.",
+     "In the end, {V} fell with the seal, and {H} had to take up the watch. {P} became a prison, and {H} the warden. {A} brought food on Sundays.",
+     "The danger passed, and so did the one who had stopped it. {H} stood in the hallway, understanding too late. The silence was gentle and total."
+    ],
+    "open": [
+     "The door was shut, but a faint knocking came from behind it every night. {V} no longer answered, and {H} was not sure that was a good sign. {A} began sleeping in the kitchen.",
+     "{H} locked the door and threw away the key, and the cold stayed in the hall. Something slept behind it, or only pretended to. {V} had not come back.",
+     "The seal held, but a thin line of frost ran along the floor toward the front door. {H} followed it to the porch and found nothing there. {A} looked at the road and said it was only the cold."
+    ],
+    "surprise": [
+     "The thing behind the door was {V}'s own child, and the haunting was a mother's, a father's, a love's long guarding. {H} unlocked the door and let them be together.",
+     "At that point, {V} was not guarding {P} from what was inside. It was guarding what was inside from {P}, from everyone who might hurt it. {H} gently closed the door.",
+     "{A} had built the door, long ago, and {V} was the promise {A} had made. {H} saw the carvings and recognized the handwriting."
+    ]
+   }
+  },
+  {
+   "id": "r-the-bargain",
+   "turn": [
+    "Just then, {V} spoke clearly for the first time, and it was an offer. {H} could end the haunting, but something would have to be given in exchange.",
+    "A paper lay on the table, written in a hand that was {H}'s own. {V} had been waiting for {H} to read the terms.",
+    "{A} warned that every deal with {V} had been signed in sleep. {H} woke that night holding a pen that was not theirs."
+   ],
+   "crisis": [
+    "The deadline came at midnight, and {H} understood the real price at last. {A2} begged {H} to tear up the page.",
+    "By then, {V} filled {P} with a patient cold and waited for {H} to sign. {H} could feel the pen in a steady hand.",
+    "{H} had to choose between safety for everyone and a promise {H} could never take back. {V} smiled, or seemed to."
+   ],
+   "finale": {
+    "happy": [
+     "{H} negotiated a better clause, with {A} reading over every word. {V} agreed, and {P} fell quiet. The cost was small, and the peace was long.",
+     "{H} found a loophole in the old wording, and {V} laughed softly, impressed. The pact dissolved, and sunlight filled the rooms again. {A} tore the page in two.",
+     "{H} offered something no one had thought to offer, a story told truthfully. {V} accepted it and left. {P} felt lighter after that."
+    ],
+    "bitter": [
+     "{H} signed, and the haunting ended. Every year on the same date, {H} paid a little more, a memory or a name or a dream. {A} noticed what {H} no longer remembered.",
+     "The deal was honored, and {P} went still. {H} felt the missing piece the next morning and could not name it. {A} kept the page as a quiet reminder.",
+     "{H} gave up the thing {V} asked for. {P} was safe, and {H} was a little less than before. {A} stayed close and never explained why."
+    ],
+    "open": [
+     "{H} did not sign, and {V} did not leave. The paper sat on the table, patient, with the pen beside it. {A} refused to sleep in {P} again.",
+     "The terms were never finished, and {V} promised to wait. {H} found the page in a different room each morning. The pen was always warm.",
+     "{H} signed, but the ink faded as it dried. {A} wondered what exactly had been agreed, and {V} said nothing."
+    ],
+    "surprise": [
+     "The contract had been signed years ago by {H}'s grandparent, and {H} was already inside the deal. {V} only wanted the debt acknowledged. The haunting ended with a single honest word.",
+     "Soon after, {V} was the one making the sacrifice, and the offer had been a way to ask for help. {H} read the terms again and understood. {P} grew warm.",
+     "{A} had written the bargain in {H}'s handwriting to protect {H}. {V} was never the author. The page was a lie told from love."
+    ]
+   }
+  },
+  {
+   "id": "r-not-leaving",
+   "turn": [
+    "{H} tried everything to drive {V} out, and nothing worked. {V} was not leaving, and the more {H} tried, the more {P} seemed to settle around it.",
+    "{A} found records proving {V} had been there before the walls were built. {P} had been built around it, not the other way round.",
+    "The salt, the prayers, and the priest all failed, and {V} remained in the hallway like furniture. {H} began to understand that eviction was not the point."
+   ],
+   "crisis": [
+    "{H} stopped fighting, and the silence in {P} was worse than any scream. {V} moved closer, and {H} did not move away.",
+    "{A2} demanded that {H} burn the place down. {H} stood at the threshold with a match, and {V} stood beside, watching.",
+    "The nights grew longer, and {V} sat at the foot of the bed every evening. {H} had to decide how to live with it."
+   ],
+   "finale": {
+    "happy": [
+     "{H} set a second cup at the table and learned the rhythm of {V}'s presence. {P} was never empty again, and neither was {H}. {A} said it was the strangest and warmest home they had seen.",
+     "{H} and {V} reached a quiet understanding, and nothing in {P} frightened anyone any longer. The shadow in the corner became a companion. {A} visited often.",
+     "{H} made peace with sharing the house, and {V} began to leave small gifts, a warm spot, a moved chair, a closed window. {P} became home."
+    ],
+    "bitter": [
+     "{H} learned to live beside {V}, but the friends stopped visiting. {A} came less each month, and {P} grew quieter. {H} was not alone, but was no longer entirely among the living.",
+     "In the end, {V} stayed, and so did {H}, long after the others left. The winters in {P} were long. {H} grew old beside something that never did.",
+     "{H} gave up the idea of leaving, and the house gave up the idea of letting go. {A} sent letters, and {H} read them aloud to {V}."
+    ],
+    "open": [
+     "At that point, {V} was still in {P}, and {H} was still there, and neither had won. Each evening, the shadow in the hall moved a little closer. {A} did not ask how long it would go on.",
+     "{H} slept with the lamp on, and {V} stayed on the other side of the room. Something was about to change, and neither of them knew what.",
+     "{H} closed the door at night and heard it open again at three. {V} was only checking, or only waiting. {A} stopped asking."
+    ],
+    "surprise": [
+     "Just then, {V} had not been staying to haunt {H} but to wait for the one who would finally stay. {H} was the first who ever had. {P} was never haunted, only lonely.",
+     "The records were wrong, and {V} had arrived the same day as {H}, following {H} home. {A} understood that {V} had been {H}'s own shadow all along.",
+     "By then, {V} was the true owner of {P}, and {H} had been the guest the entire time. {A} found the deed and read it twice."
+    ]
+   }
+  },
+  {
+   "id": "r-sounds-are-message",
+   "turn": [
+    "{A} recorded the knocking and slowed it down. It was not random, and {V} was repeating a single phrase over and over.",
+    "The whispers in {P} were a warning, and {H} began piecing them together from the dark. Each night, {V} added a word.",
+    "The tapping in the pipes followed a code, and {H} cracked it by dawn. {V} had been sending the same message for years, and no one had listened."
+   ],
+   "crisis": [
+    "The message was complete, and it told {H} to leave at once. {A2} was already at the window, and the sound in the walls rose to a roar.",
+    "{H} played the recording one last time and heard a different voice, a living one, begging for help. {V} had been the messenger, not the threat.",
+    "The last word arrived, and it was {H}'s own name. {A} dropped the recorder, and the walls held their breath."
+   ],
+   "finale": {
+    "happy": [
+     "{H} followed the message down to the cellar and found someone alive, trapped and waiting. The rescue took until sunrise, and {V} went silent in a way that felt like gratitude. {A} wrapped a blanket around the stranger.",
+     "The warning had been true, and {H} acted on it in time. The ceiling that would have fallen did not, and {V} sighed through the pipes like relief. {A} laughed shakily.",
+     "{H} answered the knocking with three taps of their own, and the whole house exhaled. {V} had only needed to be heard. {P} was quiet and kind after that."
+    ],
+    "bitter": [
+     "{H} deciphered the message too late for the one who sent it. {V} fell silent, and {A} held {H} through the long, quiet morning. {P} kept its secret.",
+     "The warning saved everyone but the one who had sent it. {H} kept the recording and played it every year. {V} had said what it needed to.",
+     "{H} followed the code to the end and found only bones and an old radio. {A} stayed in the doorway, unable to enter. The pipes never knocked again."
+    ],
+    "open": [
+     "{H} understood every word but the last, a name that meant nothing. The tapping stopped, and {A} said the silence was worse. {V} was still out there, waiting to finish.",
+     "The message looped again at midnight, slightly changed. {H} no longer knew whether it was a warning or an invitation. {P} listened.",
+     "{H} answered, and something answered back, from further away than the walls should have allowed. {A} unplugged the recorder, and the knocking continued."
+    ],
+    "surprise": [
+     "The recording was {H}'s own voice, made years from now, begging {H} to stop listening. {V} was a loop {H} would one day complete. {A} turned off the machine and the walls went still.",
+     "The message was in {A}'s handwriting, and {A} had sent it years ago, as a warning to a younger self. {V} was only the courier. {H} read it and understood.",
+     "The knocks were a heartbeat, and {P} had been alive and afraid. {V} had never been a ghost but the house's pulse. {H} placed a hand on the wall and felt it slow."
+    ]
+   }
+  }
+ ]
+}

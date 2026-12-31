@@ -1,9 +1,9 @@
 /* StorySpark story maker. Builds a complete story from characters, an age group, a genre and a length,
    entirely on the device (no AI, no network). Works in the browser (window.SSEngine) and in Node. */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./story-data.js"), require("./story-expand.js"));
-  else root.SSEngine = factory(root.SSData, root.SSExpand);
-})(typeof self !== "undefined" ? self : this, function (D, EXP) {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./story-data.js"), require("./story-expand.js"), (() => { try { return require("./story-arcs.js"); } catch (e) { return {}; } })());
+  else root.SSEngine = factory(root.SSData, root.SSExpand, root.SSArcs || {});
+})(typeof self !== "undefined" ? self : this, function (D, EXP, ARCS) {
   const { TIERS, GENRES, LEX } = D;
   const NAMES = ["Aarav", "Neel", "Zoya", "Mira", "Kabir", "Anaya", "Rohan", "Isla", "Theo", "Naina", "Luca", "Sana"];
 
@@ -1046,13 +1046,56 @@
     const ctx = makeCtx({ ...params, tier }, g, lex, rt);
     const dark = (tier === "adult") && lex.D && lex.D.length > 0;
 
+    // ---- story arc: a different storyline (turn, crisis, ending) chosen by the seed, so stories stop sharing one shape ----
+    const arcFile = g.shape === "romance" ? { darkromance: "romance-dark", romance2: "romance-adult", romance: "romance-sweet" }[gid] : g.shape;
+    const arcList = ARCS && ARCS[arcFile] && ARCS[arcFile][reg];
+    let arcInfo = null;
+    const bedMode = params.bedtime && (tier === "tiny" || tier === "kids");
+    const asked = params.ending;
+    if (arcList && arcList.length) {
+      const ar = rng((seed ^ 0x9e3779b9) >>> 0);
+      const arc = arcList[Math.floor(ar() * arcList.length)];
+      let kind = "happy";
+      if (tier !== "tiny" && !bedMode) {
+        const W = reg === "simple" ? [["happy", 50], ["bitter", 20], ["open", 14], ["surprise", 16]] : [["happy", 34], ["bitter", 26], ["open", 18], ["surprise", 22]];
+        let x = ar() * 100; for (const [k, w] of W) { if ((x -= w) < 0) { kind = k; break; } }
+      }
+      if (asked === "twist" || asked === "epilogue") kind = "happy"; else if (asked === "cliff" && tier !== "tiny") kind = "open"; /* the chosen ending is added after the arc finale */
+      if (!arc.finale[kind] || !arc.finale[kind].length) kind = "happy";
+      if (arc.turn && arc.turn.length && arc.crisis && arc.crisis.length && arc.finale[kind] && arc.finale[kind].length) {
+        arcInfo = { id: arc.id, kind };
+        pool = Object.assign({}, pool, { arcTurn: arc.turn, arcCrisis: arc.crisis, ending: arc.finale[kind], endingDark: arc.finale[kind] });
+      }
+    }
+    const DROP = arcInfo ? ["win", "solve"].concat(arcInfo.kind === "happy" ? [] : ["gesture", "embrace"], g.shape === "romance" ? ["obstacle", "distance"] : [], g.shape === "mystery" ? ["twist"] : []) : [];
+    // in a love story the arc's {V} is a person (a friend, a rival), where the genre's own {V} is an abstract obstacle
+    const arcCtx = arcInfo && g.shape === "romance" ? Object.assign({}, ctx, { V: ctx.hasA2 ? ctx.A2 : rt.draw("arcV", NAMES.filter((n) => n !== ctx.H && n !== ctx.L && n !== ctx.A && n !== ctx.A2)) }) : ctx;
+    const weaveFlat = (beats) => {
+      if (!arcInfo) return beats;
+      const b = beats.filter((x) => !DROP.includes(x));
+      let ti = b.findIndex((x) => ["twist", "setback", "obstacle", "distance", "strange2", "escalate", "trouble"].includes(x));
+      ti = ti >= 0 ? ti + 1 : Math.max(1, Math.floor(b.length / 2));
+      b.splice(ti, 0, "arcTurn");
+      let ci = b.findIndex((x, i) => i > ti && ["climax", "confront", "gesture", "realize", "reveal", "kiss"].includes(x));
+      if (ci < 0 || ci >= b.length - 1) ci = Math.max(ti + 1, b.length - 1);
+      b.splice(ci, 0, "arcCrisis");
+      return b;
+    };
+    const weavePlan = (plan) => {
+      if (!arcInfo) return plan;
+      const p = plan.map((c) => c.filter((x) => !DROP.includes(x)));
+      const ti = p.length > 2 ? 1 : 0; p[ti] = p[ti].concat(["arcTurn"]);
+      p[p.length - 1] = ["arcCrisis"].concat(p[p.length - 1]);
+      return p;
+    };
+
     const twistBeat = ["twist", "setback", "obstacle", "distance", "strange2", "escalate", "trouble"].find((b) => pool[b]);
     let twistDone = false;
     const beatText = (name) => {
       const variants = (name === "ending" && gid === "darkromance" && pool.endingDark) ? pool.endingDark : pool[name];
       if (!variants) return "";
       const t = rt.draw("beat:" + g.shape + ":" + name + (name === "ending" && gid === "darkromance" ? "D" : ""), variants);
-      let out = fill(t, ctx, lex, rt, gid);
+      let out = fill(t, (name === "arcTurn" || name === "arcCrisis" || (name === "ending" && arcInfo)) ? arcCtx : ctx, lex, rt, gid);
       if (dark && shape.darkAfter && shape.darkAfter.includes(name)) out += " " + fill("{D}", ctx, lex, rt, gid);
       if (lex.X && lex.X.length && !twistDone && name === twistBeat) { twistDone = true; out += " " + fill("{X}", ctx, lex, rt, gid); }
       return out;
@@ -1083,7 +1126,7 @@
       const plan0 = n === 2 ? [L.first, L.mids[0].concat(L.last)] : n === 3 ? [L.first, L.mids[0], L.last] : [L.first, L.mids[0], L.mids[1] || L.mids[0], L.last];
       // pad each chapter with extra beats so long stories feel long
       const plan = plan0.map((b, i) => (i === 0 ? b.concat([ex(0)]) : i === plan0.length - 1 ? [ex(i)].concat(b) : b.concat([ex(i), ex(i + 1)])).filter((x) => pool[x]));
-      chapters = plan.map((beats, i) => ({ title: (reg === "simple" ? CH_SIMPLE : chTitles)[Math.min(i === plan.length - 1 ? 4 : i, 4)] || "Chapter " + (i + 1), paragraphs: makeParas(beats) }));
+      chapters = weavePlan(plan).map((beats, i) => ({ title: (reg === "simple" ? CH_SIMPLE : chTitles)[Math.min(i === plan.length - 1 ? 4 : i, 4)] || "Chapter " + (i + 1), paragraphs: makeParas(beats) }));
       cameo(chapters[Math.min(1, chapters.length - 1)].paragraphs);
     } else {
       let beats = length === "short" ? shape.short : tier === "tiny" ? shape.tiny : shape.seq;
@@ -1093,7 +1136,7 @@
         beats = beats.slice();
         if (X.length) { beats.splice(2, 0, X[0]); if (tier !== "tiny") beats.splice(beats.length - 2, 0, X[1 % X.length]); }
       }
-      const paras = makeParas(beats);
+      const paras = makeParas(weaveFlat(beats));
       cameo(paras);
       chapters = [{ title: "", paragraphs: paras }];
     }
@@ -1110,7 +1153,7 @@
       target.splice(Math.max(1, Math.floor(target.length / 2)), 0, line);
     }
     // chosen ending: a twist, an epilogue ("years later") or a cliffhanger. Never mixed into bedtime stories.
-    const endKind = ["twist", "epilogue", "cliff"].includes(params.ending) && !(params.bedtime && (tier === "tiny" || tier === "kids")) && !(params.ending === "cliff" && tier === "tiny") ? params.ending : "";
+    const endKind = ["twist", "epilogue", "cliff"].includes(params.ending)  && !(params.bedtime && (tier === "tiny" || tier === "kids")) && !(params.ending === "cliff" && tier === "tiny") ? params.ending : "";
     if (endKind) {
       const E2 = ENDINGS[endKind][reg === "simple" ? "simple" : "rich"];
       const lastP = chapters[chapters.length - 1].paragraphs;
@@ -1140,7 +1183,7 @@
     if (level) chapters.forEach((c) => { c.paragraphs = c.paragraphs.map((x) => simplify(x, level, tier)); });
     const titleKey = g.shape === "haunt" && reg === "simple" ? "hauntKid" : g.shape;
     const title = titleCase(tidy(fill(rt.draw("title", TITLES[titleKey] || TITLES.quest), ctx, lex, rt, gid)));
-    const story = { title, chapters, params: { tier, genre: gid, length, chars: params.chars, place: params.place || "", item: params.item || "", seed, bedtime: bed ? { today: bed.today } : null, ending: endKind, level, dedication: String(params.dedication || "").slice(0, 40) }, ctx: { ...ctx } };
+    const story = { title, chapters, params: { tier, genre: gid, length, chars: params.chars, place: params.place || "", item: params.item || "", seed, bedtime: bed ? { today: bed.today } : null, ending: endKind, arc: arcInfo ? arcInfo.id + ":" + arcInfo.kind : "", level, dedication: String(params.dedication || "").slice(0, 40) }, ctx: { ...ctx } };
     story.text = toText(story);
     return story;
   }
