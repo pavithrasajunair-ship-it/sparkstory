@@ -246,7 +246,7 @@
   {
    "id": "wrong-person",
    "turn": [
-    "A courier hands {H} a sealed envelope addressed to someone with a far more impressive name, and a polite bow came with it. {H} opened it out of curiosity and was now, legally and socially, a person who had been invited to {P}.",
+    "A courier handed {H} a sealed envelope addressed to someone with a far more impressive name, and a polite bow came with it. {H} opened it out of curiosity and was now, legally and socially, a person who had been invited to {P}.",
     "{A} spotted the mistake first and pulled {H} into a doorway to whisper it. Then the doors opened, a string quartet started up, and the moment to correct anything was gone.",
     "Everyone in {P} treats {H} like a legend, and {H} improvised accordingly, using a stern look and a long pause. It worked unreasonably well."
    ],
