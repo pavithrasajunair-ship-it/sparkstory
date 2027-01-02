@@ -1,22 +1,34 @@
 # StorySpark ✨
 
-<p align="center"><img src="docs/images/01-who-is-it-for.png" alt="StorySpark home screen: who is the story for, plus the story of the day" width="720"></p>
+<p align="center"><img src="docs/images/01-home.jpg" alt="StorySpark home screen with the headline Put your friends in the story" width="760"></p>
+
+Type in the names of the people in the story, pick a genre and a length, and get a story in a few seconds. Read it, listen to it with music and sound effects, or save it.
 
 ## A look inside
 
-The whole app changes its look to match the reader. These are real screenshots.
+These are real screenshots of the app.
 
-| Little ones | Kids |
-| --- | --- |
-| <img src="docs/images/02-tiny-story.png" alt="Bedtime story for little ones" width="420"> | <img src="docs/images/03-kids-story.png" alt="Adventure story for kids with cover art" width="420"> |
+**1. Pick who the story is for.** The whole app changes its look and its story types to suit the reader.
 
-| Teens | Grown-ups |
-| --- | --- |
-| <img src="docs/images/04-teens-story.png" alt="Mystery story for teens" width="420"> | <img src="docs/images/05-adult-story.png" alt="Horror story for grown-ups" width="420"> |
+<img src="docs/images/02-who-is-it-for.jpg" alt="Who is the story for: little ones, kids, teens or grown-ups, plus the story of the day" width="760">
 
-| On a phone | Story quiz |
+**2. Pick a genre.** Each age group only sees story types that suit it.
+
+<img src="docs/images/03-teen-genres.jpg" alt="Genre choices for teens" width="760">
+
+**3. Read it.** Every genre has its own look, photo and music.
+
+| Sweet romance (teens) | Dark romance (grown-ups) |
 | --- | --- |
-| <img src="docs/images/06-phone.png" alt="StorySpark on a phone" width="260"> | <img src="docs/images/07-quiz.png" alt="Quiz after a kids story" width="420"> |
+| <img src="docs/images/04-romance-story.jpg" alt="Sweet romance story about Mira and Jonah" width="420"> | <img src="docs/images/05-dark-romance-story.jpg" alt="Dark romance story about Elena and Marcus" width="420"> |
+
+| Adventure (kids) | Bedtime (little ones) |
+| --- | --- |
+| <img src="docs/images/06-adventure-story.jpg" alt="Adventure story for kids" width="420"> | <img src="docs/images/07-bedtime-story.jpg" alt="Bedtime story for little ones" width="420"> |
+
+**4. On a phone.** It works the same on a small screen, and it can be installed and used offline.
+
+<img src="docs/images/08-phone.jpg" alt="StorySpark on a phone" width="260">
 
 ## What it does
 
@@ -39,6 +51,8 @@ Type in your characters, pick who the story is for and what kind of story you wa
 - **Cinematic backdrops:** choosing romance, dark romance, horror, fantasy, mystery, thriller or adventure fills the whole screen with a photo that drifts slowly and shifts with your finger or mouse, plus genre particles (petals, fog, rain, fireflies). Forms and stories sit on frosted glass so text stays readable. The genre cards are 3D and lean towards the pointer. A short loading screen plays while the story is written. Photos for horror, dark romance, mystery and romance are never shown to the toddler and kids age groups. If a photo fails to load, the drawn scene is used. Reduced-motion settings turn the movement off.
 - **Immersive reading:** the paragraph you are reading lights up and its words arrive one by one. The page reacts to the story: rain and lightning, fog, snow, drifting petals, embers, fireflies, a pulsing red edge when a heart pounds, a shaking screen when something crashes. A thin line shows your progress and the camera slowly moves closer as the story builds. \"Ambient sound\" adds a soundtrack made in the browser (rain, wind, sea, fire, night insects and a low chord that depends on the genre) that changes with the words. Both buttons sit at the bottom left of a story and remember your choice. Movement stops when the device asks for reduced motion. The code is `reader.js` and `reader.css`.\n- **Word level:** choose simpler or richer words for any age group. **Simpler words** swaps hard words for easy ones, and for teens and grown-ups it also picks the easier lines and splits long sentences, so the story stays easy to read. It does not rewrite the story.
 - **Deeper romance:** sweet romance (teens), romance and dark romance (grown-ups) follow a real love-story arc: first spark, a quiet moment of closeness, doubt and distance, a brave gesture, and a warm ending. Teen romance stays tender and clean; grown-up romance is more intense but never explicit.
+- **Different stories every time:** each story picks one of many storylines (its own twist, crisis and ending), so two stories in the same genre do not follow the same shape. The ending can be happy, bittersweet, open or a surprise, and the last line always says plainly how it turned out. Plain words are used for the ending and in comedy, with US spelling.
+- **Music for every genre:** the "Music on" button (bottom right) plays a score that fits the genre. Romance and dark romance keep their original tunes.
 - **All free:** no accounts, no database, no paid services needed.
 - **Works with no setup.** The built-in story maker runs on the device with no network.
 - **Optional Magic mode (AI).** Add an `ANTHROPIC_API_KEY` and the app offers one-of-a-kind AI stories. If it fails, or the answer isn't suitable for the age group, it falls back to the built-in maker.
