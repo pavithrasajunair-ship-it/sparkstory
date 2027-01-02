@@ -945,8 +945,10 @@
     const seen = new Set(); let total = chapters.reduce((n, c) => n + c.paragraphs.length, 0), gi = 0;
     chapters.forEach((c) => { c.paragraphs = c.paragraphs.map((p) => {
       const inTail = gi++ >= total - tailCount;
-      const parts = p.match(/[^.!?]+[.!?]+["”]?\s*/g);
-      if (!parts || parts.join("").length < p.length - 2) return p;       // unusual text: leave alone
+      const raw = p.match(/[^.!?]+[.!?]+["”]?\s*/g);
+      if (!raw || raw.join("").length < p.length - 2) return p;       // unusual text: leave alone
+      const parts = [];   // a dialogue tag ("asked Mira.") belongs to the quote before it, so they stay together
+      raw.forEach((x) => { if (parts.length && /^[a-z]/.test(x.trim())) parts[parts.length - 1] += x; else parts.push(x); });
       const keep = parts.filter((x) => { const k = x.trim().toLowerCase(); if (k.length < 25) return true; if (seen.has(k)) return false; seen.add(k); return true; });
       return keep.length ? keep.join("").trim() : (inTail ? p : "");
     }).filter(Boolean); });
@@ -970,7 +972,7 @@
     const decks = {}, CATS = ["setting", "action", "talk", "feeling", "trouble", "hope"];
     const refill = (cat) => {
       let d = [].concat((XS && XS[cat]) || [], (GS && GS[cat]) || []).filter(usable);
-      if (easyMode) d = easierOf(d);
+      if (easyMode) { const easy = easierOf(d); d = easy.length >= d.length * 0.8 ? easy : d; }   // keep the easier lines unless that would leave too few to reach the length
       for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(rt.r() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
       return (decks[cat] = d);
     };
@@ -1139,14 +1141,19 @@
     const beatText = (name) => {
       const variants = (name === "ending" && gid === "darkromance" && pool.endingDark) ? pool.endingDark : pool[name];
       if (!variants) return "";
-      const t = rt.draw("beat:" + g.shape + ":" + name + (name === "ending" && gid === "darkromance" ? "D" : ""), variants);
+      let t = rt.draw("beat:" + g.shape + ":" + name + (name === "ending" && gid === "darkromance" ? "D" : ""), variants);
+      // a long story never repeats a passage: when this beat's pool has run out, try another beat text, else skip it
+      const used = rt.usedB || (rt.usedB = new Set());
+      for (let k = 0; used.has(t) && k < variants.length; k++) t = rt.draw("beat:" + g.shape + ":" + name + (name === "ending" && gid === "darkromance" ? "D" : ""), variants);
+      if (used.has(t)) return "";
+      used.add(t);
       let out = fill(t, (name === "arcTurn" || name === "arcCrisis" || (name === "ending" && arcInfo)) ? arcCtx : ctx, lex, rt, gid);
       if (dark && shape.darkAfter && shape.darkAfter.includes(name)) out += " " + fill("{D}", ctx, lex, rt, gid);
       if (lex.X && lex.X.length && !twistDone && name === twistBeat) { twistDone = true; out += " " + fill("{X}", ctx, lex, rt, gid); }
       return out;
     };
     const makeParas = (beats) => {
-      const texts = beats.map((b) => tidy(beatText(b)));
+      const texts = beats.map((b) => tidy(beatText(b))).filter(Boolean);
       if (tier === "tiny") return texts;
       const paras = [];
       for (let i = 0; i < texts.length; i += 2) paras.push(texts.slice(i, i + 2).join(" "));
@@ -1222,7 +1229,7 @@
       const tail = 1 + (arcInfo && tier !== "tiny" ? 1 : 0) + (endKind ? 1 : 0) + (bed ? (bed.today ? 1 : 0) + 1 : 0);
       dedupeSentences(chapters, tail);
       expandStory(chapters, tail, WORD_TARGET[length], tier, g.shape, reg, ctx, lex, rt, gid, easyOn);
-      if (length === "epic") dedupeSentences(chapters, tail);
+      if (length === "long" || length === "epic") dedupeSentences(chapters, tail);
     }
     const level = LEVELS[params.level] ? params.level : "";
     if (level) chapters.forEach((c) => { c.paragraphs = c.paragraphs.map((x) => simplify(x, level, tier)); });
