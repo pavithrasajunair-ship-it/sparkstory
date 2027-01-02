@@ -1080,14 +1080,22 @@
     const ctx = makeCtx({ ...params, tier }, g, lex, rt);
     const dark = (tier === "adult") && lex.D && lex.D.length > 0;
 
+    // One plain sentence that says how the story ended, so the ending is clear even when the finale above it is poetic.
+    const CLOSERS = {
+      romance: { happy: ["In the end, {H} and {L} stayed together.", "{H} and {L} were together at last.", "From then on, {H} and {L} belonged to each other."], bitter: ["{H} and {L} went their separate ways, but what they had was real.", "They did not end up together, yet neither of them regretted it.", "In the end they parted, and both of them were changed by it."], open: ["Whether {H} and {L} would find each other again, nobody could say yet.", "Their story was not over. It just was not finished.", "What came next for {H} and {L} was still unwritten."], surprise: ["And the truth turned out to be very different from what {H} had believed.", "Nothing was what it had seemed, and {H} was only now beginning to see it.", "It was a twist {H} never saw coming, and it changed everything."] },
+      mystery: { happy: ["The mystery was solved, and {H} finally knew the truth.", "Case closed: {H} had found the answer."], bitter: ["The case was solved, but the truth cost {H} something real.", "{H} found the answer, and it was not a happy one."], open: ["One question was still unanswered, and {H} knew it.", "The case was closed, but the mystery was not."], surprise: ["And the answer had been hiding in plain sight all along.", "The real culprit was not who {H} thought."] },
+      haunt: { happy: ["The place was quiet at last, and {H} could finally rest.", "The haunting was over, and everyone was safe."], bitter: ["The haunting ended, but {H} would never forget it.", "It was over, but it left a mark on {H}."], open: ["Something was still out there, and {H} knew it.", "It was not gone. It was only waiting."], surprise: ["And the ghost was not what {H} had believed at all.", "The scariest part turned out to be a surprise."] },
+      other: { happy: ["In the end, {H} succeeded, and things were better than before.", "{H} had done it, and everyone was happy.", "It all worked out, just the way {H} had hoped."], bitter: ["{H} got what mattered, but it cost something real.", "It was a win, but a win with a price.", "{H} made it through, and was changed by it."], open: ["The story was not finished yet, and {H} knew it.", "What would happen next was still unknown.", "The biggest adventure was still ahead of {H}."], surprise: ["And then {H} learned that things were not what they seemed.", "The twist changed everything {H} thought was true.", "It turned out the answer had been there all along."] }
+    };
+    const closerFor = (kind) => { const set = CLOSERS[g.shape === "romance" ? "romance" : CLOSERS[g.shape] ? g.shape : "other"]; const lst = set[kind] || set.happy; return lst[Math.floor(ar2() * lst.length)]; };
     // ---- story arc: a different storyline (turn, crisis, ending) chosen by the seed, so stories stop sharing one shape ----
     const arcFile = g.shape === "romance" ? { darkromance: "romance-dark", romance2: "romance-adult", romance: "romance-sweet" }[gid] : g.shape;
     const arcList = ARCS && ARCS[arcFile] && ARCS[arcFile][reg];
-    let arcInfo = null;
+    let arcInfo = null, ar2 = Math.random;
     const bedMode = params.bedtime && (tier === "tiny" || tier === "kids");
     const asked = params.ending;
     if (arcList && arcList.length) {
-      const ar = rng((seed ^ 0x9e3779b9) >>> 0);
+      const ar = rng((seed ^ 0x9e3779b9) >>> 0); ar2 = ar;
       const arc = arcList[Math.floor(ar() * arcList.length)];
       let kind = "happy";
       if (tier !== "tiny" && !bedMode) {
@@ -1098,10 +1106,11 @@
       if (!arc.finale[kind] || !arc.finale[kind].length) kind = "happy";
       if (arc.turn && arc.turn.length && arc.crisis && arc.crisis.length && arc.finale[kind] && arc.finale[kind].length) {
         arcInfo = { id: arc.id, kind };
-        pool = Object.assign({}, pool, { arcTurn: arc.turn, arcCrisis: arc.crisis, ending: arc.finale[kind], endingDark: arc.finale[kind] });
+        const fin = arc.finale[kind].map((t) => t + " " + closerFor(kind));
+        pool = Object.assign({}, pool, { arcTurn: arc.turn, arcCrisis: arc.crisis, ending: fin, endingDark: fin });
       }
     }
-    const DROP = arcInfo ? ["win", "solve"].concat(arcInfo.kind === "happy" ? [] : ["gesture", "embrace"], g.shape === "romance" ? ["obstacle", "distance"] : [], g.shape === "mystery" ? ["twist"] : []) : [];
+    const DROP = arcInfo ? ["win", "solve"].concat(arcInfo.kind === "happy" ? [] : ["gesture", "embrace"], g.shape === "romance" ? ["obstacle", "distance"] : [], g.shape === "mystery" ? ["twist"] : [], g.shape === "cozy" ? ["happy"] : []) : [];
     // in a love story the arc's {V} is a person (a friend, a rival), where the genre's own {V} is an abstract obstacle
     const arcCtx = arcInfo && g.shape === "romance" ? Object.assign({}, ctx, { V: ctx.hasA2 ? ctx.A2 : rt.draw("arcV", NAMES.filter((n) => n !== ctx.H && n !== ctx.L && n !== ctx.A && n !== ctx.A2)) }) : ctx;
     const weaveFlat = (beats) => {
@@ -1113,6 +1122,7 @@
       let ci = b.findIndex((x, i) => i > ti && ["climax", "confront", "gesture", "realize", "reveal", "kiss"].includes(x));
       if (ci < 0 || ci >= b.length - 1) ci = Math.max(ti + 1, b.length - 1);
       b.splice(ci, 0, "arcCrisis");
+      if (!b.includes("ending")) { const gi = b.indexOf("goodnight"); if (gi >= 0) b.splice(gi, 0, "ending"); else b.push("ending"); } // every arc story must reach its finale
       return b;
     };
     const weavePlan = (plan) => {
@@ -1120,6 +1130,7 @@
       const p = plan.map((c) => c.filter((x) => !DROP.includes(x)));
       const ti = p.length > 2 ? 1 : 0; p[ti] = p[ti].concat(["arcTurn"]);
       p[p.length - 1] = ["arcCrisis"].concat(p[p.length - 1]);
+      if (!p.some((c) => c.includes("ending"))) { const last = p[p.length - 1], gi = last.indexOf("goodnight"); if (gi >= 0) last.splice(gi, 0, "ending"); else last.push("ending"); }
       return p;
     };
 
@@ -1208,7 +1219,7 @@
       last.push(allNames.length ? allNames.map((n) => `Goodnight, ${n}.`).join(" ") + " Sleep tight." : "Goodnight. Sleep tight.");
     }
     {
-      const tail = 1 + (endKind ? 1 : 0) + (bed ? (bed.today ? 1 : 0) + 1 : 0);
+      const tail = 1 + (arcInfo && tier !== "tiny" ? 1 : 0) + (endKind ? 1 : 0) + (bed ? (bed.today ? 1 : 0) + 1 : 0);
       dedupeSentences(chapters, tail);
       expandStory(chapters, tail, WORD_TARGET[length], tier, g.shape, reg, ctx, lex, rt, gid, easyOn);
       if (length === "epic") dedupeSentences(chapters, tail);

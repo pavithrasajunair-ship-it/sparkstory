@@ -257,7 +257,7 @@
       A: ["a loyal confidante called Mira", "a cynical bartender called Jules", "a quiet driver called Anton"],
       W: ["the air tasted of smoke and perfume", "nobody smiled with their eyes", "the music held a warning"],
       T: ["choose each other over safety", "burn the evidence", "trust the dangerous one"],
-      D: ["It was a dangerous kind of attraction: the sort that left marks without touching.", "Every glance was a dare, and neither of them looked away.", "They both knew this would end badly; neither of them wanted it to end.", "Wanting someone this much felt like standing too close to a fire."],
+      D: ["Every glance was a dare, and neither of them looked away.", "They both knew this would end badly; neither of them wanted it to end.", "Wanting someone this much felt like standing too close to a fire.", "Neither of them said the word out loud, but it sat between them like a held breath.", "Being near them felt like a dare the whole body wanted to accept.", "Every rule said to stay away, and every inch of the room said otherwise.", "The air between them had a pulse of its own.", "It was the kind of want that made careful people reckless.", "One more minute, one more look, and there would be no going back.", "The silence between them was full of things neither dared to say.", "Some part of them had already decided, long before their minds caught up.", "Their hands stayed apart, and it took all the strength they had.", "This was how trouble started: quietly, and with perfect manners.", "Every reason to leave got weaker each time they met each other's eyes.", "It felt like falling, except they both kept choosing to step off the edge."],
       M: [],
     },
     adultrom: {
